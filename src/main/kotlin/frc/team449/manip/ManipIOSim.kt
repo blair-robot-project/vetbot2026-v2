@@ -7,7 +7,6 @@ import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import frc.team449.Constants
 import frc.team449.Constants.ManipConstants
-import org.littletonrobotics.junction.Logger
 
 class ManipIOSim : ManipIOHardware() {
     private val rollSim: FlywheelSim =
@@ -15,7 +14,7 @@ class ManipIOSim : ManipIOHardware() {
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getKrakenX44(1),
                 ManipConstants.ROLL_MOI_KG_MM, // moI, idk
-                ManipConstants.ROLL_GEARING, // gearing... idk
+                ManipConstants.ROLL_GEARING,
             ),
             DCMotor.getKrakenX44(1)
         )
@@ -34,21 +33,10 @@ class ManipIOSim : ManipIOHardware() {
 
     private val rollMotorSim = rollMotor.simState
     private val wristMotorSim = wristMotor.simState
-    private var rollTargetVelocity = 0.0
     init {
         wristMotorSim.setRawRotorPosition(
             Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING
         )
-    }
-
-    override fun setRollVelocity(radsPerSecond: Double) {
-        rollTargetVelocity = radsPerSecond
-        super.setRollVelocity(radsPerSecond)
-    }
-
-    override fun setRollVoltage(voltage: Double) {
-        rollTargetVelocity = 0.0
-        super.setRollVoltage(voltage)
     }
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
@@ -61,8 +49,6 @@ class ManipIOSim : ManipIOHardware() {
 
         val rollRotorRps = Units.radiansToRotations(rollSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
         rollMotorSim.setRotorVelocity(rollRotorRps)
-        rollMotorSim.addRotorPosition(rollRotorRps * Constants.LOOP_TIME)
-        Logger.recordOutput("ManipSim roll speed", rollTargetVelocity)
 
         // wrist
         wristMotorSim.setSupplyVoltage(12.0)

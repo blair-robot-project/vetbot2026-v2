@@ -23,11 +23,5 @@ interface ManipIO {
 
     fun setRollVoltage(voltage: Double) {}
 
-    fun setWristVoltage(voltage: Double) {}
-
-    fun setWristVelocity(radsPerSecond: Double) {}
-
     fun setWristAngle(angleRads: Double) {}
-
-    fun setRollVelocity(radsPerSecond: Double) {}
 }

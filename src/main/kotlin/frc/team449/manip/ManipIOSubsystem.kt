@@ -16,24 +16,15 @@ class ManipIOSubsystem(
 
         Logger.processInputs("Manipulator", inputs)
         Logger.recordOutput("Manipulator/WristTarget", wristTargetRads)
+        Logger.recordOutput("Manipulator/RollVoltage", inputs.rollMotorAppliedVoltage)
     }
 
-    fun setMotorVoltage(voltage: Double): Command =
+    fun setRollerVoltage(voltage: Double): Command =
         run {
             io.setRollVoltage(voltage)
         }
 
-    fun grabPiece(radsPerSecond: Double): Command =
-        run {
-            io.setRollVelocity(radsPerSecond)
-        }
-
-    fun ejectPiece(radsPerSecond: Double): Command =
-        run {
-            io.setRollVelocity(-radsPerSecond)
-        }
-
-    fun setAngle(setpoint: Double): Command =
+    fun setWristPosition(setpoint: Double): Command =
         runOnce {
             wristTargetRads = setpoint.coerceIn(ManipConstants.MIN_ANGLE_RADS, ManipConstants.MAX_ANGLE_RADS)
             io.setWristAngle(wristTargetRads)

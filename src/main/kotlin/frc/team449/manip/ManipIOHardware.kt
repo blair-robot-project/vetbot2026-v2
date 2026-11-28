@@ -5,7 +5,6 @@ import com.ctre.phoenix6.CANBus
 import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
 import com.ctre.phoenix6.controls.PositionVoltage
-import com.ctre.phoenix6.controls.VelocityVoltage
 import com.ctre.phoenix6.controls.VoltageOut
 import com.ctre.phoenix6.hardware.TalonFX
 import com.ctre.phoenix6.signals.GravityTypeValue
@@ -18,10 +17,7 @@ open class ManipIOHardware : ManipIO {
     val rollMotor = TalonFX(ManipConstants.ROLL_ID, CANBus())
     val wristMotor = TalonFX(ManipConstants.WRIST_ID, CANBus())
 
-    private val rollVelocityRequest = VelocityVoltage(0.0)
-    private val wristVelocityRequest = VelocityVoltage(0.0)
     private val rollVoltageRequest = VoltageOut(0.0)
-    private val wristVoltageRequest = VoltageOut(0.0)
     private val wristPositionRequest = PositionVoltage(0.0)
 
     private val rollVoltage = rollMotor.motorVoltage
@@ -63,35 +59,11 @@ open class ManipIOHardware : ManipIO {
         rollMotor.setControl(rollVoltageRequest.withOutput(voltage))
     }
 
-    override fun setWristVoltage(voltage: Double) {
-        wristMotor.setControl(wristVoltageRequest.withOutput(voltage))
-    }
-
-    override fun setWristVelocity(radsPerSecond: Double) {
-        wristMotor.setControl(
-            wristVelocityRequest.withVelocity(radsPerSecond / (2 * Math.PI)),
-        )
-    }
-
     override fun setWristAngle(angleRads: Double) {
         wristMotor.setControl(wristPositionRequest.withPosition(angleRads / (2 * Math.PI)))
     }
 
-    override fun setRollVelocity(radsPerSecond: Double) {
-        rollMotor.setControl(
-            rollVelocityRequest.withVelocity(radsPerSecond / (2 * Math.PI)),
-        )
-    }
-
     companion object {
-        val rollSlot0Configs =
-            Slot0Configs().apply {
-                kP = ManipConstants.ROLL_KP
-                kI = ManipConstants.ROLL_KI
-                kD = ManipConstants.ROLL_KD
-                kS = ManipConstants.ROLL_KS
-                kV = ManipConstants.ROLL_KV
-            }
         val wristSlot0Configs =
             Slot0Configs().apply {
                 kP = ManipConstants.WRIST_KP
@@ -111,9 +83,8 @@ open class ManipIOHardware : ManipIO {
                 }
                 MotorOutput.apply {
                     Inverted = ManipConstants.ROLL_INVERSION
-                    NeutralMode = ManipConstants.NEUTRAL_MODE
+                    NeutralMode = ManipConstants.ROLL_NEUTRAL_MODE
                 }
-                Slot0 = rollSlot0Configs
             }
         val wristMotorConfig =
             TalonFXConfiguration().apply {
@@ -123,7 +94,7 @@ open class ManipIOHardware : ManipIO {
                 }
                 MotorOutput.apply {
                     Inverted = ManipConstants.WRIST_INVERSION
-                    NeutralMode = ManipConstants.NEUTRAL_MODE
+                    NeutralMode = ManipConstants.WRIST_NEUTRAL_MODE
                 }
                 Feedback.apply {
                     SensorToMechanismRatio = ManipConstants.WRIST_GEARING
