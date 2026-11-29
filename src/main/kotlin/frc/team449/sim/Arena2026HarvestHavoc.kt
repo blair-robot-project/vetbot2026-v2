@@ -1,0 +1,142 @@
+package frc.team449.sim
+
+import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.units.Units
+import edu.wpi.first.wpilibj.DriverStation
+import frc.team449.Constants
+import org.ironmaple.simulation.SimulatedArena
+
+object Arena2026HarvestHavoc : SimulatedArena(HarvestHavocFieldObstaclesMap) {
+    var shouldClock: Boolean = true
+
+    var clock: Double = 0.0
+
+    /** the obstacles on the Harvest Havoc competition field  */
+    object HarvestHavocFieldObstaclesMap : FieldMap() {
+        const val FIELD_WIDTH = Constants.FieldConstants.FIELD_LENGTH_METERS
+        const val FIELD_HEIGHT = Constants.FieldConstants.FIELD_WIDTH_METERS
+        const val TABLE_LENGTH = Constants.FieldConstants.TABLE_LENGTH_METERS
+        const val RAMP_WIDTH = Constants.FieldConstants.RAMP_LENGTH_METERS
+        const val RAMP_HEIGHT = Constants.FieldConstants.RAMP_HEIGHT_METERS
+        const val RAMP_DIST = Constants.FieldConstants.RAMP_WALL_DIST_METERS
+        const val PANTRY_WIDTH = Constants.FieldConstants.PANTRY_LENGTH_METERS
+        const val PANTRY_HEIGHT = Constants.FieldConstants.PANTRY_HEIGHT_METERS
+        const val PANTRY_DIST = Constants.FieldConstants.PANTRY_WALL_DIST_METERS
+        const val DEPOT_WIDTH = Constants.FieldConstants.DEPOT_LENGTH_METERS
+        const val DEPOT_HEIGHT = Constants.FieldConstants.DEPOT_HEIGHT_METERS
+        const val DEPOT_VERT_DIST = Constants.FieldConstants.DEPOT_WALL_DIST_VERT_METERS
+        const val DEPOT_HORIZ_DIST = Constants.FieldConstants.DEPOT_WALL_DIST_HORIZ_METERS
+
+        init {
+            // add outer walls
+            super.addBorderLine(Translation2d(0.0, 0.0), Translation2d(0.0, FIELD_HEIGHT))
+            super.addBorderLine(Translation2d(FIELD_WIDTH, 0.0), Translation2d(FIELD_WIDTH, FIELD_HEIGHT))
+            super.addBorderLine(Translation2d(FIELD_WIDTH, FIELD_HEIGHT), Translation2d(0.0, FIELD_HEIGHT))
+            super.addBorderLine(Translation2d(0.0, 0.0), Translation2d(FIELD_WIDTH, 0.0))
+
+            // Add the table
+            super.addRectangularObstacle(
+                TABLE_LENGTH,
+                TABLE_LENGTH,
+                Pose2d(FIELD_WIDTH / 2, FIELD_HEIGHT / 2, Rotation2d.fromDegrees(45.0))
+            )
+
+            // Add the ramps
+            super.addRectangularObstacle(
+                RAMP_WIDTH,
+                RAMP_HEIGHT,
+                Pose2d(RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
+            )
+
+            super.addRectangularObstacle(
+                RAMP_WIDTH,
+                RAMP_HEIGHT,
+                Pose2d(FIELD_WIDTH - RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
+            )
+
+            // Add the pantries
+            super.addRectangularObstacle(
+                PANTRY_WIDTH,
+                PANTRY_HEIGHT,
+                Pose2d(PANTRY_WIDTH / 2 + PANTRY_DIST, FIELD_HEIGHT - PANTRY_HEIGHT / 2, Rotation2d.kZero),
+            )
+
+            super.addRectangularObstacle(
+                PANTRY_WIDTH,
+                PANTRY_HEIGHT,
+                Pose2d(
+                    FIELD_WIDTH - PANTRY_WIDTH / 2 - PANTRY_DIST,
+                    FIELD_HEIGHT - PANTRY_HEIGHT / 2,
+                    Rotation2d.kZero
+                ),
+            )
+
+            // Add the depots
+            super.addRectangularObstacle(
+                DEPOT_HEIGHT,
+                DEPOT_WIDTH,
+                Pose2d(DEPOT_HEIGHT / 2 + DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
+            )
+
+            super.addRectangularObstacle(
+                DEPOT_HEIGHT,
+                DEPOT_WIDTH,
+                Pose2d(FIELD_WIDTH - DEPOT_HEIGHT / 2 - DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
+            )
+
+            super.addRectangularObstacle(
+                DEPOT_WIDTH,
+                DEPOT_HEIGHT,
+                Pose2d(DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
+            )
+
+            super.addRectangularObstacle(
+                DEPOT_WIDTH,
+                DEPOT_HEIGHT,
+                Pose2d(FIELD_WIDTH - DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
+            )
+        }
+    }
+
+    init {
+        val settings = physicsWorld.getSettings()
+
+        settings.setMinimumAtRestTime(0.02)
+
+        physicsWorld.setSettings(settings)
+    }
+
+    override fun placeGamePiecesOnField() {
+        // TODO: Implement
+    }
+
+    @Synchronized
+    override fun getGamePiecesPosesByType(type: String?): MutableList<Pose3d?>? {
+        val poses = super.getGamePiecesPosesByType(type)
+
+        return poses
+    }
+
+    public override fun simulationSubTick(tickNum: Int) {
+        if (shouldClock && !DriverStation.isAutonomous() && DriverStation.isEnabled()) {
+            clock -= getSimulationDt().`in`(Units.Seconds)
+
+            if (clock <= 0) {
+                clock = 25.0
+            }
+        } else {
+            clock = 25.0
+        }
+
+        super.simulationSubTick(tickNum)
+    }
+
+    fun setShouldRunClock(shouldRunClock: Boolean) {
+        shouldClock = shouldRunClock
+    }
+
+    fun randomInRange(variance: Double): Double = (Math.random() - 0.5) * variance
+}
