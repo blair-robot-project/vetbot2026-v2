@@ -6,6 +6,11 @@ import com.ctre.phoenix6.controls.PositionVoltage
 import com.ctre.phoenix6.controls.VoltageOut
 import com.ctre.phoenix6.hardware.ParentDevice
 import com.ctre.phoenix6.hardware.TalonFX
+import com.revrobotics.PersistMode
+import com.revrobotics.ResetMode
+import com.revrobotics.spark.SparkMax
+import com.revrobotics.spark.config.SparkBaseConfig
+import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.units.Units
 import edu.wpi.first.units.measure.Angle
 import first.robot.Constants.IntakeConstants
@@ -15,7 +20,7 @@ open class IntakeIOHardware : IntakeIO {
     val rightPivot = TalonFX(IntakeConstants.RIGHT_PIVOT_ID)
     val leftPivot = TalonFX(IntakeConstants.LEFT_PIVOT_ID)
     val topRoller = TalonFX(IntakeConstants.TOP_ROLLER_ID)
-    val bottomRoller = TalonFX(IntakeConstants.BOTTOM_ROLLER_ID)
+    val bottomRoller = SparkMax(IntakeConstants.BOTTOM_ROLLER_ID, IntakeConstants.BOTTOM_ROLLER_TYPE)
 
     private val pivotVoltageRequest = VoltageOut(0.0)
     private val pivotPositionRequest = PositionVoltage(0.0)
@@ -41,11 +46,10 @@ open class IntakeIOHardware : IntakeIO {
     private val topRollerStator = topRoller.statorCurrent
     private val topRollerTemp = topRoller.deviceTemp
 
-    private val bottomRollerVoltage = bottomRoller.motorVoltage
-    private val bottomRollerVelocity = bottomRoller.velocity
-    private val bottomRollerSupply = bottomRoller.supplyCurrent
-    private val bottomRollerStator = bottomRoller.statorCurrent
-    private val bottomRollerTemp = bottomRoller.deviceTemp
+    // got rid of voltage and supply because they don't have those?
+    private val bottomRollerVelocity = bottomRoller.encoder.velocity
+    private val bottomRollerStator = bottomRoller.outputCurrent
+    private val bottomRollerTemp = bottomRoller.motorTemperature
 
     private val intakeSignals =
         arrayOf(
@@ -66,11 +70,11 @@ open class IntakeIOHardware : IntakeIO {
             topRollerSupply,
             topRollerStator,
             topRollerTemp,
-            bottomRollerVoltage,
-            bottomRollerVelocity,
-            bottomRollerSupply,
-            bottomRollerStator,
-            bottomRollerTemp,
+            //     bottomRollerVoltage,
+            //        bottomRollerVelocity,
+            //     bottomRollerSupply,
+            //        bottomRollerStator,
+            //       bottomRollerTemp,
         )
 
     private val rightPivotIsConnected: Boolean
@@ -102,22 +106,26 @@ open class IntakeIOHardware : IntakeIO {
                 topRollerStator,
             )
 
-    private val bottomRollerIsConnected: Boolean
-        get() =
-            BaseStatusSignal.isAllGood(
-                bottomRollerVoltage,
-                bottomRollerVelocity,
-                bottomRollerSupply,
-                bottomRollerStator,
-            )
+//    private val bottomRollerIsConnected: Boolean
+    //      get() =
+    //        BaseStatusSignal.isAllGood(
+    //          bottomRollerVoltage,
+    //        bottomRollerVelocity,
+    //      bottomRollerSupply,
+    //    bottomRollerStator,
+    // )
 
     init {
         tryUntilOk(5) { rightPivot.configurator.apply(rightPivotConfig) }
         tryUntilOk(5) { leftPivot.configurator.apply(leftPivotConfig) }
         tryUntilOk(5) { topRoller.configurator.apply(topRollerConfig) }
-        tryUntilOk(5) { bottomRoller.configurator.apply(bottomRollerConfig) }
+        bottomRoller.configure(
+            bottomRollerConfig,
+            ResetMode.kResetSafeParameters,
+            PersistMode.kPersistParameters
+        )
         BaseStatusSignal.setUpdateFrequencyForAll(50.0, *intakeSignals)
-        ParentDevice.optimizeBusUtilizationForAll(rightPivot, leftPivot, topRoller, bottomRoller)
+        ParentDevice.optimizeBusUtilizationForAll(rightPivot, leftPivot, topRoller)
     }
 
     override fun updateInputs(inputs: IntakeIO.IntakeInputs) {
@@ -146,12 +154,12 @@ open class IntakeIOHardware : IntakeIO {
         inputs.topRollerStatorCurrentAmps = topRollerStator.value.`in`(Units.Amps)
         inputs.topRollerTempCelsius = topRollerTemp.value.`in`(Units.Celsius)
 
-        inputs.bottomRollerConnected = bottomRollerIsConnected
-        inputs.bottomRollerAppliedVolts = bottomRollerVoltage.value.`in`(Units.Volts)
-        inputs.bottomRollerVelocityRadsPerSec = bottomRollerVelocity.value.`in`(Units.RadiansPerSecond)
-        inputs.bottomRollerSupplyCurrentAmps = bottomRollerSupply.value.`in`(Units.Amps)
-        inputs.bottomRollerStatorCurrentAmps = bottomRollerStator.value.`in`(Units.Amps)
-        inputs.bottomRollerTempCelsius = bottomRollerTemp.value.`in`(Units.Celsius)
+        //       inputs.bottomRollerConnected = bottomRollerIsConnected
+        //       inputs.bottomRollerAppliedVolts = bottomRollerVoltage.value.`in`(Units.Volts)
+        inputs.bottomRollerVelocityRadsPerSec = bottomRollerVelocity
+        //   inputs.bottomRollerSupplyCurrentAmps = bottomRollerSupply.value.`in`(Units.Amps)
+        inputs.bottomRollerStatorCurrentAmps = bottomRollerStator
+        inputs.bottomRollerTempCelsius = bottomRollerTemp
     }
 
     override fun setPivotVoltage(volts: Double) {
@@ -166,7 +174,7 @@ open class IntakeIOHardware : IntakeIO {
 
     override fun setRollerVoltage(volts: Double) {
         topRoller.setControl(rollerVoltageRequest.withOutput(volts))
-        bottomRoller.setControl(rollerVoltageRequest.withOutput(volts))
+        bottomRoller.setVoltage(volts)
     }
 
     companion object {
@@ -234,18 +242,10 @@ open class IntakeIOHardware : IntakeIO {
             }
 
         val bottomRollerConfig =
-            TalonFXConfiguration().apply {
-                CurrentLimits.apply {
-                    SupplyCurrentLimit = IntakeConstants.ROLLER_SUPPLY_LIMIT
-                    StatorCurrentLimit = IntakeConstants.ROLLER_STATOR_LIMIT
-                }
-
-                MotorOutput.apply {
-                    NeutralMode = IntakeConstants.BOTTOM_ROLLER_NEUTRAL_MODE
-                    Inverted = IntakeConstants.BOTTOM_ROLLER_INVERSION
-                }
-
-                Feedback.SensorToMechanismRatio = IntakeConstants.ROLLER_SENSOR_MECH_RATIO
+            SparkMaxConfig().apply {
+                inverted(false)
+                idleMode(SparkBaseConfig.IdleMode.kBrake)
+                smartCurrentLimit(IntakeConstants.BOTTOM_ROLLER_SUPPLY_LIMIT)
             }
     }
 }

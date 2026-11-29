@@ -2,6 +2,7 @@ package first.robot
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
+import com.revrobotics.spark.SparkLowLevel.MotorType
 import edu.wpi.first.units.Units.Radians
 import edu.wpi.first.units.measure.Angle
 
@@ -23,6 +24,10 @@ object Constants {
         const val LEFT_PIVOT_ID = 2
         const val TOP_ROLLER_ID = 3
         const val BOTTOM_ROLLER_ID = 4
+
+        // rev weirdo
+        val BOTTOM_ROLLER_TYPE = MotorType.kBrushless
+        const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
 
         // hardware config info
         const val PIVOT_SUPPLY_LIMIT = 10.0
@@ -47,7 +52,7 @@ object Constants {
         const val PIVOT_MOI_KG_MM = 0.005 // needs to be  checked
         const val PIVOT_ARM_LENGTH = 2.0 // needs to be checked
         const val PIVOT_MIN_RADS = 0.0 // needs to be checked
-        const val PIVOT_MAX_RADS = 1.0 // needs to be checked
+        const val PIVOT_MAX_RADS = 3.0 // needs to be checked
 
         const val ROLLER_MOI_KG_MM = 0.005 // needs to be checked
         const val ROLLER_GEARING = 2.0 // needs to be checked

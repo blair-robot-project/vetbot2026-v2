@@ -3,6 +3,7 @@ package frc.team449.intake
 import edu.wpi.first.units.Units.Radians
 import edu.wpi.first.units.measure.Angle
 import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import first.robot.Constants.IntakeConstants
 import org.littletonrobotics.junction.Logger
@@ -27,49 +28,50 @@ class IntakeSubsystem(
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
     }
 
-    fun setPivot(pos: Angle) {
-        pivotTargetRads = pos
-        io.setPivotAngle(pos)
-    }
+    fun setPivot(pos: Angle): Command =
+        runOnce {
+            pivotTargetRads = pos
+            io.setPivotAngle(pos)
+        }
 
-    fun runRollers(volts: Double) {
+    fun runRollers(volts: Double): Command = runOnce {
         rollerTargetVolts = volts
         io.setRollerVoltage(volts)
     }
 
     fun deployAndRun(): Command =
-        runOnce {
-            runRollers(5.0)
+        Commands.sequence(
+            runRollers(5.0),
             setPivot(IntakeConstants.PIVOT_DOWN_RADS)
-        }
+        )
 
     fun setToDefault(): Command =
-        runOnce {
-            runRollers(0.0)
+        Commands.sequence(
+            runRollers(0.0),
             setPivot(IntakeConstants.PIVOT_DOWN_RADS)
-        }
+        )
 
     fun feedManip(): Command =
-        runOnce {
-            setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)
+        Commands.sequence(
+            setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS),
             runRollers(-5.0)
-        }
+        )
 
     fun deployAndOuttake(): Command =
-        runOnce {
-            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
+        Commands.sequence(
+            setPivot(IntakeConstants.PIVOT_DOWN_RADS),
             runRollers(-5.0)
-        }
+        )
 
     fun getDepotDirectly(): Command =
-        runOnce {
-            setPivot(IntakeConstants.PIVOT_DEPOT_ANGLE_RADS)
+        Commands.sequence(
+            setPivot(IntakeConstants.PIVOT_DEPOT_ANGLE_RADS),
             runRollers(5.0)
-        }
+        )
 
     fun outtakeInOven(): Command =
-        runOnce {
-            setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS)
+        Commands.sequence(
+            setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS),
             runRollers(-5.0)
-        }
+        )
 }
