@@ -1,8 +1,5 @@
 package frc.team449
 
-import edu.wpi.first.math.geometry.Pose2d
-import edu.wpi.first.math.geometry.Rotation2d
-import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
@@ -22,16 +19,16 @@ object Constants {
 
     // --- PHYSICAL SPECS ---
     const val ROBOT_MASS_KG = 59.8
-    const val ROBOT_WIDTH_INCHES = 35.0 // including bumpers (front to rear)
-    const val ROBOT_LENGTH_INCHES = 34.125 // including bumpers (left to right)
+    const val ROBOT_WIDTH_INCHES = 37.4 // including bumpers (front to rear)
+    const val ROBOT_LENGTH_INCHES = 37.4 // including bumpers (left to right)
 
     object DriveConstants {
         // --- LOOP TIMING ---
         const val ODOMETRY_LOOP_HZ = 100.0
 
         // --- PHYSICAL SPECS ---
-        const val TRACKWIDTH_INCHES = 21.75 // front to rear
-        const val WHEELBASE_INCHES = 21.75 // left to right
+        const val TRACKWIDTH_INCHES = 24.25 // front to rear
+        const val WHEELBASE_INCHES = 24.25 // left to right
         const val WHEEL_COF = 1.4
 
         // --- SPEED LIMITS (STANDARD) ---

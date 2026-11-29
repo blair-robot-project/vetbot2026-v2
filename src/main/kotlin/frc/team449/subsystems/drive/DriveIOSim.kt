@@ -10,9 +10,9 @@ import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.units.Units.*
 import edu.wpi.first.wpilibj.Notifier
-import frc.team449.Arena2026HarvestHavoc
 import frc.team449.Constants
 import frc.team449.Constants.DriveConstants
+import frc.team449.sim.Arena2026HarvestHavoc
 import org.ironmaple.simulation.IntakeSimulation
 import org.ironmaple.simulation.SimulatedArena
 import org.ironmaple.simulation.drivesims.COTS
@@ -117,12 +117,12 @@ class DriveIOSim(
 
     private val intakeSimulation =
         IntakeSimulation.OverTheBumperIntake(
-            "fuel",
+            "Carrot",
             this.mapleSimDrive,
-            Inches.of(Constants.ROBOT_WIDTH_INCHES),
-            Inches.of(9.198),
+            Inches.of(26.0),
+            Inches.of(11.208),
             IntakeSimulation.IntakeSide.FRONT,
-            0,
+            1,
         )
 
     override fun updateInputs(inputs: DriveIO.DriveIOInputs) {
