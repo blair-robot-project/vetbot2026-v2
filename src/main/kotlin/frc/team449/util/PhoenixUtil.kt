@@ -7,7 +7,7 @@ object PhoenixUtil {
     /** Attempts to run the command until no error is produced.  */
     fun tryUntilOk(
         maxAttempts: Int,
-        command: Supplier<StatusCode>,
+        command: Supplier<StatusCode>
     ) {
         for (i in 0 until maxAttempts) {
             val error = command.get()

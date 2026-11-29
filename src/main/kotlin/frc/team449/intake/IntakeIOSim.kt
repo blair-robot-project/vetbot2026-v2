@@ -2,11 +2,11 @@ package frc.team449.intake
 
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import first.robot.Constants
 import first.robot.Constants.IntakeConstants
-import edu.wpi.first.math.util.Units
 
 class IntakeIOSim : IntakeIOHardware() {
     var pivotSim =

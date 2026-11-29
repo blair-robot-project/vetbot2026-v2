@@ -6,10 +6,10 @@ import com.ctre.phoenix6.controls.PositionVoltage
 import com.ctre.phoenix6.controls.VoltageOut
 import com.ctre.phoenix6.hardware.ParentDevice
 import com.ctre.phoenix6.hardware.TalonFX
-import first.robot.Constants.IntakeConstants
-import frc.team449.util.PhoenixUtil.tryUntilOk
 import edu.wpi.first.units.Units
 import edu.wpi.first.units.measure.Angle
+import first.robot.Constants.IntakeConstants
+import frc.team449.util.PhoenixUtil.tryUntilOk
 
 open class IntakeIOHardware : IntakeIO {
     val rightPivot = TalonFX(IntakeConstants.RIGHT_PIVOT_ID)

@@ -1,24 +1,23 @@
 package frc.team449.intake
 
-import edu.wpi.first.wpilibj2.command.SubsystemBase
-import first.robot.Constants.IntakeConstants
-import org.littletonrobotics.junction.Logger
-import org.wpilib.command3.Command
-import edu.wpi.first.math.util.Units
 import edu.wpi.first.units.Units.Radians
 import edu.wpi.first.units.measure.Angle
 import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.SubsystemBase
+import org.littletonrobotics.junction.Logger
 
 class IntakeSubsystem(
-    private val io: IntakeIO,
+    private val io: IntakeIO
 ) : SubsystemBase() {
     private val inputs: IntakeInputsAutoLogged = IntakeInputsAutoLogged()
 
-    var pivotTargetRads: Angle = Units.Radians.of(0.0)
-    var pivotAngleRads: Angle = Units.Radians.of(0.0)
+    var pivotTargetRads: Angle = Radians.of(0.0)
+    val pivotAngleRads: Double
+        get() = inputs.rightPivotPositionRads
 
     var rollerTargetVolts: Double = 0.0
-    var rollerVolts: Double = 0.0
+    val rollerVolts: Double
+        get() = inputs.topRollerAppliedVolts
 
     override fun periodic() {
         io.updateInputs(inputs)
@@ -27,13 +26,13 @@ class IntakeSubsystem(
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
     }
 
-    // Put down (set pivot motors to pivot down rads)
-    fun setPivot(pos: Double): Command =
-        runOnce{
-            pivotTargetRads = pos.`in`(Radians)
-            io.setPivotAngle(Units.Radians.of(pos)
+    fun setPivot(pos: Angle): Command =
+        runOnce {
+            pivotTargetRads = pos
+            io.setPivotAngle(pos)
         }
 
+/*
     // Run rollers
     fun runRollers(volts: Double): Command =
         Command
@@ -121,4 +120,6 @@ class IntakeSubsystem(
                     coroutine.yield()
                 }
             }.named("reset to normal and stop")
+
+ */
 }

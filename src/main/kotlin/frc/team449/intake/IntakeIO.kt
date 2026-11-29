@@ -1,7 +1,7 @@
 package frc.team449.intake
 
-import org.littletonrobotics.junction.AutoLog
 import edu.wpi.first.units.measure.*
+import org.littletonrobotics.junction.AutoLog
 
 interface IntakeIO {
     @AutoLog
