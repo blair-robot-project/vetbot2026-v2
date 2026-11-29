@@ -16,7 +16,6 @@ object Constants {
         val WRIST_NEUTRAL_MODE = NeutralModeValue.Brake
         val ROLL_NEUTRAL_MODE = NeutralModeValue.Coast
 
-
         // --- CURRENT LIMITS (amps) ---
         const val ROLL_SUPPLY_LIMIT = 30.0
         const val ROLL_STATOR_LIMIT = 60.0
@@ -37,11 +36,11 @@ object Constants {
 
         // --- WRIST PIVOT (sim) ---
         const val WRIST_MOI_KG_MM = 0.0340
-        const val ARM_LENGTH_METERS = 0.3
+        const val ARM_LENGTH_METERS = 0.314
         const val MIN_ANGLE_RADS = 0.0
-        const val MAX_ANGLE_RADS = Math.PI / 2
+        const val MAX_ANGLE_RADS = Math.PI
         const val WRIST_GEARING = 30.80
 
-        const val ROLL_VOLTAGE = 6.0 //random
+        const val ROLL_VOLTAGE = 6.0 // random
     }
 }

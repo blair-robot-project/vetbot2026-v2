@@ -9,7 +9,8 @@ import frc.team449.manip.ManipIOSubsystem
  * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and button mappings) should be declared here.
  */
-class RobotContainer {
+class
+RobotContainer {
     // The container for the robot. Contains subsystems, OI devices, and commands.
     val driverController: CommandXboxController = CommandXboxController(0)
     val manipulator: ManipIOSubsystem = ManipIOSubsystem(ManipIOSim())
