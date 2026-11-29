@@ -1,7 +1,5 @@
 package frc.team449
 
-import edu.wpi.first.units.Units.Radians
-
 class Bindings(
     val robotContainer: RobotContainer
 ) {
@@ -10,10 +8,42 @@ class Bindings(
     fun bindControls() {
         driver
             .x()
-            .onTrue(
-                robotContainer.intake.setPivot(Radians.of(2.0)),
+            .whileTrue(
+                robotContainer.intake.deployAndRun(),
             ).onFalse(
-                robotContainer.intake.setPivot(Radians.of(0.0))
+                robotContainer.intake.setToDefault()
+            )
+
+        driver
+            .y()
+            .onTrue(
+                robotContainer.intake.feedManip()
+            ).onFalse(
+                robotContainer.intake.setToDefault()
+            )
+
+        driver
+            .leftBumper()
+            .onTrue(
+                robotContainer.intake.deployAndOuttake()
+            ).onFalse(
+                robotContainer.intake.setToDefault()
+            )
+
+        driver
+            .a()
+            .onTrue(
+                robotContainer.intake.outtakeInOven()
+            ).onFalse(
+                robotContainer.intake.setToDefault()
+            )
+
+        driver
+            .b()
+            .onTrue(
+                robotContainer.intake.getDepotDirectly()
+            ).onFalse(
+                robotContainer.intake.setToDefault()
             )
     }
 }

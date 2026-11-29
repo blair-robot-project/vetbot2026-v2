@@ -4,6 +4,7 @@ import edu.wpi.first.units.Units.Radians
 import edu.wpi.first.units.measure.Angle
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
+import first.robot.Constants.IntakeConstants
 import org.littletonrobotics.junction.Logger
 
 class IntakeSubsystem(
@@ -26,100 +27,49 @@ class IntakeSubsystem(
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
     }
 
-    fun setPivot(pos: Angle): Command =
+    fun setPivot(pos: Angle) {
+        pivotTargetRads = pos
+        io.setPivotAngle(pos)
+    }
+
+    fun runRollers(volts: Double) {
+        rollerTargetVolts = volts
+        io.setRollerVoltage(volts)
+    }
+
+    fun deployAndRun(): Command =
         runOnce {
-            pivotTargetRads = pos
-            io.setPivotAngle(pos)
+            runRollers(5.0)
+            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
         }
 
-/*
-    // Run rollers
-    fun runRollers(volts: Double): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                rollerTargetVolts = volts
-                while (true) {
-                    io.setRollerVoltage(volts)
-                    coroutine.yield()
-                }
-            }.named("run rollers")
+    fun setToDefault(): Command =
+        runOnce {
+            runRollers(0.0)
+            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
+        }
 
-    // Pick up piece: put the pivot down, runRollers
-    fun pickUpPiece(): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_DOWN_RADS)
-                    coroutine.await(runRollers(5.0))
-                    coroutine.yield()
-                }
-            }.named("pick up piece")
+    fun feedManip(): Command =
+        runOnce {
+            setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)
+            runRollers(-5.0)
+        }
 
-    // Feed to manip
-    // put the pivot up
-    // run rollers backwards
-    fun feedToManip(): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)
-                    coroutine.await(runRollers(-5.0))
-                    coroutine.yield()
-                }
-            }.named("feed to manip")
-
-    fun downAndOuttake(): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_DOWN_RADS)
-                    coroutine.await(runRollers(-5.0))
-                    coroutine.yield()
-                }
-            }.named("down and outtake")
+    fun deployAndOuttake(): Command =
+        runOnce {
+            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
+            runRollers(-5.0)
+        }
 
     fun getDepotDirectly(): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_DEPOT_ANGLE_RADS)
-                    coroutine.await(runRollers(5.0))
-                    coroutine.yield()
-                }
-            }.named("intake depot directly")
+        runOnce {
+            setPivot(IntakeConstants.PIVOT_DEPOT_ANGLE_RADS)
+            runRollers(5.0)
+        }
 
     fun outtakeInOven(): Command =
-        Command
-            .requiring(
-                this,
-            ).executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS)
-                    coroutine.await(runRollers(-5.0))
-                    coroutine.yield()
-                }
-            }.named("outtake in oven")
-
-    fun resetToNormalAndStop(): Command =
-        Command
-            .requiring(this)
-            .executing { coroutine ->
-                while (true) {
-                    setPivot(IntakeConstants.PIVOT_DOWN_RADS)
-                    coroutine.await(runRollers(0.0))
-                    coroutine.yield()
-                }
-            }.named("reset to normal and stop")
-
- */
+        runOnce {
+            setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS)
+            runRollers(-5.0)
+        }
 }

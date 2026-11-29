@@ -2,6 +2,8 @@ package first.robot
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
+import edu.wpi.first.units.Units.Radians
+import edu.wpi.first.units.measure.Angle
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -51,9 +53,9 @@ object Constants {
         const val ROLLER_GEARING = 2.0 // needs to be checked
 
         // SUBSYSTEM STUFF
-        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.394 // needs to be checked
-        const val PIVOT_DOWN_RADS: Double = 0.0 // needs to be checked
-        const val PIVOT_DEPOT_ANGLE_RADS: Double = 1.0 // needs to be checked
-        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.5 // needs to be checked
+        val PIVOT_FEED_MANIP_ANGLE_RADS: Angle = Radians.of(2.394) // needs to be checked
+        val PIVOT_DOWN_RADS: Angle = Radians.of(0.0) // needs to be checked
+        val PIVOT_DEPOT_ANGLE_RADS: Angle = Radians.of(2.0) // needs to be checked
+        val PIVOT_OVEN_ANGLE_RADS: Angle = Radians.of(1.0) // needs to be checked
     }
 }
