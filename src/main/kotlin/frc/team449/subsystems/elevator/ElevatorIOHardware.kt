@@ -1,88 +1,86 @@
 package frc.team449.subsystems.elevator
 
 import com.ctre.phoenix6.BaseStatusSignal
-import com.ctre.phoenix6.CANBus
 import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
 import com.ctre.phoenix6.controls.PositionVoltage
 import com.ctre.phoenix6.hardware.TalonFX
 import edu.wpi.first.units.Units
-import first.robot.subsystems.elevator.ElevatorIO
 import frc.team449.Constants.ElevatorConstants
 
 open class ElevatorIOHardware : ElevatorIO {
-    val leftMotor = TalonFX(ElevatorConstants.LEFT_ID, CANBus())
-    val rightMotor = TalonFX(ElevatorConstants.RIGHT_ID, CANBus())
+    val bottomMotor = TalonFX(ElevatorConstants.BOTTOM_ID)
+    val topMotor = TalonFX(ElevatorConstants.TOP_ID)
 
     val positionRequest = PositionVoltage(0.0)
 
-    private val leftVoltage = leftMotor.motorVoltage
-    private val leftVelocity = leftMotor.velocity
-    private val leftSupplyCurrent = leftMotor.supplyCurrent
-    private val leftStatorCurrent = leftMotor.statorCurrent
-    private val leftTemp = leftMotor.deviceTemp
+    private val bottomVoltage = bottomMotor.motorVoltage
+    private val bottomVelocity = bottomMotor.velocity
+    private val bottomSupplyCurrent = bottomMotor.supplyCurrent
+    private val bottomStatorCurrent = bottomMotor.statorCurrent
+    private val bottomTemp = bottomMotor.deviceTemp
 
-    private val rightVoltage = rightMotor.motorVoltage
-    private val rightVelocity = rightMotor.velocity
-    private val rightSupplyCurrent = rightMotor.supplyCurrent
-    private val rightStatorCurrent = rightMotor.statorCurrent
-    private val rightTemp = rightMotor.deviceTemp
+    private val topVoltage = topMotor.motorVoltage
+    private val topVelocity = topMotor.velocity
+    private val topSupplyCurrent = topMotor.supplyCurrent
+    private val topStatorCurrent = topMotor.statorCurrent
+    private val topTemp = topMotor.deviceTemp
 
-    private val isLeftConnected: Boolean =
+    private val isBottomConnected: Boolean =
         BaseStatusSignal.isAllGood(
-            leftVoltage,
-            leftVelocity,
-            leftStatorCurrent,
+            bottomVoltage,
+            bottomVelocity,
+            bottomStatorCurrent,
         )
-    private val isRightConnected: Boolean =
+    private val isTopConnected: Boolean =
         BaseStatusSignal.isAllGood(
-            rightVoltage,
-            rightVelocity,
-            rightStatorCurrent,
+            topVoltage,
+            topVelocity,
+            topStatorCurrent,
         )
 
     private val elevatorSignals =
         arrayOf(
-            leftVoltage,
-            leftVelocity,
-            leftSupplyCurrent,
-            leftStatorCurrent,
-            leftTemp,
-            rightVoltage,
-            rightVelocity,
-            rightSupplyCurrent,
-            rightStatorCurrent,
-            rightTemp,
+            bottomVoltage,
+            bottomVelocity,
+            bottomSupplyCurrent,
+            bottomStatorCurrent,
+            bottomTemp,
+            topVoltage,
+            topVelocity,
+            topSupplyCurrent,
+            topStatorCurrent,
+            topTemp,
         )
 
     init {
-        leftMotor.configurator.apply(leftMotorConfig, 0.25)
-        rightMotor.configurator.apply(rightMotorConfig, 0.25)
+        bottomMotor.configurator.apply(bottomMotorConfig, 0.25)
+        topMotor.configurator.apply(topMotorConfig, 0.25)
     }
 
     override fun updateInputs(input: ElevatorIO.ElevatorIOInputs) {
         BaseStatusSignal.refreshAll(*elevatorSignals)
-        input.leftConnected = isLeftConnected
-        input.leftAppliedVoltage = leftVoltage.value.`in`(Units.Volts)
-        input.leftVelocityRadPerSec = leftVelocity.value.`in`(Units.RadiansPerSecond)
-        input.leftSupplyCurrentAmps = leftSupplyCurrent.value.`in`(Units.Amps)
-        input.leftStatorCurrentAmps = leftStatorCurrent.value.`in`(Units.Amps)
-        input.leftTempCelsius = leftTemp.value.`in`(Units.Celsius)
+        input.bottomConnected = isBottomConnected
+        input.bottomAppliedVoltage = bottomVoltage.value.`in`(Units.Volts)
+        input.bottomVelocityRadPerSec = bottomVelocity.value.`in`(Units.RadiansPerSecond)
+        input.bottomSupplyCurrentAmps = bottomSupplyCurrent.value.`in`(Units.Amps)
+        input.bottomStatorCurrentAmps = bottomStatorCurrent.value.`in`(Units.Amps)
+        input.bottomTempCelsius = bottomTemp.value.`in`(Units.Celsius)
 
-        input.rightConnected = isRightConnected
-        input.rightAppliedVoltage = rightVoltage.value.`in`(Units.Volts)
-        input.rightVelocityRadPerSec = rightVelocity.value.`in`(Units.RadiansPerSecond)
-        input.rightSupplyCurrentAmps = rightSupplyCurrent.value.`in`(Units.Amps)
-        input.rightStatorCurrentAmps = rightStatorCurrent.value.`in`(Units.Amps)
-        input.rightTempCelsius = rightTemp.value.`in`(Units.Celsius)
+        input.topConnected = isTopConnected
+        input.topAppliedVoltage = topVoltage.value.`in`(Units.Volts)
+        input.topVelocityRadPerSec = topVelocity.value.`in`(Units.RadiansPerSecond)
+        input.topSupplyCurrentAmps = topSupplyCurrent.value.`in`(Units.Amps)
+        input.topStatorCurrentAmps = topStatorCurrent.value.`in`(Units.Amps)
+        input.topTempCelsius = topTemp.value.`in`(Units.Celsius)
 
-        input.elevatorPosMeters = leftMotor.position.valueAsDouble
+        input.elevatorPosMeters = bottomMotor.position.valueAsDouble
     }
 
     override fun setPosition(posMeters: Double) {
         positionRequest.withPosition(posMeters)
-        leftMotor.setControl(positionRequest)
-        rightMotor.setControl(positionRequest)
+        bottomMotor.setControl(positionRequest)
+        topMotor.setControl(positionRequest)
     }
 
     companion object {
@@ -95,14 +93,14 @@ open class ElevatorIOHardware : ElevatorIO {
                 kV = ElevatorConstants.KV
                 kG = ElevatorConstants.KG
             }
-        val leftMotorConfig =
+        val bottomMotorConfig =
             TalonFXConfiguration().apply {
                 CurrentLimits.apply {
                     SupplyCurrentLimit = ElevatorConstants.TALON_SUPPLY_LIMIT
                     StatorCurrentLimit = ElevatorConstants.TALON_STATOR_LIMIT
                 }
                 MotorOutput.apply {
-                    Inverted = ElevatorConstants.LEFT_INVERSION
+                    Inverted = ElevatorConstants.BOTTOM_INVERSION
                     NeutralMode = ElevatorConstants.TALON_NEUTRAL_MODE
                 }
                 Feedback.apply {
@@ -110,14 +108,14 @@ open class ElevatorIOHardware : ElevatorIO {
                 }
                 Slot0 = talonSlot0Configs
             }
-        val rightMotorConfig =
+        val topMotorConfig =
             TalonFXConfiguration().apply {
                 CurrentLimits.apply {
                     SupplyCurrentLimit = ElevatorConstants.TALON_SUPPLY_LIMIT
                     StatorCurrentLimit = ElevatorConstants.TALON_STATOR_LIMIT
                 }
                 MotorOutput.apply {
-                    Inverted = ElevatorConstants.RIGHT_INVERSION
+                    Inverted = ElevatorConstants.TOP_INVERSION
                     NeutralMode = ElevatorConstants.TALON_NEUTRAL_MODE
                 }
                 Feedback.apply {

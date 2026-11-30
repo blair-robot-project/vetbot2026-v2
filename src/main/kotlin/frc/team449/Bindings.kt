@@ -11,5 +11,8 @@ class Bindings(
         driverController.x().onTrue(
             robotContainer.elevator.moveElevator(1.0),
         )
+        driverController.a().onTrue(
+            robotContainer.elevator.moveElevator(0.5),
+        )
     }
 }

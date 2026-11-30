@@ -2,8 +2,6 @@ package frc.team449.subsystems.elevator
 
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
-import first.robot.subsystems.elevator.ElevatorIO
-import first.robot.subsystems.elevator.ElevatorIOInputsAutoLogged
 import org.littletonrobotics.junction.Logger
 
 class ElevatorSubsystem(

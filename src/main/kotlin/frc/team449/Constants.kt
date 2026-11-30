@@ -2,6 +2,7 @@ package frc.team449
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
+import edu.wpi.first.math.util.Units
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -18,8 +19,8 @@ object Constants {
 
     object ElevatorConstants {
         // --- MOTOR IDS ---
-        const val LEFT_ID = 6
-        const val RIGHT_ID = 7
+        const val BOTTOM_ID = 13
+        const val TOP_ID = 14
 
         // --- PID VALUES ---
         const val KP: Double = 16.667
@@ -36,12 +37,12 @@ object Constants {
         val TALON_NEUTRAL_MODE = NeutralModeValue.Brake
 
         // --- TALON INVERSION ---
-        val LEFT_INVERSION = InvertedValue.CounterClockwise_Positive
-        val RIGHT_INVERSION = InvertedValue.Clockwise_Positive
+        val BOTTOM_INVERSION = InvertedValue.CounterClockwise_Positive
+        val TOP_INVERSION = InvertedValue.Clockwise_Positive
 
         // --- MECHANICAL SPECS ---
         const val DRUM_RADIUS: Double = 0.028648
-        const val CARRIAGE_MASS: Double = 5.0 // Waiting for CAD to be done completely
+        val CARRIAGE_MASS: Double = Units.lbsToKilograms(4.341 + 9.119)
         const val GEAR_RATIO: Double = 50.0 / 12.0
         const val MIN_ELEVATOR_HEIGHT: Double = 0.0
         const val MAX_ELEVATOR_HEIGHT: Double = 2.0574

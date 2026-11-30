@@ -3,9 +3,9 @@ package frc.team449.subsystems.elevator
 import com.ctre.phoenix6.sim.TalonFXSimState
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.wpilibj.simulation.ElevatorSim
-import first.robot.subsystems.elevator.ElevatorIO
 import frc.team449.Constants
 import frc.team449.Constants.ElevatorConstants
+
 class ElevatorIOSim : ElevatorIOHardware() {
     private val elevatorSim: ElevatorSim =
         ElevatorSim(
@@ -19,26 +19,26 @@ class ElevatorIOSim : ElevatorIOHardware() {
             ElevatorConstants.MIN_ELEVATOR_HEIGHT,
         )
 
-    val leftMotorSim: TalonFXSimState = leftMotor.simState
-    val rightMotorSim: TalonFXSimState = rightMotor.simState
+    val bottomMotorSim: TalonFXSimState = bottomMotor.simState
+    val topMotorSim: TalonFXSimState = topMotor.simState
 
     override fun updateInputs(input: ElevatorIO.ElevatorIOInputs) {
         super.updateInputs(input)
 
-        leftMotorSim.setSupplyVoltage(12.0)
-        rightMotorSim.setSupplyVoltage(12.0)
+        bottomMotorSim.setSupplyVoltage(12.0)
+        topMotorSim.setSupplyVoltage(12.0)
 
-        elevatorSim.setInputVoltage(leftMotorSim.motorVoltage)
+        elevatorSim.setInputVoltage(bottomMotorSim.motorVoltage)
         elevatorSim.update(Constants.LOOP_TIME)
 
         val elevatorMotorPosition =
             (elevatorSim.positionMeters / (2.0 * Math.PI * ElevatorConstants.DRUM_RADIUS)) * ElevatorConstants.GEAR_RATIO
-        leftMotorSim.setRawRotorPosition(elevatorMotorPosition)
-        rightMotorSim.setRawRotorPosition(elevatorMotorPosition)
+        bottomMotorSim.setRawRotorPosition(elevatorMotorPosition)
+        topMotorSim.setRawRotorPosition(elevatorMotorPosition)
 
         val elevatorMotorVelocity =
             (elevatorSim.velocityMetersPerSecond / (2.0 * Math.PI * ElevatorConstants.DRUM_RADIUS)) * ElevatorConstants.GEAR_RATIO
-        leftMotorSim.setRotorVelocity(elevatorMotorVelocity)
-        rightMotorSim.setRotorVelocity(elevatorMotorVelocity)
+        bottomMotorSim.setRotorVelocity(elevatorMotorVelocity)
+        topMotorSim.setRotorVelocity(elevatorMotorVelocity)
     }
 }
