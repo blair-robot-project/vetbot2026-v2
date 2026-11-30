@@ -28,7 +28,7 @@ class IntakeIOSim : IntakeIOHardware() {
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getKrakenX60(1),
                 IntakeConstants.ROLLER_MOI_KG_MM,
-                IntakeConstants.ROLLER_GEARING,
+                IntakeConstants.TOP_ROLLER_GEARING,
             ),
             DCMotor.getKrakenX60(2),
         )
@@ -38,7 +38,7 @@ class IntakeIOSim : IntakeIOHardware() {
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getNEO(1),
                 IntakeConstants.ROLLER_MOI_KG_MM,
-                IntakeConstants.ROLLER_GEARING
+                IntakeConstants.BOTTOM_ROLLER_GEARING
             ),
             DCMotor.getNEO(1)
         )
@@ -49,11 +49,8 @@ class IntakeIOSim : IntakeIOHardware() {
     private val bottomRollerSim = SparkMaxSim(bottomRoller, DCMotor.getNEO(1))
 
     override fun updateInputs(inputs: IntakeIO.IntakeInputs) {
-        super.updateInputs(inputs)
-
         rightPivotSim.setSupplyVoltage(12.0)
         leftPivotSim.setSupplyVoltage(12.0)
-        pivotSim.update(Constants.LOOP_TIME)
         pivotSim.setInput(rightPivotSim.motorVoltage)
 
         rightPivotSim.setRotorVelocity(
@@ -72,24 +69,27 @@ class IntakeIOSim : IntakeIOHardware() {
             Units.radiansToRotations(pivotSim.angleRads) *
                 IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
+        pivotSim.update(Constants.LOOP_TIME)
 
         topRollerSim.setSupplyVoltage(12.0)
         topRollerFlywheelSim.setInput(topRollerSim.motorVoltage)
-        topRollerFlywheelSim.update(Constants.LOOP_TIME)
         topRollerSim.setRotorVelocity(
             Units.radiansToRotations(topRollerFlywheelSim.angularVelocityRadPerSec) *
-                IntakeConstants.ROLLER_SENSOR_MECH_RATIO,
+                IntakeConstants.TOP_ROLLER_SENSOR_MECH_RATIO,
         )
+        topRollerFlywheelSim.update(Constants.LOOP_TIME)
 
         bottomRollerSim.busVoltage = 12.0
-        bottomRollerFlywheelSim.update(Constants.LOOP_TIME)
         bottomRollerFlywheelSim.setInput(bottomRollerSim.appliedOutput * 12.0)
         bottomRollerSim.iterate(
             Units.radiansPerSecondToRotationsPerMinute(
-                bottomRollerFlywheelSim.angularVelocityRadPerSec * IntakeConstants.ROLLER_SENSOR_MECH_RATIO
+                bottomRollerFlywheelSim.angularVelocityRadPerSec * IntakeConstants.BOTTOM_ROLLER_SENSOR_MECH_RATIO
             ),
             RoboRioSim.getVInVoltage(),
             Constants.LOOP_TIME
         )
+        bottomRollerFlywheelSim.update(Constants.LOOP_TIME)
+
+        super.updateInputs(inputs)
     }
 }

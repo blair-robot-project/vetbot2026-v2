@@ -238,12 +238,12 @@ open class IntakeIOHardware : IntakeIO {
                     Inverted = IntakeConstants.TOP_ROLLER_INVERSION
                 }
 
-                Feedback.SensorToMechanismRatio = IntakeConstants.ROLLER_SENSOR_MECH_RATIO
+                Feedback.SensorToMechanismRatio = IntakeConstants.TOP_ROLLER_SENSOR_MECH_RATIO
             }
 
         val bottomRollerConfig =
             SparkMaxConfig().apply {
-                inverted(false)
+                inverted(IntakeConstants.BOTTOM_ROLLER_INVERSION)
                 idleMode(SparkBaseConfig.IdleMode.kBrake)
                 smartCurrentLimit(IntakeConstants.BOTTOM_ROLLER_SUPPLY_LIMIT)
             }

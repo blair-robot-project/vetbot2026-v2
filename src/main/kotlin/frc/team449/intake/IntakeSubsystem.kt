@@ -48,7 +48,7 @@ class IntakeSubsystem(
     fun setToDefault(): Command =
         Commands.sequence(
             runRollers(0.0),
-            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
+            setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)
         )
 
     fun feedManip(): Command =

@@ -36,29 +36,30 @@ object Constants {
         const val ROLLER_STATOR_LIMIT = 60.0
 
         val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
-        val RIGHT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive // needs to be checked
+        val RIGHT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
         val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
-        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive // needs to be checked
+        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
         val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
-        val TOP_ROLLER_INVERSION = InvertedValue.Clockwise_Positive // needs to be checked
-        val BOTTOM_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
-        val BOTTOM_ROLLER_INVERSION = InvertedValue.Clockwise_Positive // needs to be checked
+        val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
+        const val BOTTOM_ROLLER_INVERSION = true
 
-        const val PIVOT_SENSOR_MECH_RATIO = 52.0 // needs to be checked
-        const val ROLLER_SENSOR_MECH_RATIO = 4.0 / 3 // needs to be checked
+        const val PIVOT_SENSOR_MECH_RATIO = 1.0 / 48.0
+        const val TOP_ROLLER_SENSOR_MECH_RATIO = 1.0 / 3.0
+        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 1.0 / 2.0
+        const val BOTTOM_ROLLER_GEARING = 1.0 / 2.0
 
         // SIM STUFF
-        const val PIVOT_GEARING = 2.0 // needs to be checked
+        const val PIVOT_GEARING = 1.0 / 48.0 // checked
         const val PIVOT_MOI_KG_MM = 0.005 // needs to be  checked
-        const val PIVOT_ARM_LENGTH = 2.0 // needs to be checked
-        const val PIVOT_MIN_RADS = 0.0 // needs to be checked
-        const val PIVOT_MAX_RADS = 3.0 // needs to be checked
+        const val PIVOT_ARM_LENGTH = 0.3 // needs to be checked
+        const val PIVOT_MIN_RADS = 0.0
+        const val PIVOT_MAX_RADS = 2.305
 
         const val ROLLER_MOI_KG_MM = 0.005 // needs to be checked
-        const val ROLLER_GEARING = 2.0 // needs to be checked
+        const val TOP_ROLLER_GEARING = 1.0 / 3.0
 
         // SUBSYSTEM STUFF
-        val PIVOT_FEED_MANIP_ANGLE_RADS: Angle = Radians.of(2.394) // needs to be checked
+        val PIVOT_FEED_MANIP_ANGLE_RADS: Angle = Radians.of(2.305)
         val PIVOT_DOWN_RADS: Angle = Radians.of(0.0) // needs to be checked
         val PIVOT_DEPOT_ANGLE_RADS: Angle = Radians.of(2.0) // needs to be checked
         val PIVOT_OVEN_ANGLE_RADS: Angle = Radians.of(1.0) // needs to be checked
