@@ -9,19 +9,19 @@ class ManipIOSubsystem(
     private val io: ManipIO
 ) : SubsystemBase() {
     private val inputs: ManipIOInputsAutoLogged = ManipIOInputsAutoLogged()
-
+    var rollerTargetVoltage: Double = 0.0
     var wristTargetRads: Double = 0.0
     override fun periodic() {
         io.updateInputs(inputs)
-
         Logger.processInputs("Manipulator", inputs)
         Logger.recordOutput("Manipulator/WristTarget", wristTargetRads)
-        Logger.recordOutput("Manipulator/RollVoltage", inputs.rollMotorAppliedVoltage)
+        Logger.recordOutput("Manipulator/RollerTargetVoltage", rollerTargetVoltage)
     }
 
     fun setRollerVoltage(voltage: Double): Command =
-        run {
-            io.setRollVoltage(voltage)
+        runOnce {
+            rollerTargetVoltage = voltage
+            io.setRollerVoltage(voltage)
         }
 
     fun setWristPosition(setpoint: Double): Command =
@@ -33,6 +33,7 @@ class ManipIOSubsystem(
     // does NOT freeze the wrist
     fun stopRoller(): Command =
         runOnce {
-            io.setRollVoltage(0.0)
+            rollerTargetVoltage = 0.0
+            io.setRollerVoltage(0.0)
         }
 }

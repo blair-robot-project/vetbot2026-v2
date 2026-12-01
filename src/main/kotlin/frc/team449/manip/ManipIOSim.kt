@@ -9,7 +9,7 @@ import frc.team449.Constants
 import frc.team449.Constants.ManipConstants
 
 class ManipIOSim : ManipIOHardware() {
-    private val rollSim: FlywheelSim =
+    private val rollerSim: FlywheelSim =
         FlywheelSim(
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getKrakenX44(1),
@@ -31,7 +31,7 @@ class ManipIOSim : ManipIOHardware() {
             ManipConstants.MIN_ANGLE_RADS,
         )
 
-    private val rollMotorSim = rollMotor.simState
+    private val rollerMotorSim = rollerMotor.simState
     private val wristMotorSim = wristMotor.simState
     init {
         wristMotorSim.setRawRotorPosition(
@@ -43,12 +43,12 @@ class ManipIOSim : ManipIOHardware() {
         super.updateInputs(inputs)
 
         // roller
-        rollMotorSim.setSupplyVoltage(12.0)
-        rollSim.setInput(rollMotorSim.motorVoltage)
-        rollSim.update(Constants.LOOP_TIME)
+        rollerMotorSim.setSupplyVoltage(12.0)
+        rollerSim.setInput(rollerMotorSim.motorVoltage)
+        rollerSim.update(Constants.LOOP_TIME)
 
-        val rollRotorRps = Units.radiansToRotations(rollSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
-        rollMotorSim.setRotorVelocity(rollRotorRps)
+        val rollRotorRps = Units.radiansToRotations(rollerSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
+        rollerMotorSim.setRotorVelocity(rollRotorRps)
 
         // wrist
         wristMotorSim.setSupplyVoltage(12.0)

@@ -14,49 +14,44 @@ import frc.team449.Constants.ManipConstants
 
 open class ManipIOHardware : ManipIO {
 
-    val rollMotor = TalonFX(ManipConstants.ROLL_ID, CANBus())
+    val rollerMotor = TalonFX(ManipConstants.ROLL_ID, CANBus())
     val wristMotor = TalonFX(ManipConstants.WRIST_ID, CANBus())
 
     private val rollVoltageRequest = VoltageOut(0.0)
     private val wristPositionRequest = PositionVoltage(0.0)
 
-    private val rollVoltage = rollMotor.motorVoltage
-    private val rollPosition = rollMotor.position
-    private val rollVelocity = rollMotor.velocity
-
+    private val rollerVoltage = rollerMotor.motorVoltage
+    private val rollerVelocity = rollerMotor.velocity
     private val wristVoltage = wristMotor.motorVoltage
     private val wristPosition = wristMotor.position
     private val wristVelocity = wristMotor.velocity
 
     private val manipSignals =
         arrayOf(
-            rollVoltage,
-            rollPosition,
-            rollVelocity,
+            rollerVoltage,
+            rollerVelocity,
             wristVoltage,
             wristPosition,
             wristVelocity,
         )
 
     init {
-        rollMotor.configurator.apply(rollMotorConfig)
+        rollerMotor.configurator.apply(rollMotorConfig)
         wristMotor.configurator.apply(wristMotorConfig)
     }
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         BaseStatusSignal.refreshAll(*manipSignals)
 
-        inputs.rollMotorAppliedVoltage = rollVoltage.value.`in`(Units.Volts)
-        inputs.rollMotorPosition = rollPosition.value.`in`(Units.Radians)
-        inputs.rollMotorVelocity = rollVelocity.value.`in`(Units.RadiansPerSecond)
-
+        inputs.rollerMotorAppliedVoltage = rollerVoltage.value.`in`(Units.Volts)
+        inputs.rollerMotorVelocity = rollerVelocity.value.`in`(Units.RadiansPerSecond)
         inputs.wristMotorAngle = Rotation2d(wristPosition.value.`in`(Units.Radians))
         inputs.wristMotorVelocity = wristVelocity.value.`in`(Units.RadiansPerSecond)
         inputs.wristMotorVoltage = wristVoltage.value.`in`(Units.Volts)
     }
 
-    override fun setRollVoltage(voltage: Double) {
-        rollMotor.setControl(rollVoltageRequest.withOutput(voltage))
+    override fun setRollerVoltage(voltage: Double) {
+        rollerMotor.setControl(rollVoltageRequest.withOutput(voltage))
     }
 
     override fun setWristAngle(angleRads: Double) {

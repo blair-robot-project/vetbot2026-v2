@@ -6,11 +6,11 @@ import org.littletonrobotics.junction.AutoLog
 interface ManipIO {
     @AutoLog
     open class ManipIOInputs {
-        @JvmField var rollMotorAppliedVoltage = 0.0
+        @JvmField var rollerMotorAppliedVoltage = 0.0
 
-        @JvmField var rollMotorPosition = 0.0
+        @JvmField var rollerMotorPosition = 0.0
 
-        @JvmField var rollMotorVelocity = 0.0
+        @JvmField var rollerMotorVelocity = 0.0
 
         @JvmField var wristMotorVoltage = 0.0
 
@@ -21,7 +21,7 @@ interface ManipIO {
 
     fun updateInputs(inputs: ManipIOInputs) {}
 
-    fun setRollVoltage(voltage: Double) {}
+    fun setRollerVoltage(voltage: Double) {}
 
     fun setWristAngle(angleRads: Double) {}
 }
