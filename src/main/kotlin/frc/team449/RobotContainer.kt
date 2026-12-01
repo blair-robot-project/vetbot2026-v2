@@ -7,6 +7,10 @@ import frc.team449.subsystems.drive.DriveIO
 import frc.team449.subsystems.drive.DriveIOHardware
 import frc.team449.subsystems.drive.DriveIOSim
 import frc.team449.subsystems.drive.DriveSubsystem
+import frc.team449.subsystems.elevator.ElevatorIO
+import frc.team449.subsystems.elevator.ElevatorIOHardware
+import frc.team449.subsystems.elevator.ElevatorIOSim
+import frc.team449.subsystems.elevator.ElevatorSubsystem
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
@@ -43,19 +47,6 @@ object RobotContainer {
                 }
             },
         )
-
-    val bindings = Bindings(this)
-}
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController
-import frc.team449.subsystems.elevator.ElevatorIO
-import frc.team449.subsystems.elevator.ElevatorIOHardware
-import frc.team449.subsystems.elevator.ElevatorIOSim
-import frc.team449.subsystems.elevator.ElevatorSubsystem
-import frc.team449.Constants.Mode
-
-object RobotContainer {
-    val driverController: CommandXboxController = CommandXboxController(0)
-
     val elevator: ElevatorSubsystem =
         ElevatorSubsystem(
             when (Constants.CURRENT_MODE) {
@@ -73,4 +64,5 @@ object RobotContainer {
             },
         )
 
+    val bindings = Bindings(this)
 }

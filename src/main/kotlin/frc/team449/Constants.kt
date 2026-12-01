@@ -1,5 +1,8 @@
 package frc.team449
 
+import com.ctre.phoenix6.signals.InvertedValue
+import com.ctre.phoenix6.signals.NeutralModeValue
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
@@ -64,33 +67,6 @@ object Constants {
         const val DEPOT_WALL_DIST_VERT_METERS = 27.766 * 0.0254
         const val DEPOT_WALL_DIST_HORIZ_METERS = 142.611 * 0.0254
     }
-}
-import com.ctre.phoenix6.signals.InvertedValue
-import com.ctre.phoenix6.signals.NeutralModeValue
-import edu.wpi.first.math.util.Units
-import edu.wpi.first.wpilibj.RobotBase
-
-/**
- * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
- * constants. This class should not be used for any other purpose. All constants should be declared
- * globally (i.e. public static). Do not put anything functional in this class.
- *
- *
- * It is advised to statically import this class (or one of its inner classes) wherever the
- * constants are needed, to reduce verbosity.
- */
-object Constants {
-    // --- OPERATIONAL MODES ---
-    enum class Mode {
-        REAL,
-        SIM,
-        REPLAY,
-    }
-
-    val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
-
-    // --- SYSTEM TIMING ---
-    const val LOOP_TIME = 0.02
 
     object ElevatorConstants {
         // --- MOTOR IDS ---
