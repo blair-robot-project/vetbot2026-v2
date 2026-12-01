@@ -1,4 +1,4 @@
-package frc.team449
+package frc.team449.sim
 
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
@@ -6,6 +6,7 @@ import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.units.Units
 import edu.wpi.first.wpilibj.DriverStation
+import frc.team449.Constants
 import org.ironmaple.simulation.SimulatedArena
 import kotlin.math.PI
 
@@ -66,7 +67,11 @@ object Arena2026HarvestHavoc : SimulatedArena(HarvestHavocFieldObstaclesMap) {
             super.addRectangularObstacle(
                 PANTRY_WIDTH,
                 PANTRY_HEIGHT,
-                Pose2d(FIELD_WIDTH - PANTRY_WIDTH / 2 - PANTRY_DIST, FIELD_HEIGHT - PANTRY_HEIGHT / 2, Rotation2d.kZero),
+                Pose2d(
+                    FIELD_WIDTH - PANTRY_WIDTH / 2 - PANTRY_DIST,
+                    FIELD_HEIGHT - PANTRY_HEIGHT / 2,
+                    Rotation2d.kZero
+                ),
             )
 
             // Add the depots

@@ -1,11 +1,9 @@
-package frc.team449
+package frc.team449.sim
 
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.units.Units
-import edu.wpi.first.units.Units.Inches
-import edu.wpi.first.units.Units.Kilograms
 import org.dyn4j.geometry.Circle
 import org.dyn4j.geometry.Rectangle
 import org.ironmaple.simulation.gamepieces.GamePieceOnFieldSimulation
@@ -26,11 +24,11 @@ class CarrotOnField(
             GamePieceInfo(
                 "Horizontal Carrot",
                 Rectangle(
-                    Inches.of(18.0).`in`(Units.Meters),
-                    Inches.of(6.0).`in`(Units.Meters),
+                    Units.Inches.of(18.0).`in`(Units.Meters),
+                    Units.Inches.of(6.0).`in`(Units.Meters),
                 ),
-                Inches.of(6.0),
-                Kilograms.of(0.647),
+                Units.Inches.of(6.0),
+                Units.Kilograms.of(0.647),
                 1.8,
                 5.0,
                 0.8,
@@ -40,10 +38,10 @@ class CarrotOnField(
             GamePieceInfo(
                 "Vertical Carrot",
                 Circle(
-                    Inches.of(6.0).`in`(Units.Meters),
+                    Units.Inches.of(6.0).`in`(Units.Meters),
                 ),
-                Inches.of(18.0),
-                Kilograms.of(0.647),
+                Units.Inches.of(18.0),
+                Units.Kilograms.of(0.647),
                 1.8,
                 5.0,
                 0.8,
