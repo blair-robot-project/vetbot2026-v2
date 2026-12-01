@@ -2,6 +2,7 @@ package frc.team449
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
+import edu.wpi.first.wpilibj.RobotBase
 
 object Constants {
     const val LOOP_TIME = 0.02
@@ -42,5 +43,14 @@ object Constants {
         const val WRIST_GEARING = 30.80
 
         const val ROLL_VOLTAGE = 6.0 // random
+
+        // --- OPERATIONAL MODES ---
+        enum class Mode {
+            REAL,
+            SIM,
+            REPLAY
+        }
+
+        val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
     }
 }

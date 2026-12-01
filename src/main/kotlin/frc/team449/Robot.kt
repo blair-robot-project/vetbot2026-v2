@@ -8,7 +8,7 @@ import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.NT4Publisher
 
 class Robot : LoggedRobot() {
-    private val robotContainer = RobotContainer()
+    private val robotContainer = RobotContainer
 
     init {
         DataLogManager.start()
