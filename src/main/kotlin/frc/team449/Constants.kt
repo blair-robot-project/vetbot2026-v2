@@ -3,6 +3,7 @@ package frc.team449
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
 import edu.wpi.first.math.util.Units
+import edu.wpi.first.wpilibj.RobotBase
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -14,6 +15,15 @@ import edu.wpi.first.math.util.Units
  * constants are needed, to reduce verbosity.
  */
 object Constants {
+    // --- OPERATIONAL MODES ---
+    enum class Mode {
+        REAL,
+        SIM,
+        REPLAY,
+    }
+
+    val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
+
     // --- SYSTEM TIMING ---
     const val LOOP_TIME = 0.02
 
