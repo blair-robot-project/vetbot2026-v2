@@ -3,17 +3,21 @@ package frc.team449.manip
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
 import edu.wpi.first.math.util.Units
+import edu.wpi.first.wpilibj.DriverStation
+import edu.wpi.first.wpilibj.RobotController
 import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import frc.team449.Constants
 import frc.team449.Constants.ManipConstants
+import org.littletonrobotics.junction.Logger
+
 
 class ManipIOSim : ManipIOHardware() {
     private val rollerSim: FlywheelSim =
         FlywheelSim(
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getKrakenX44(1),
-                ManipConstants.ROLL_MOI_KG_MM, // moI, idk
+                ManipConstants.ROLL_MOI_KG_MM,
                 ManipConstants.ROLL_GEARING,
             ),
             DCMotor.getKrakenX44(1)
@@ -40,18 +44,20 @@ class ManipIOSim : ManipIOHardware() {
     }
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
-        super.updateInputs(inputs)
 
         // roller
         rollerMotorSim.setSupplyVoltage(12.0)
         rollerSim.setInput(rollerMotorSim.motorVoltage)
         rollerSim.update(Constants.LOOP_TIME)
+        Logger.recordOutput("ManipSim/rollerDeviceId", rollerMotor.deviceID)
+        Logger.recordOutput("ManipSim/rollerSimStateVolts", rollerMotorSim.motorVoltage)
+        Logger.recordOutput("ManipSim/enabled", DriverStation.isEnabled())
 
         val rollRotorRps = Units.radiansToRotations(rollerSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
         rollerMotorSim.setRotorVelocity(rollRotorRps)
 
         // wrist
-        wristMotorSim.setSupplyVoltage(12.0)
+        wristMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage())
         wristSim.setInput(wristMotorSim.motorVoltage)
         wristSim.update(Constants.LOOP_TIME)
         wristMotorSim.setRawRotorPosition(
@@ -60,5 +66,7 @@ class ManipIOSim : ManipIOHardware() {
         wristMotorSim.setRotorVelocity(
             Units.radiansToRotations(wristSim.velocityRadPerSec) * ManipConstants.WRIST_GEARING,
         )
+        super.updateInputs(inputs)
+
     }
 }

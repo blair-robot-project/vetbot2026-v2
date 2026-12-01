@@ -8,8 +8,6 @@ interface ManipIO {
     open class ManipIOInputs {
         @JvmField var rollerMotorAppliedVoltage = 0.0
 
-        @JvmField var rollerMotorPosition = 0.0
-
         @JvmField var rollerMotorVelocity = 0.0
 
         @JvmField var wristMotorVoltage = 0.0

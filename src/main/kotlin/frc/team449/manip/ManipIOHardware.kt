@@ -11,6 +11,7 @@ import com.ctre.phoenix6.signals.GravityTypeValue
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.units.Units
 import frc.team449.Constants.ManipConstants
+import org.littletonrobotics.junction.Logger
 
 open class ManipIOHardware : ManipIO {
 
@@ -51,6 +52,7 @@ open class ManipIOHardware : ManipIO {
     }
 
     override fun setRollerVoltage(voltage: Double) {
+        Logger.recordOutput("ManipIO/rollerCommandedVolts", voltage)
         rollerMotor.setControl(rollVoltageRequest.withOutput(voltage))
     }
 
