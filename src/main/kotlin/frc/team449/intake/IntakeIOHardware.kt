@@ -14,6 +14,7 @@ import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.units.Units
 import first.robot.Constants.IntakeConstants
 import frc.team449.util.PhoenixUtil.tryUntilOk
+import kotlin.math.PI
 
 open class IntakeIOHardware : IntakeIO {
     val rightPivot = TalonFX(IntakeConstants.RIGHT_PIVOT_ID)
@@ -174,8 +175,8 @@ open class IntakeIOHardware : IntakeIO {
     }
 
     override fun setPivotAngle(angle: Double) {
-        rightPivot.setControl(pivotPositionRequest.withPosition(angle))
-        leftPivot.setControl(pivotPositionRequest.withPosition(angle))
+        rightPivot.setControl(pivotPositionRequest.withPosition(angle / (2.0* PI)))
+        leftPivot.setControl(pivotPositionRequest.withPosition(angle / (2.0* PI)))
         println("rots: " + pivotPositionRequest.Position)
     }
 

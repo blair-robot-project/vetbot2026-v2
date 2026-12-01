@@ -16,6 +16,10 @@ class Bindings(
             robotContainer.intake.setPivot(2.0)
         )
 
+        driver.x().onTrue(
+            robotContainer.intake.setPivot(0.0)
+        )
+
         /*
         driver
             .x()
