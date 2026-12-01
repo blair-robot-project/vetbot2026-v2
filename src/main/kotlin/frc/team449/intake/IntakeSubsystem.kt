@@ -1,7 +1,5 @@
 package frc.team449.intake
 
-import edu.wpi.first.units.Units.Radians
-import edu.wpi.first.units.measure.Angle
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.SubsystemBase
@@ -13,7 +11,7 @@ class IntakeSubsystem(
 ) : SubsystemBase() {
     private val inputs: IntakeInputsAutoLogged = IntakeInputsAutoLogged()
 
-    var pivotTargetRads: Angle = Radians.of(0.0)
+    var pivotTargetRads: Double = 0.0 // Angle = Radians.of(0.0)
     val pivotAngleRads: Double
         get() = inputs.rightPivotPositionRads
 
@@ -28,7 +26,7 @@ class IntakeSubsystem(
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
     }
 
-    fun setPivot(pos: Angle): Command =
+    fun setPivot(pos: Double): Command =
         runOnce {
             pivotTargetRads = pos
             io.setPivotAngle(pos)

@@ -1,14 +1,25 @@
 package frc.team449
 
+import edu.wpi.first.units.Units.Radians
+
 class Bindings(
     val robotContainer: RobotContainer
 ) {
     val driver = robotContainer.driveController
 
     fun bindControls() {
+        driver.a().onTrue(
+            robotContainer.intake.setPivot(0.5)
+        )
+
+        driver.b().onTrue(
+            robotContainer.intake.setPivot(2.0)
+        )
+
+        /*
         driver
             .x()
-            .whileTrue(
+            .onTrue(
                 robotContainer.intake.deployAndRun(),
             ).onFalse(
                 robotContainer.intake.setToDefault()
@@ -45,5 +56,7 @@ class Bindings(
             ).onFalse(
                 robotContainer.intake.setToDefault()
             )
+
+         */
     }
 }

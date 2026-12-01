@@ -12,7 +12,6 @@ import com.revrobotics.spark.SparkMax
 import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.units.Units
-import edu.wpi.first.units.measure.Angle
 import first.robot.Constants.IntakeConstants
 import frc.team449.util.PhoenixUtil.tryUntilOk
 
@@ -47,9 +46,9 @@ open class IntakeIOHardware : IntakeIO {
     private val topRollerTemp = topRoller.deviceTemp
 
     // got rid of voltage and supply because they don't have those?
-    private val bottomRollerVelocity = bottomRoller.encoder.velocity
-    private val bottomRollerStator = bottomRoller.outputCurrent
-    private val bottomRollerTemp = bottomRoller.motorTemperature
+  //  private val bottomRollerVelocity = bottomRoller.encoder.velocity
+  //  private val bottomRollerStator = bottomRoller.outputCurrent
+  //  private val bottomRollerTemp = bottomRoller.motorTemperature
 
     private val intakeSignals =
         arrayOf(
@@ -76,6 +75,13 @@ open class IntakeIOHardware : IntakeIO {
             //        bottomRollerStator,
             //       bottomRollerTemp,
         )
+
+  //  private val neoSignals =
+      //  arrayOf(
+       //     bottomRollerVelocity,
+     //       bottomRollerStator,
+       //     bottomRollerTemp
+        //)
 
     private val rightPivotIsConnected: Boolean
         get() =
@@ -156,10 +162,10 @@ open class IntakeIOHardware : IntakeIO {
 
         //       inputs.bottomRollerConnected = bottomRollerIsConnected
         //       inputs.bottomRollerAppliedVolts = bottomRollerVoltage.value.`in`(Units.Volts)
-        inputs.bottomRollerVelocityRadsPerSec = bottomRollerVelocity
+        inputs.bottomRollerVelocityRadsPerSec = bottomRoller.encoder.velocity
         //   inputs.bottomRollerSupplyCurrentAmps = bottomRollerSupply.value.`in`(Units.Amps)
-        inputs.bottomRollerStatorCurrentAmps = bottomRollerStator
-        inputs.bottomRollerTempCelsius = bottomRollerTemp
+        inputs.bottomRollerStatorCurrentAmps = bottomRoller.outputCurrent
+        inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
     }
 
     override fun setPivotVoltage(volts: Double) {
@@ -167,9 +173,10 @@ open class IntakeIOHardware : IntakeIO {
         leftPivot.setControl(pivotVoltageRequest.withOutput(volts))
     }
 
-    override fun setPivotAngle(angle: Angle) {
+    override fun setPivotAngle(angle: Double) {
         rightPivot.setControl(pivotPositionRequest.withPosition(angle))
         leftPivot.setControl(pivotPositionRequest.withPosition(angle))
+        println("rots: " + pivotPositionRequest.Position)
     }
 
     override fun setRollerVoltage(volts: Double) {
@@ -219,10 +226,13 @@ open class IntakeIOHardware : IntakeIO {
                 Slot0 =
                     Slot0Configs().apply {
                         // also need to be updated
-                        kP = 100.0
+                        kP = 224.995
                         kI = 0.0
-                        kD = 0.1
+                        kD = 11.741
                         kS = 0.2
+                        kV = 0.73
+                        kG = 2.052
+                        kA = 0.063
                     }
             }
 

@@ -3,8 +3,6 @@ package first.robot
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
 import com.revrobotics.spark.SparkLowLevel.MotorType
-import edu.wpi.first.units.Units.Radians
-import edu.wpi.first.units.measure.Angle
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -30,13 +28,13 @@ object Constants {
         const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
 
         // hardware config info
-        const val PIVOT_SUPPLY_LIMIT = 10.0
-        const val PIVOT_STATOR_LIMIT = 40.0
-        const val ROLLER_SUPPLY_LIMIT = 20.0
-        const val ROLLER_STATOR_LIMIT = 60.0
+        const val PIVOT_SUPPLY_LIMIT = 40.0
+        const val PIVOT_STATOR_LIMIT = 80.0
+        const val ROLLER_SUPPLY_LIMIT = 60.0
+        const val ROLLER_STATOR_LIMIT = 90.0
 
         val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
-        val RIGHT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
+        val RIGHT_PIVOT_INVERSION = InvertedValue.CounterClockwise_Positive
         val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
         val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
         val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
@@ -50,7 +48,7 @@ object Constants {
 
         // SIM STUFF
         const val PIVOT_GEARING = 1.0 / 48.0 // checked
-        const val PIVOT_MOI_KG_MM = 0.22237092 // needs to be  checked
+        const val PIVOT_MOI_KG_MM = 0.030373 // needs to be  checked 0.22237092
         const val PIVOT_ARM_LENGTH = 0.3 // needs to be checked
         const val PIVOT_MIN_RADS = 0.0
         const val PIVOT_MAX_RADS = 2.305
@@ -59,9 +57,9 @@ object Constants {
         const val TOP_ROLLER_GEARING = 1.0 / 3.0
 
         // SUBSYSTEM STUFF
-        val PIVOT_FEED_MANIP_ANGLE_RADS: Angle = Radians.of(2.305)
-        val PIVOT_DOWN_RADS: Angle = Radians.of(0.0) // needs to be checked
-        val PIVOT_DEPOT_ANGLE_RADS: Angle = Radians.of(2.0) // needs to be checked
-        val PIVOT_OVEN_ANGLE_RADS: Angle = Radians.of(1.0) // needs to be checked
+        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305 // Angle = Radians.of(2.305)
+        const val PIVOT_DOWN_RADS: Double = 0.0 // Angle = Radians.of(0.0) // needs to be checked
+        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0 // Angle = Radians.of(2.0) // needs to be checked
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.0 // Angle = Radians.of(1.0) // needs to be checked
     }
 }

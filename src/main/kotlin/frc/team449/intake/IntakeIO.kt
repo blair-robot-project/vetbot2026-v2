@@ -1,6 +1,5 @@
 package frc.team449.intake
 
-import edu.wpi.first.units.measure.*
 import org.littletonrobotics.junction.AutoLog
 
 interface IntakeIO {
@@ -63,7 +62,7 @@ interface IntakeIO {
 
     fun setPivotVoltage(volts: Double) {}
 
-    fun setPivotAngle(angle: Angle) {}
+    fun setPivotAngle(angle: Double) {}
 
     fun setRollerVoltage(volts: Double) {}
 }
