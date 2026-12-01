@@ -7,7 +7,7 @@ import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.units.Units
 import edu.wpi.first.wpilibj.DriverStation
 import org.ironmaple.simulation.SimulatedArena
-import org.ironmaple.simulation.gamepieces.GamePieceProjectile
+import kotlin.math.PI
 
 object Arena2026HarvestHavoc : SimulatedArena(HarvestHavocFieldObstaclesMap) {
     var shouldClock: Boolean = true
@@ -106,75 +106,23 @@ object Arena2026HarvestHavoc : SimulatedArena(HarvestHavocFieldObstaclesMap) {
         resetFieldForAuto()
     }
 
-    /**
-     *
-     *
-     * <h2>Adds a game piece too the arena with a certain random variance.</h2>
-     *
-     * This method is useful for certain spawners like the return cutes on the hub to prevent the game pieces from being
-     * returned to the exact same position every time.
-     *
-     * @param info the info of the game piece
-     * @param robotPosition the position of the robot (not the shooter) at the time of launching the game piece
-     * @param shooterPositionOnRobot the translation from the shooter's position to the robot's center, in the robot's
-     * frame of reference
-     * @param chassisSpeedsFieldRelative the field-relative velocity of the robot chassis when launching the game piece,
-     * influencing the initial velocity of the game piece
-     * @param shooterFacing the direction in which the shooter is facing at launch
-     * @param initialHeight the initial height of the game piece when launched, i.e., the height of the shooter from the
-     * ground
-     * @param launchingSpeed the speed at which the game piece is launch
-     * @param shooterAngle the pitch angle of the shooter when launching
-     * @param xVariance The max amount of variance that should be added too the x coordinate of the game piece.
-     * @param yVariance The max amount of variance that should be added too the y coordinate of the game piece.
-     * @param yawVariance The max amount of variance that should be added too the yaw of the game piece.
-     * @param speedVariance The max amount of variance that should be added too the speed of the game piece.
-     * @param pitchVariance The max amount of variance that should be added too the pitch of the game piece.
-     */
-    /*fun addPieceWithVariance(
-        piecePose: Translation2d,
-        yaw: Rotation2d,
-        height: Distance,
-        speed: LinearVelocity,
-        pitch: Angle,
-        xVariance: Double,
-        yVariance: Double,
-        yawVariance: Double,
-        speedVariance: Double,
-        pitchVariance: Double
-    ) {
-        addGamePieceProjectile(
-            RebuiltFuelOnFly(
-                piecePose.plus(Translation2d(randomInRange(xVariance), randomInRange(yVariance))),
-                Translation2d(),
-                ChassisSpeeds(),
-                yaw.plus(Rotation2d.fromDegrees(randomInRange(yawVariance))),
-                height,
-                speed.plus(Units.MetersPerSecond.of(randomInRange(speedVariance))),
-                Units.Degrees.of(pitch.`in`(Units.Degrees) + randomInRange(pitchVariance))
-            )
-        )
-    }*/
-
     override fun placeGamePiecesOnField() {
         for (i in 0..4) {
-            var carrot: GamePieceProjectile =
+            addGamePiece(
                 CarrotOnField(
                     Translation2d(Units.Inches.of(241.611), Units.Inches.of(78.0 + i * 42.0)),
                     i != 0 && i != 4,
-                ).enableBecomesGamePieceOnFieldAfterTouchGround()
+                    Rotation2d(PI / 2),
+                ),
+            )
 
-            carrot.addGamePieceAfterTouchGround(this)
-            addGamePieceProjectile(carrot)
-
-            carrot =
+            addGamePiece(
                 CarrotOnField(
                     Translation2d(Units.Inches.of(648 - 241.611), Units.Inches.of(78.0 + i * 42.0)),
                     i != 0 && i != 4,
-                ).enableBecomesGamePieceOnFieldAfterTouchGround()
-
-            carrot.addGamePieceAfterTouchGround(this)
-            addGamePieceProjectile(carrot)
+                    Rotation2d(PI / 2),
+                ),
+            )
         }
 
         setupValueForMatchBreakdown("CarrotsAreYummy")

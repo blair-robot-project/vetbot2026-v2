@@ -117,7 +117,7 @@ class DriveIOSim(
 
     private val intakeSimulation =
         IntakeSimulation.OverTheBumperIntake(
-            "fuel",
+            "Horizontal Carrot",
             this.mapleSimDrive,
             Inches.of(Constants.ROBOT_WIDTH_INCHES),
             Inches.of(9.198),

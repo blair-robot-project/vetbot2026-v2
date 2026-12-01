@@ -11,7 +11,6 @@ import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.units.Units.Volts
 import edu.wpi.first.units.measure.Voltage
-import edu.wpi.first.util.struct.Struct
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.smartdashboard.Field2d
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard
@@ -50,11 +49,19 @@ class DriveSubsystem(
         get() = inputs.ModulePositions
 
     val carrotPoses: Array<Array<Pose3d>>
-        get() = arrayOf(Arena2026HarvestHavoc
-            .getGamePiecesPosesByType("Carrot")
-            ?.filterNotNull()
-            ?.toTypedArray()
-            ?: emptyArray())
+        get() =
+            arrayOf(
+                Arena2026HarvestHavoc
+                    .getGamePiecesPosesByType("Horizontal Carrot")
+                    ?.filterNotNull()
+                    ?.toTypedArray()
+                    ?: emptyArray(),
+                Arena2026HarvestHavoc
+                    .getGamePiecesPosesByType("Vertical Carrot")
+                    ?.filterNotNull()
+                    ?.toTypedArray()
+                    ?: emptyArray(),
+            )
 
     private val translationCharacterizationRequest = SwerveRequest.SysIdSwerveTranslation()
     private val brakeRequest = SwerveRequest.SwerveDriveBrake()

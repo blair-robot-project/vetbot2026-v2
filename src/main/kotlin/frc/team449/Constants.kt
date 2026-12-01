@@ -18,7 +18,7 @@ object Constants {
     const val LOOP_TIME = 0.02
 
     // --- PHYSICAL SPECS ---
-    const val ROBOT_MASS_KG = 59.8
+    const val ROBOT_MASS_KG = 54.4
     const val ROBOT_WIDTH_INCHES = 35.0 // including bumpers (front to rear)
     const val ROBOT_LENGTH_INCHES = 34.125 // including bumpers (left to right)
 
