@@ -1,10 +1,5 @@
 package frc.team449
 
-import first.robot.subsystems.drive.DriveSubsystem
-import frc.team449.Constants.VisionConstants
-import frc.team449.subsystems.vision.QuestNav
-import frc.team449.subsystems.vision.VisionIOPhotonSim
-import frc.team449.subsystems.vision.VisionSubsystem
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
 import frc.team449.Constants.VisionConstants

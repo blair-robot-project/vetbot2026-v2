@@ -5,6 +5,7 @@ import edu.wpi.first.math.VecBuilder
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Transform3d
 import edu.wpi.first.wpilibj.Filesystem
+import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
 object Constants {
@@ -14,6 +15,17 @@ object Constants {
         SIM,
         REPLAY
     }
+
+    val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
+    const val TUNING_MODE: Boolean = false
+
+    // --- SYSTEM TIMING ---
+    const val LOOP_TIME = 0.02
+
+    // --- PHYSICAL SPECS ---
+    const val ROBOT_MASS_KG = 59.8
+    const val ROBOT_WIDTH_INCHES = 37.4 // including bumpers (front to rear)
+    const val ROBOT_LENGTH_INCHES = 37.4 // including bumpers (left to right)
 
     object DriveConstants {
         // --- LOOP TIMING ---
