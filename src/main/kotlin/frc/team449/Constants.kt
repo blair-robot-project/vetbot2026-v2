@@ -36,7 +36,7 @@ object Constants {
         const val ROLL_MOI_KG_MM = 0.0082
 
         // --- WRIST PIVOT (sim) ---
-        const val WRIST_MOI_KG_MM = 0.0340
+        const val WRIST_MOI_KG_MM = 0.034
         const val ARM_LENGTH_METERS = 0.314
         const val MIN_ANGLE_RADS = 0.0
         const val MAX_ANGLE_RADS = Math.PI
