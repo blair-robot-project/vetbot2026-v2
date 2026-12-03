@@ -10,7 +10,6 @@ import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import frc.team449.Constants
 import frc.team449.Constants.ManipConstants
 
-
 class ManipIOSim : ManipIOHardware() {
     private val rollerSim: FlywheelSim =
         FlywheelSim(
@@ -39,14 +38,13 @@ class ManipIOSim : ManipIOHardware() {
     init {
         rollerMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
         wristMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
-        wristMotorSim.setRawRotorPosition(Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS)* ManipConstants.WRIST_GEARING)
+        wristMotorSim.setRawRotorPosition(Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING)
         wristMotorSim.setRawRotorPosition(
             Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING
         )
     }
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
-
         // roller
         rollerMotorSim.setSupplyVoltage(12.0)
         rollerSim.setInput(rollerMotorSim.motorVoltage)
@@ -66,6 +64,5 @@ class ManipIOSim : ManipIOHardware() {
             Units.radiansToRotations(wristSim.velocityRadPerSec) * ManipConstants.WRIST_GEARING,
         )
         super.updateInputs(inputs)
-
     }
 }

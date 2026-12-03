@@ -40,7 +40,7 @@ object Constants {
         const val ARM_LENGTH_METERS = 0.314
         const val MIN_ANGLE_RADS = 0.0
         const val MAX_ANGLE_RADS = Math.PI
-        const val WRIST_GEARING = 32.0/12.0
+        const val WRIST_GEARING = 32.0 / 12.0
 
         const val ROLL_VOLTAGE = 6.0 // random
 
