@@ -7,6 +7,10 @@ import frc.team449.subsystems.drive.DriveIO
 import frc.team449.subsystems.drive.DriveIOHardware
 import frc.team449.subsystems.drive.DriveIOSim
 import frc.team449.subsystems.drive.DriveSubsystem
+import frc.team449.subsystems.elevator.ElevatorIO
+import frc.team449.subsystems.elevator.ElevatorIOHardware
+import frc.team449.subsystems.elevator.ElevatorIOSim
+import frc.team449.subsystems.elevator.ElevatorSubsystem
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
@@ -40,6 +44,22 @@ object RobotContainer {
 
                 Mode.REPLAY -> {
                     object : DriveIO {}
+                }
+            },
+        )
+    val elevator: ElevatorSubsystem =
+        ElevatorSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> {
+                    ElevatorIOHardware()
+                }
+
+                Mode.SIM -> {
+                    ElevatorIOSim()
+                }
+
+                Mode.REPLAY -> {
+                    object : ElevatorIO {}
                 }
             },
         )

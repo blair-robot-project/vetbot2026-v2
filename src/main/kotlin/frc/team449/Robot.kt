@@ -5,6 +5,7 @@ import edu.wpi.first.wpilibj.RobotController
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
+import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
 import edu.wpi.first.wpilibj2.command.CommandScheduler
@@ -22,6 +23,16 @@ class Robot : LoggedRobot() {
 
     private val batteryInfo = LoggedNetworkString("Battery Name", "ENTER BATTERY NAME")
     
+    init {
+        DataLogManager.start()
+
+        DriverStation.startDataLog(DataLogManager.getLog(), true)
+        Logger.addDataReceiver(NT4Publisher())
+
+        Logger.start()
+        robotContainer.bindings.bindControls()
+    }
+
     init {
         println("Initializing Robot!")
         DataLogManager.start()

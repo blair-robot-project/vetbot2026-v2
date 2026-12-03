@@ -1,5 +1,8 @@
 package frc.team449
 
+import com.ctre.phoenix6.signals.InvertedValue
+import com.ctre.phoenix6.signals.NeutralModeValue
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
@@ -63,5 +66,36 @@ object Constants {
         const val DEPOT_HEIGHT_METERS = 27 * 0.0254
         const val DEPOT_WALL_DIST_VERT_METERS = 27.766 * 0.0254
         const val DEPOT_WALL_DIST_HORIZ_METERS = 142.611 * 0.0254
+    }
+
+    object ElevatorConstants {
+        // --- MOTOR IDS ---
+        const val BOTTOM_ID = 13
+        const val TOP_ID = 14
+
+        // --- PID VALUES ---
+        const val KP: Double = 16.667
+        const val KI: Double = 0.1
+        const val KD: Double = 0.552
+        const val KA: Double = 0.03
+        const val KV: Double = 5.236
+        const val KG: Double = 0.294
+
+        // --- TALON SETTINGS ---
+        const val TALON_STATOR_LIMIT: Double = 60.0
+        const val TALON_SUPPLY_LIMIT: Double = 90.0
+
+        val TALON_NEUTRAL_MODE = NeutralModeValue.Brake
+
+        // --- TALON INVERSION ---
+        val BOTTOM_INVERSION = InvertedValue.CounterClockwise_Positive
+        val TOP_INVERSION = InvertedValue.Clockwise_Positive
+
+        // --- MECHANICAL SPECS ---
+        const val DRUM_RADIUS: Double = 0.028648
+        val CARRIAGE_MASS: Double = Units.lbsToKilograms(4.341 + 9.119)
+        const val GEAR_RATIO: Double = 50.0 / 12.0
+        const val MIN_ELEVATOR_HEIGHT: Double = 0.0
+        const val MAX_ELEVATOR_HEIGHT: Double = 2.0574
     }
 }
