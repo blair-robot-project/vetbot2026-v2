@@ -32,7 +32,7 @@ object Constants {
         const val WRIST_KG = 0.5
 
         // --- PHYSICAL SPECS & GEARING (motor:mechanism, >1 is a reduction) ---
-        const val ROLL_GEARING = 58.0 / 16.0
+        const val ROLL_GEARING = 56.0 / 16.0
         const val ROLL_MOI_KG_MM = 0.0082
 
         // --- WRIST PIVOT (sim) ---
@@ -40,7 +40,7 @@ object Constants {
         const val ARM_LENGTH_METERS = 0.314
         const val MIN_ANGLE_RADS = 0.0
         const val MAX_ANGLE_RADS = Math.PI
-        const val WRIST_GEARING = 30.80
+        const val WRIST_GEARING = 32.0/12.0
 
         const val ROLL_VOLTAGE = 6.0 // random
 

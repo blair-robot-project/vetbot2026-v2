@@ -1,15 +1,14 @@
 package frc.team449.manip
 
+import com.ctre.phoenix6.sim.TalonFXSimState
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
 import edu.wpi.first.math.util.Units
-import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.RobotController
 import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import frc.team449.Constants
 import frc.team449.Constants.ManipConstants
-import org.littletonrobotics.junction.Logger
 
 
 class ManipIOSim : ManipIOHardware() {
@@ -38,6 +37,9 @@ class ManipIOSim : ManipIOHardware() {
     private val rollerMotorSim = rollerMotor.simState
     private val wristMotorSim = wristMotor.simState
     init {
+        rollerMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
+        wristMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
+        wristMotorSim.setRawRotorPosition(Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS)* ManipConstants.WRIST_GEARING)
         wristMotorSim.setRawRotorPosition(
             Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING
         )
@@ -49,9 +51,6 @@ class ManipIOSim : ManipIOHardware() {
         rollerMotorSim.setSupplyVoltage(12.0)
         rollerSim.setInput(rollerMotorSim.motorVoltage)
         rollerSim.update(Constants.LOOP_TIME)
-        Logger.recordOutput("ManipSim/rollerDeviceId", rollerMotor.deviceID)
-        Logger.recordOutput("ManipSim/rollerSimStateVolts", rollerMotorSim.motorVoltage)
-        Logger.recordOutput("ManipSim/enabled", DriverStation.isEnabled())
 
         val rollRotorRps = Units.radiansToRotations(rollerSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
         rollerMotorSim.setRotorVelocity(rollRotorRps)
