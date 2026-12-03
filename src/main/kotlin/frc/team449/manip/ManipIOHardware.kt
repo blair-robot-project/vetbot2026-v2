@@ -42,7 +42,6 @@ open class ManipIOHardware : ManipIO {
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         BaseStatusSignal.refreshAll(*manipSignals)
-
         inputs.rollerMotorAppliedVoltage = rollerVoltage.value.`in`(Units.Volts)
         inputs.rollerMotorVelocity = rollerVelocity.value.`in`(Units.RadiansPerSecond)
         inputs.wristMotorAngle = Rotation2d(wristPosition.value.`in`(Units.Radians))
