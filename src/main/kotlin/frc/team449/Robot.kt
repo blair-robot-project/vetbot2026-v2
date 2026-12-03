@@ -1,13 +1,12 @@
 package frc.team449
 
-import edu.wpi.first.wpilibj.DataLogManager
-import edu.wpi.first.wpilibj.RobotController
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
 import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
+import edu.wpi.first.wpilibj.RobotController
 import edu.wpi.first.wpilibj2.command.CommandScheduler
 import org.littletonrobotics.junction.LogFileUtil
 import org.littletonrobotics.junction.LoggedPowerDistribution
@@ -22,7 +21,7 @@ class Robot : LoggedRobot() {
     private val robotContainer = RobotContainer
 
     private val batteryInfo = LoggedNetworkString("Battery Name", "ENTER BATTERY NAME")
-    
+
     init {
         DataLogManager.start()
 
