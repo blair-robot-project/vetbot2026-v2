@@ -25,10 +25,9 @@ class Robot : LoggedRobot() {
         Logger.addDataReceiver(NT4Publisher())
 
         Logger.start()
-        robotContainer.bindings.bindings()
+        robotContainer.bindings.bindControls()
     }
 
-    override fun robotInit() {}
     init {
         println("Initializing Robot!")
 
