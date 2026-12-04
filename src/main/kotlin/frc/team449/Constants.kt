@@ -48,12 +48,12 @@ object Constants {
 
         // SIM STUFF
         const val PIVOT_GEARING = 1.0 / 48.0 // checked
-        const val PIVOT_MOI_KG_MM = 0.030373 // needs to be  checked 0.22237092
+        const val PIVOT_MOI_KG_MM = 1.3512038 //0.030373 // needs to be  checked 0.22237092
         const val PIVOT_ARM_LENGTH = 0.3 // needs to be checked
         const val PIVOT_MIN_RADS = 0.0
         const val PIVOT_MAX_RADS = 2.305
 
-        const val ROLLER_MOI_KG_MM = 0.005 // needs to be checked
+        const val ROLLER_MOI_KG_MM = 0.047 // needs to be checked
         const val TOP_ROLLER_GEARING = 1.0 / 3.0
 
         // SUBSYSTEM STUFF

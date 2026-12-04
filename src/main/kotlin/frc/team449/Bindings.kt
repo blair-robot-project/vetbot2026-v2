@@ -1,7 +1,5 @@
 package frc.team449
 
-import edu.wpi.first.units.Units.Radians
-
 class Bindings(
     val robotContainer: RobotContainer
 ) {
