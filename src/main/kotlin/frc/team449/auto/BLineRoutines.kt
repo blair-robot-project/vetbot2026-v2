@@ -1,22 +1,22 @@
-package first.robot.auto
+package frc.team449.auto
 import com.ctre.phoenix6.swerve.SwerveRequest
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.kinematics.ChassisSpeeds
-import frc.robot.lib.BLine.FollowPath
-import org.littletonrobotics.junction.Logger
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
-import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
-import frc.team449.subsystems.drive.DriveSubsystem
+import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
+import frc.team449.subsystems.drive.DriveSubsystem
+import frc.team449.subsystems.elevator.ElevatorSubsystem
+import org.littletonrobotics.junction.Logger
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
-
-class BLineRoutines (
-    private val drive: DriveSubsystem
-
+class BLineRoutines(
+    private val drive: DriveSubsystem,
+    private val elevator: ElevatorSubsystem
 ) {
-    private val translationController = PIDController(0.0,0.0,0.0)
-    private val rotationController = PIDController(0.0,0.0,0.0)
+    private val translationController = PIDController(0.0, 0.0, 0.0)
+    private val rotationController = PIDController(0.0, 0.0, 0.0)
     private val crossTrackController = PIDController(0.0, 0.0, 0.0)
 
     private val applySpeedsRequest = SwerveRequest.ApplyRobotSpeeds()
@@ -26,7 +26,7 @@ class BLineRoutines (
             drive,
             drive::pose,
             drive::robotRelativeSpeeds,
-            {speeds: ChassisSpeeds ->
+            { speeds: ChassisSpeeds ->
                 drive.setControl(applySpeedsRequest.withSpeeds(speeds))
             },
             translationController,
@@ -35,12 +35,12 @@ class BLineRoutines (
         ).withDefaultShouldFlip()
 
     fun registerEventTriggers() {
-        FollowPath.registerEventTrigger("start intake", ) //put command in once we have it
-        FollowPath.registerEventTrigger("put up intake") //put command in once we have it
+        FollowPath.registerEventTrigger("start intake", Commands.none()) // put command in once we have it
+        FollowPath.registerEventTrigger("put up intake", Commands.none()) // put command in once we have it
     }
 
     fun logFollowPath() {
-        FollowPath.setPoseLoggingConsumer {pair ->
+        FollowPath.setPoseLoggingConsumer { pair ->
             Logger.recordOutput(pair.first, pair.second)
         }
 
@@ -53,9 +53,9 @@ class BLineRoutines (
             Logger.recordOutput(pair.first, pair.second)
         }
         FollowPath.setBooleanLoggingConsumer {
-                pair -> Logger.recordOutput(pair.first, pair.second)
+                pair ->
+            Logger.recordOutput(pair.first, pair.second)
         }
-
     }
 
     init {
@@ -63,22 +63,22 @@ class BLineRoutines (
         registerEventTriggers()
     }
 
-    private fun carrotCakeOptimizer(): Command {
-        val resetBuilder = baseBuilder.withPoseReset(drive::resetOdometry)
+    private fun carrotCakeOptimizer(mirror: Boolean): Command {
+        val standardBuilder = baseBuilder.withShouldMirror { mirror }
+        val resetBuilder = baseBuilder.withPoseReset(drive::resetOdometry).withShouldMirror { mirror }
 
         return Commands.sequence(
-            //align drive modules
             resetBuilder.build(Path("startToIntakeCarrot.json")),
-            baseBuilder.build(Path("carrotToOven.json")),
-            //outtake in oven w/ wait command of about 2 seconds
-            baseBuilder.build(Path("ovenToRamp.json")),
-            baseBuilder.build(Path("rampToTable.json"))
+            standardBuilder.build(Path("carrotToOven.json")),
+            // outtake in oven w/ wait command of about 2 seconds
+            standardBuilder.build(Path("ovenToRamp.json")),
+            standardBuilder.build(Path("rampToTable.json"))
         )
     }
 
     fun createAutoChooser(autoChooser: LoggedDashboardChooser<Command>) {
-        autoChooser.addOption("Carrot Cake Optimizer!", carrotCakeOptimizer())
+        autoChooser.addOption("Blue Carrot Cake Optimizer!", carrotCakeOptimizer(true))
+        autoChooser.addOption("Red Carrot Cake Optimizer!", carrotCakeOptimizer(false))
+        autoChooser.addOption("Do nothing", Commands.none())
     }
-
-
 }

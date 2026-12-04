@@ -1,6 +1,5 @@
 package frc.team449
 
-import edu.wpi.first.wpilibj2.command.Command
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
@@ -12,7 +11,6 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler
 import org.littletonrobotics.junction.LogFileUtil
 import org.littletonrobotics.junction.LoggedPowerDistribution
 import org.littletonrobotics.junction.LoggedRobot
-import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedNetworkString
 import org.littletonrobotics.junction.networktables.NT4Publisher
@@ -22,20 +20,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter
 class Robot : LoggedRobot() {
     private val robotContainer = RobotContainer
 
-    override fun robotInit() {
-        robotContainer.autoRoutines.createAutoChooser(robotContainer.autoChooser)
-    }
     private val batteryInfo = LoggedNetworkString("Battery Name", "ENTER BATTERY NAME")
-
-    init {
-        DataLogManager.start()
-
-        DriverStation.startDataLog(DataLogManager.getLog(), true)
-        Logger.addDataReceiver(NT4Publisher())
-
-        Logger.start()
-        robotContainer.bindings.bindControls()
-    }
 
     init {
         println("Initializing Robot!")
@@ -71,6 +56,7 @@ class Robot : LoggedRobot() {
     }
 
     override fun robotInit() {
+        robotContainer.autoRoutines.createAutoChooser(robotContainer.autoChooser)
         robotContainer.bindings.setDefaultCommands()
         robotContainer.bindings.bindControls()
     }
