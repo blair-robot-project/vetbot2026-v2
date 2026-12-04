@@ -20,6 +20,12 @@ class Bindings(
             robotContainer.intake.setPivot(0.0)
         )
 
+        driver.y().onTrue(
+            robotContainer.intake.runRollers(12.0)
+        ).onFalse(
+            robotContainer.intake.runRollers(0.0)
+        )
+
         /*
         driver
             .x()

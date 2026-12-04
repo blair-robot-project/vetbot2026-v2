@@ -175,8 +175,9 @@ open class IntakeIOHardware : IntakeIO {
     }
 
     override fun setPivotAngle(angle: Double) {
-        rightPivot.setControl(pivotPositionRequest.withPosition(angle / (2.0* PI)))
-        leftPivot.setControl(pivotPositionRequest.withPosition(angle / (2.0* PI)))
+        pivotPositionRequest.withPosition(angle / (2.0 * PI))
+        rightPivot.setControl(pivotPositionRequest)
+        leftPivot.setControl(pivotPositionRequest)
         println("rots: " + pivotPositionRequest.Position)
     }
 
@@ -226,14 +227,18 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                        // also need to be updated
-                        kP = 224.995
+                        kP = 100.0
                         kI = 0.0
-                        kD = 11.741
+                        kD = 0.1
                         kS = 0.2
-                        kV = 0.73
-                        kG = 2.052
-                        kA = 0.063
+                        // also need to be updated
+                       // kP = 224.995
+                      //  kI = 0.0
+                     //   kD = 11.741
+                     //   kS = 0.2
+                      //  kV = 0.73
+                      //  kG = 2.052
+                      //  kA = 0.063
                     }
             }
 
