@@ -22,7 +22,7 @@ open class IntakeIOHardware : IntakeIO {
     val topRoller = TalonFX(IntakeConstants.TOP_ROLLER_ID)
     val bottomRoller = SparkMax(IntakeConstants.BOTTOM_ROLLER_ID, IntakeConstants.BOTTOM_ROLLER_TYPE)
 
-    private val pivotVoltageRequest = VoltageOut(0.0)
+   // private val pivotVoltageRequest = VoltageOut(0.0)
     private val pivotPositionRequest = PositionVoltage(0.0)
     private val rollerVoltageRequest = VoltageOut(0.0)
 
@@ -47,9 +47,9 @@ open class IntakeIOHardware : IntakeIO {
     private val topRollerTemp = topRoller.deviceTemp
 
     // got rid of voltage and supply because they don't have those?
-  //  private val bottomRollerVelocity = bottomRoller.encoder.velocity
-  //  private val bottomRollerStator = bottomRoller.outputCurrent
-  //  private val bottomRollerTemp = bottomRoller.motorTemperature
+    //  private val bottomRollerVelocity = bottomRoller.encoder.velocity
+    //  private val bottomRollerStator = bottomRoller.outputCurrent
+    //  private val bottomRollerTemp = bottomRoller.motorTemperature
 
     private val intakeSignals =
         arrayOf(
@@ -77,12 +77,12 @@ open class IntakeIOHardware : IntakeIO {
             //       bottomRollerTemp,
         )
 
-  //  private val neoSignals =
-      //  arrayOf(
-       //     bottomRollerVelocity,
-     //       bottomRollerStator,
-       //     bottomRollerTemp
-        //)
+    //  private val neoSignals =
+    //  arrayOf(
+    //     bottomRollerVelocity,
+    //       bottomRollerStator,
+    //     bottomRollerTemp
+    // )
 
     private val rightPivotIsConnected: Boolean
         get() =
@@ -169,10 +169,10 @@ open class IntakeIOHardware : IntakeIO {
         inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
     }
 
-    override fun setPivotVoltage(volts: Double) {
-        rightPivot.setControl(pivotVoltageRequest.withOutput(volts))
-        leftPivot.setControl(pivotVoltageRequest.withOutput(volts))
-    }
+   // override fun setPivotVoltage(volts: Double) {
+   //     rightPivot.setControl(pivotVoltageRequest.withOutput(volts))
+ //       leftPivot.setControl(pivotVoltageRequest.withOutput(volts))
+ //   }
 
     override fun setPivotAngle(angle: Double) {
         pivotPositionRequest.withPosition(angle / (2.0 * PI))
@@ -204,10 +204,13 @@ open class IntakeIOHardware : IntakeIO {
                 Slot0 =
                     Slot0Configs().apply {
                         // these values are from last yr, we need to update!!
-                        kP = 100.0
+                        kP = 65822784.584
                         kI = 0.0
-                        kD = 0.1
-                        kS = 0.2
+                        kD = 3293250.697
+                        //kS = 0.2
+                        kV = 0.701
+                        kA = 0.008
+                        kG = 0.26
                     }
             }
 
@@ -232,13 +235,13 @@ open class IntakeIOHardware : IntakeIO {
                         kD = 0.1
                         kS = 0.2
                         // also need to be updated
-                       // kP = 224.995
-                      //  kI = 0.0
-                     //   kD = 11.741
-                     //   kS = 0.2
-                      //  kV = 0.73
-                      //  kG = 2.052
-                      //  kA = 0.063
+                        // kP = 224.995
+                        //  kI = 0.0
+                        //   kD = 11.741
+                        //   kS = 0.2
+                        //  kV = 0.73
+                        //  kG = 2.052
+                        //  kA = 0.063
                     }
             }
 

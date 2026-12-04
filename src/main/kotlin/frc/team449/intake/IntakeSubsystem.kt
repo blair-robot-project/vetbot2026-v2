@@ -30,6 +30,7 @@ class IntakeSubsystem(
         runOnce {
             pivotTargetRads = pos
             io.setPivotAngle(pos)
+            println("subsystem set pivot function pos: $pos")
         }
 
     fun runRollers(volts: Double): Command = runOnce {
