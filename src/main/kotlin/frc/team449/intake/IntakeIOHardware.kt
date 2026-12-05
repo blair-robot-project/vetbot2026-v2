@@ -204,16 +204,9 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                      //  kP = 65822784.584
-                     //   kI = 0.0
-                      //  kD = 3293250.697
-                        //kS = 0.2
-                       // kV = 0.701
-                      //  kA = 0.008
-                      //  kG = 0.26
                         kV = 0.7
                         kA = 0.014
-                        kG = 0.346
+                  //      kG = 0.346
                         kP = 94.802
                         kD = 3.616
                     }
@@ -235,18 +228,11 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                        kP = 100.0
-                        kI = 0.0
-                        kD = 0.1
-                        kS = 0.2
-                        // also need to be updated
-                        // kP = 224.995
-                        //  kI = 0.0
-                        //   kD = 11.741
-                        //   kS = 0.2
-                        //  kV = 0.73
-                        //  kG = 2.052
-                        //  kA = 0.063
+                        kV = 0.7
+                        kA = 0.014
+                  //      kG = 0.346
+                        kP = 94.802
+                        kD = 3.616
                     }
             }
 

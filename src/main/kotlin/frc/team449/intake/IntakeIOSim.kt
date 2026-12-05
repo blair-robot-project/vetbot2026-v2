@@ -30,7 +30,7 @@ class IntakeIOSim : IntakeIOHardware() {
                 IntakeConstants.ROLLER_MOI_KG_MM,
                 IntakeConstants.TOP_ROLLER_GEARING,
             ),
-            DCMotor.getKrakenX60(2),
+            DCMotor.getKrakenX60(1),
         )
 
     var bottomRollerFlywheelSim =
