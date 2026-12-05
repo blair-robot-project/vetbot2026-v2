@@ -1,4 +1,4 @@
-package first.robot
+package frc.team449
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
@@ -41,25 +41,25 @@ object Constants {
         val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
         const val BOTTOM_ROLLER_INVERSION = true
 
-        const val PIVOT_SENSOR_MECH_RATIO = 1.0 / 48.0
-        const val TOP_ROLLER_SENSOR_MECH_RATIO = 1.0 / 3.0
-        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 1.0 / 2.0
-        const val BOTTOM_ROLLER_GEARING = 1.0 / 2.0
+        const val PIVOT_SENSOR_MECH_RATIO = 48.0
+        const val TOP_ROLLER_SENSOR_MECH_RATIO = 3.0
+        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 2.0
+        const val BOTTOM_ROLLER_GEARING = 2.0
 
         // SIM STUFF
-        const val PIVOT_GEARING = 1.0 / 48.0 // checked
-        const val PIVOT_MOI_KG_MM = 0.65112881 //1.3512038 // 0.030373 // needs to be  checked 0.22237092
-        const val PIVOT_ARM_LENGTH = 0.4 //0.3 // needs to be checked
+        const val PIVOT_GEARING = 48.0
+        const val PIVOT_MOI_KG_MM = 0.65112881
+        const val PIVOT_ARM_LENGTH = 0.4
         const val PIVOT_MIN_RADS = 0.0
         const val PIVOT_MAX_RADS = 2.305
 
-        const val ROLLER_MOI_KG_MM = 0.047 // needs to be checked
-        const val TOP_ROLLER_GEARING = 1.0 / 3.0
+        const val ROLLER_MOI_KG_MM = 0.047
+        const val TOP_ROLLER_GEARING = 3.0
 
         // SUBSYSTEM STUFF
-        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305 // Angle = Radians.of(2.305)
-        const val PIVOT_DOWN_RADS: Double = 0.0 // Angle = Radians.of(0.0) // needs to be checked
-        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0 // Angle = Radians.of(2.0) // needs to be checked
-        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.0 // Angle = Radians.of(1.0) // needs to be checked
+        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305
+        const val PIVOT_DOWN_RADS: Double = 0.0
+        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.0
     }
 }

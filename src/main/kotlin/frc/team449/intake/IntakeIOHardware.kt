@@ -12,7 +12,7 @@ import com.revrobotics.spark.SparkMax
 import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
 import edu.wpi.first.units.Units
-import first.robot.Constants.IntakeConstants
+import frc.team449.Constants.IntakeConstants
 import frc.team449.util.PhoenixUtil.tryUntilOk
 import kotlin.math.PI
 
@@ -175,10 +175,11 @@ open class IntakeIOHardware : IntakeIO {
  //   }
 
     override fun setPivotAngle(angle: Double) {
-        pivotPositionRequest.withPosition(angle / (2.0 * PI))
-        rightPivot.setControl(pivotPositionRequest)
-        leftPivot.setControl(pivotPositionRequest)
+        val request = pivotPositionRequest.withPosition(angle / (2.0 * PI))
+        rightPivot.setControl(request)
+        leftPivot.setControl(request)
         println("rots: " + pivotPositionRequest.Position)
+        println("hardware angle: $angle")
     }
 
     override fun setRollerVoltage(volts: Double) {
@@ -203,14 +204,18 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                        // these values are from last yr, we need to update!!
-                        kP = 65822784.584
-                        kI = 0.0
-                        kD = 3293250.697
+                      //  kP = 65822784.584
+                     //   kI = 0.0
+                      //  kD = 3293250.697
                         //kS = 0.2
-                        kV = 0.701
-                        kA = 0.008
-                        kG = 0.26
+                       // kV = 0.701
+                      //  kA = 0.008
+                      //  kG = 0.26
+                        kV = 0.7
+                        kA = 0.014
+                        kG = 0.346
+                        kP = 94.802
+                        kD = 3.616
                     }
             }
 

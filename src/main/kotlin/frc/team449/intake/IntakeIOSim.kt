@@ -7,8 +7,8 @@ import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.RoboRioSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
-import first.robot.Constants
-import first.robot.Constants.IntakeConstants
+import frc.team449.Constants
+import frc.team449.Constants.IntakeConstants
 
 class IntakeIOSim : IntakeIOHardware() {
     var pivotSim =

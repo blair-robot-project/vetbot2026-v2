@@ -3,7 +3,7 @@ package frc.team449.intake
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.SubsystemBase
-import first.robot.Constants.IntakeConstants
+import frc.team449.Constants.IntakeConstants
 import org.littletonrobotics.junction.Logger
 
 class IntakeSubsystem(
@@ -24,13 +24,14 @@ class IntakeSubsystem(
         Logger.processInputs("Intake", inputs)
         Logger.recordOutput("Intake pivot target pos rads", pivotTargetRads)
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
+        //println("current angle: $pivotAngleRads")
     }
 
     fun setPivot(pos: Double): Command =
         runOnce {
             pivotTargetRads = pos
+            println("setting pivot to $pos in setPivot in Subsystem")
             io.setPivotAngle(pos)
-            println("subsystem set pivot function pos: $pos")
         }
 
     fun runRollers(volts: Double): Command = runOnce {
