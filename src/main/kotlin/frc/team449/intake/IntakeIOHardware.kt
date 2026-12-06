@@ -47,9 +47,12 @@ open class IntakeIOHardware : IntakeIO {
     private val topRollerTemp = topRoller.deviceTemp
 
     // got rid of voltage and supply because they don't have those?
-    //  private val bottomRollerVelocity = bottomRoller.encoder.velocity
-    //  private val bottomRollerStator = bottomRoller.outputCurrent
-    //  private val bottomRollerTemp = bottomRoller.motorTemperature
+    // private val bottomRollerVelocity = bottomRoller.encoder.velocity
+    // private val bottomRollerStator = bottomRoller.outputCurrent
+    // private val bottomRollerTemp = bottomRoller.motorTemperature
+
+    private val bottomRollerVoltage: Double
+        get() = bottomRoller.appliedOutput*bottomRoller.busVoltage
 
     private val intakeSignals =
         arrayOf(
@@ -70,19 +73,7 @@ open class IntakeIOHardware : IntakeIO {
             topRollerSupply,
             topRollerStator,
             topRollerTemp,
-            //     bottomRollerVoltage,
-            //        bottomRollerVelocity,
-            //     bottomRollerSupply,
-            //        bottomRollerStator,
-            //       bottomRollerTemp,
         )
-
-    //  private val neoSignals =
-    //  arrayOf(
-    //     bottomRollerVelocity,
-    //       bottomRollerStator,
-    //     bottomRollerTemp
-    // )
 
     private val rightPivotIsConnected: Boolean
         get() =
@@ -113,14 +104,9 @@ open class IntakeIOHardware : IntakeIO {
                 topRollerStator,
             )
 
-//    private val bottomRollerIsConnected: Boolean
-    //      get() =
-    //        BaseStatusSignal.isAllGood(
-    //          bottomRollerVoltage,
-    //        bottomRollerVelocity,
-    //      bottomRollerSupply,
-    //    bottomRollerStator,
-    // )
+    private val bottomRollerIsConnected: Boolean
+          get() = !bottomRoller.getFaults().can
+
 
     init {
         tryUntilOk(5) { rightPivot.configurator.apply(rightPivotConfig) }
@@ -165,8 +151,9 @@ open class IntakeIOHardware : IntakeIO {
         //       inputs.bottomRollerAppliedVolts = bottomRollerVoltage.value.`in`(Units.Volts)
         inputs.bottomRollerVelocityRadsPerSec = bottomRoller.encoder.velocity
         //   inputs.bottomRollerSupplyCurrentAmps = bottomRollerSupply.value.`in`(Units.Amps)
-        inputs.bottomRollerStatorCurrentAmps = bottomRoller.outputCurrent
+        inputs.bottomRollerSupplyCurrentAmps = bottomRoller.outputCurrent
         inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
+        inputs.bottomRollerConnected = bottomRollerIsConnected
     }
 
    // override fun setPivotVoltage(volts: Double) {
