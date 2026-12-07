@@ -22,7 +22,6 @@ open class IntakeIOHardware : IntakeIO {
     val topRoller = TalonFX(IntakeConstants.TOP_ROLLER_ID)
     val bottomRoller = SparkMax(IntakeConstants.BOTTOM_ROLLER_ID, IntakeConstants.BOTTOM_ROLLER_TYPE)
 
-   // private val pivotVoltageRequest = VoltageOut(0.0)
     private val pivotPositionRequest = PositionVoltage(0.0)
     private val rollerVoltageRequest = VoltageOut(0.0)
 
@@ -46,13 +45,8 @@ open class IntakeIOHardware : IntakeIO {
     private val topRollerStator = topRoller.statorCurrent
     private val topRollerTemp = topRoller.deviceTemp
 
-    // got rid of voltage and supply because they don't have those?
-    // private val bottomRollerVelocity = bottomRoller.encoder.velocity
-    // private val bottomRollerStator = bottomRoller.outputCurrent
-    // private val bottomRollerTemp = bottomRoller.motorTemperature
-
     private val bottomRollerVoltage: Double
-        get() = bottomRoller.appliedOutput*bottomRoller.busVoltage
+        get() = bottomRoller.appliedOutput * bottomRoller.busVoltage
 
     private val intakeSignals =
         arrayOf(
@@ -105,8 +99,7 @@ open class IntakeIOHardware : IntakeIO {
             )
 
     private val bottomRollerIsConnected: Boolean
-          get() = !bottomRoller.getFaults().can
-
+        get() = !bottomRoller.getFaults().can
 
     init {
         tryUntilOk(5) { rightPivot.configurator.apply(rightPivotConfig) }
@@ -147,26 +140,16 @@ open class IntakeIOHardware : IntakeIO {
         inputs.topRollerStatorCurrentAmps = topRollerStator.value.`in`(Units.Amps)
         inputs.topRollerTempCelsius = topRollerTemp.value.`in`(Units.Celsius)
 
-        //       inputs.bottomRollerConnected = bottomRollerIsConnected
-        //       inputs.bottomRollerAppliedVolts = bottomRollerVoltage.value.`in`(Units.Volts)
         inputs.bottomRollerVelocityRadsPerSec = bottomRoller.encoder.velocity
-        //   inputs.bottomRollerSupplyCurrentAmps = bottomRollerSupply.value.`in`(Units.Amps)
         inputs.bottomRollerSupplyCurrentAmps = bottomRoller.outputCurrent
         inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
         inputs.bottomRollerConnected = bottomRollerIsConnected
     }
 
-   // override fun setPivotVoltage(volts: Double) {
-   //     rightPivot.setControl(pivotVoltageRequest.withOutput(volts))
- //       leftPivot.setControl(pivotVoltageRequest.withOutput(volts))
- //   }
-
     override fun setPivotAngle(angle: Double) {
         val request = pivotPositionRequest.withPosition(angle / (2.0 * PI))
         rightPivot.setControl(request)
         leftPivot.setControl(request)
-        println("rots: " + pivotPositionRequest.Position)
-        println("hardware angle: $angle")
     }
 
     override fun setRollerVoltage(volts: Double) {
@@ -193,7 +176,6 @@ open class IntakeIOHardware : IntakeIO {
                     Slot0Configs().apply {
                         kV = 0.7
                         kA = 0.014
-                  //      kG = 0.346
                         kP = 94.802
                         kD = 3.616
                     }
@@ -217,7 +199,6 @@ open class IntakeIOHardware : IntakeIO {
                     Slot0Configs().apply {
                         kV = 0.7
                         kA = 0.014
-                  //      kG = 0.346
                         kP = 94.802
                         kD = 3.616
                     }

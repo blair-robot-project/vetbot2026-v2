@@ -60,8 +60,6 @@ interface IntakeIO {
 
     fun updateInputs(inputs: IntakeInputs) {}
 
-    fun setPivotVoltage(volts: Double) {}
-
     fun setPivotAngle(angle: Double) {}
 
     fun setRollerVoltage(volts: Double) {}

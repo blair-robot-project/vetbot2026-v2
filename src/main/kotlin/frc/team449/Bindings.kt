@@ -23,48 +23,5 @@ class Bindings(
         ).onFalse(
             robotContainer.intake.runRollers(0.0)
         )
-
-        /*
-        driver
-            .x()
-            .onTrue(
-                robotContainer.intake.deployAndRun(),
-            ).onFalse(
-                robotContainer.intake.setToDefault()
-            )
-
-        driver
-            .y()
-            .onTrue(
-                robotContainer.intake.feedManip()
-            ).onFalse(
-                robotContainer.intake.setToDefault()
-            )
-
-        driver
-            .leftBumper()
-            .onTrue(
-                robotContainer.intake.deployAndOuttake()
-            ).onFalse(
-                robotContainer.intake.setToDefault()
-            )
-
-        driver
-            .a()
-            .onTrue(
-                robotContainer.intake.outtakeInOven()
-            ).onFalse(
-                robotContainer.intake.setToDefault()
-            )
-
-        driver
-            .b()
-            .onTrue(
-                robotContainer.intake.getDepotDirectly()
-            ).onFalse(
-                robotContainer.intake.setToDefault()
-            )
-
-         */
     }
 }

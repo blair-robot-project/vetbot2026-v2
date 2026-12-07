@@ -24,13 +24,11 @@ class IntakeSubsystem(
         Logger.processInputs("Intake", inputs)
         Logger.recordOutput("Intake pivot target pos rads", pivotTargetRads)
         Logger.recordOutput("Roller target volts", rollerTargetVolts)
-        //println("current angle: $pivotAngleRads")
     }
 
     fun setPivot(pos: Double): Command =
         runOnce {
             pivotTargetRads = pos
-            println("setting pivot to $pos in setPivot in Subsystem")
             io.setPivotAngle(pos)
         }
 
