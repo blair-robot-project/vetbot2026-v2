@@ -97,7 +97,8 @@ object Constants {
         val CARRIAGE_MASS: Double = Units.lbsToKilograms(4.341 + 9.119)
         const val GEAR_RATIO: Double = 50.0 / 12.0
         const val MIN_ELEVATOR_HEIGHT: Double = 0.0
-        const val MAX_ELEVATOR_HEIGHT: Double = 2.0574
+        const val MAX_ELEVATOR_HEIGHT: Double = 0.982
+        const val TOTAL_MAX_ELEVATOR_HEIGHT: Double = 2.0574
     }
 
     object ManipConstants {

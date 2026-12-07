@@ -34,5 +34,19 @@ class Bindings(
                     .xLock()
                     .until(joysticksMovedPastDeadband),
             )
+        driver
+            .b()
+            .onTrue(
+                robotContainer.elevator.moveElevator(0.982)
+            ).onFalse(
+                robotContainer.elevator.moveElevator(0.0)
+            )
+        driver
+            .a()
+            .onTrue(
+                robotContainer.manipulator.setWristPosition(Math.PI / 2)
+            ).onFalse(
+                robotContainer.manipulator.setWristPosition(0.0)
+            )
     }
 }

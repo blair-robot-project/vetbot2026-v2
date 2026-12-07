@@ -4,7 +4,6 @@ import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
 import edu.wpi.first.math.geometry.Pose3d
-import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
@@ -75,8 +74,8 @@ class Robot : LoggedRobot() {
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
-        logBattery()
         logComponents()
+        logBattery()
     }
 
     override fun autonomousInit() {
@@ -98,28 +97,32 @@ class Robot : LoggedRobot() {
     fun logComponents() {
         val intakePivotAngle = 0.0
         val elevatorPos = robotContainer.elevator.elevatorPos
-        val robotPose = robotContainer.drive.pose
         val manipPivotAngle = robotContainer.manipulator.wristPivotAngle
-        Logger.recordOutput("FinalComponentsPoses",
+        Logger.recordOutput(
+            "FinalComponentsPoses",
             // Manip to Elevator Piece
             Pose3d(
-                -0.125-0.015,
+                -0.125 - 0.015,
                 0.0,
-                1.475-0.06,
+                0.735 + 0.235 + elevatorPos,
                 Rotation3d.kZero
             ),
             // Manip Pivot Point
             Pose3d(
-                0.140-0.015,
+                0.140 - 0.010,
                 0.0,
-                1.540-0.06,
-                Rotation3d.kZero
+                0.800 + 0.275 + elevatorPos,
+                Rotation3d(
+                    0.0,
+                    Math.PI / 4 - robotContainer.manipulator.wristPivotAngle,
+                    0.0
+                )
             ),
             // Stage 2 of Elevator
             Pose3d(
                 -0.123,
                 0.0,
-                0.540,
+                -0.140 + 0.235 + elevatorPos,
                 Rotation3d.kZero
             ),
             // Stage 1 of Elevator
@@ -141,7 +144,11 @@ class Robot : LoggedRobot() {
                 0.287808,
                 0.0,
                 0.291,
-                Rotation3d.kZero
+                Rotation3d(
+                    0.0,
+                    -Math.PI / 2,
+                    0.0
+                )
             )
         )
         Logger.recordOutput("ZeroedComponentsPoses",
