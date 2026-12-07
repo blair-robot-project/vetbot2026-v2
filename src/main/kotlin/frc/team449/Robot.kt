@@ -146,18 +146,10 @@ class Robot : LoggedRobot() {
                 0.291,
                 Rotation3d(
                     0.0,
-                    -Math.PI / 2,
+                    -Math.PI / 2 + intakePivotAngle,
                     0.0
                 )
             )
-        )
-        Logger.recordOutput("ZeroedComponentsPoses",
-                Pose3d.kZero,
-                Pose3d.kZero,
-                Pose3d.kZero,
-                Pose3d.kZero,
-                Pose3d.kZero,
-                Pose3d.kZero
         )
     }
 }
