@@ -3,6 +3,9 @@ package frc.team449
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
+import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
@@ -73,6 +76,7 @@ class Robot : LoggedRobot() {
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
         logBattery()
+        logComponents()
     }
 
     override fun autonomousInit() {
@@ -89,5 +93,64 @@ class Robot : LoggedRobot() {
     fun logBattery() {
         Logger.recordOutput("Battery/Battery Voltage", RobotController.getBatteryVoltage())
         Logger.recordOutput("Battery/Name", batteryInfo.get())
+    }
+
+    fun logComponents() {
+        val intakePivotAngle = 0.0
+        val elevatorPos = robotContainer.elevator.elevatorPos
+        val robotPose = robotContainer.drive.pose
+        val manipPivotAngle = robotContainer.manipulator.wristPivotAngle
+        Logger.recordOutput("FinalComponentsPoses",
+            // Manip to Elevator Piece
+            Pose3d(
+                -0.125-0.015,
+                0.0,
+                1.475-0.06,
+                Rotation3d.kZero
+            ),
+            // Manip Pivot Point
+            Pose3d(
+                0.140-0.015,
+                0.0,
+                1.540-0.06,
+                Rotation3d.kZero
+            ),
+            // Stage 2 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                0.540,
+                Rotation3d.kZero
+            ),
+            // Stage 1 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                0.065,
+                Rotation3d.kZero
+            ),
+            // Drivetrain to Intake
+            Pose3d(
+                0.054,
+                0.0,
+                0.044,
+                Rotation3d.kZero
+            ),
+            // Intake Pivot
+            Pose3d(
+                0.287808,
+                0.0,
+                0.291,
+                Rotation3d.kZero
+            )
+        )
+        Logger.recordOutput("ZeroedComponentsPoses",
+                Pose3d.kZero,
+                Pose3d.kZero,
+                Pose3d.kZero,
+                Pose3d.kZero,
+                Pose3d.kZero,
+                Pose3d.kZero
+        )
     }
 }

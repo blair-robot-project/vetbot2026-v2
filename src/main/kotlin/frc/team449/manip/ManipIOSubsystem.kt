@@ -9,6 +9,8 @@ class ManipIOSubsystem(
     private val io: ManipIO
 ) : SubsystemBase() {
     private val inputs: ManipIOInputsAutoLogged = ManipIOInputsAutoLogged()
+    val wristPivotAngle: Double
+        get() = inputs.wristMotorAngle.radians
     var rollerTargetVoltage: Double = 0.0
     var wristTargetRads: Double = 0.0
     override fun periodic() {
