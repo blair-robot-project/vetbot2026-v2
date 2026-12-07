@@ -15,6 +15,18 @@ interface ManipIO {
         @JvmField var wristMotorVelocity = 0.0
 
         @JvmField var wristMotorAngle = Rotation2d()
+
+        @JvmField var rollerMotorConnected: Boolean = false
+
+        @JvmField var wristMotorConnected: Boolean = false
+
+        @JvmField var wristSupplyCurrentAmps: Double = 0.0
+
+        @JvmField var wristStatorCurrentAmps: Double = 0.0
+
+        @JvmField var rollerSupplyCurrentAmps: Double = 0.0
+
+        @JvmField var rollerStatorCurrentAmps: Double = 0.0
     }
 
     fun updateInputs(inputs: ManipIOInputs) {}

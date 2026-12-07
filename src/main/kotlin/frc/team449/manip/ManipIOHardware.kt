@@ -22,19 +22,47 @@ open class ManipIOHardware : ManipIO {
 
     private val rollerVoltage = rollerMotor.motorVoltage
     private val rollerVelocity = rollerMotor.velocity
+    private val rollerSupply = rollerMotor.supplyCurrent
+    private val rollerStator = rollerMotor.statorCurrent
+
     private val wristVoltage = wristMotor.motorVoltage
     private val wristPosition = wristMotor.position
     private val wristVelocity = wristMotor.velocity
+    private val wristSupply = wristMotor.supplyCurrent
+    private val wristStator = rollerMotor.statorCurrent
+
 
     private val manipSignals =
         arrayOf(
             rollerVoltage,
             rollerVelocity,
+            rollerSupply,
+            rollerStator,
             wristVoltage,
             wristPosition,
             wristVelocity,
+            wristSupply,
+            wristStator,
         )
 
+    private val rollerMotorIsConnected: Boolean
+        get() =
+            BaseStatusSignal.isAllGood(
+                rollerVoltage,
+                rollerVelocity,
+                rollerSupply,
+                rollerStator,
+            )
+
+    private val wristMotorIsConnected: Boolean
+        get() =
+            BaseStatusSignal.isAllGood(
+                wristVoltage,
+                wristPosition,
+                wristVelocity,
+                wristSupply,
+                wristStator,
+            )
     init {
         rollerMotor.configurator.apply(rollMotorConfig)
         wristMotor.configurator.apply(wristMotorConfig)
@@ -42,11 +70,18 @@ open class ManipIOHardware : ManipIO {
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         BaseStatusSignal.refreshAll(*manipSignals)
+        inputs.rollerMotorConnected = rollerMotorIsConnected
         inputs.rollerMotorAppliedVoltage = rollerVoltage.value.`in`(Units.Volts)
         inputs.rollerMotorVelocity = rollerVelocity.value.`in`(Units.RadiansPerSecond)
+        inputs.rollerStatorCurrentAmps = rollerStator.value.`in`(Units.Amps)
+        inputs.rollerSupplyCurrentAmps = rollerSupply.value.`in`(Units.Amps)
+        inputs.wristMotorConnected = wristMotorIsConnected
         inputs.wristMotorAngle = Rotation2d(wristPosition.value.`in`(Units.Radians))
         inputs.wristMotorVelocity = wristVelocity.value.`in`(Units.RadiansPerSecond)
         inputs.wristMotorVoltage = wristVoltage.value.`in`(Units.Volts)
+        inputs.wristStatorCurrentAmps = wristStator.value.`in`(Units.Amps)
+        inputs.wristSupplyCurrentAmps = wristSupply.value.`in`(Units.Amps)
+
     }
 
     override fun setRollerVoltage(voltage: Double) {
