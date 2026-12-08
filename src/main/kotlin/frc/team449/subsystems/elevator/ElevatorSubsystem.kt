@@ -26,4 +26,6 @@ class ElevatorSubsystem(
             elevatorTargetPosition = m
             io.setPosition(m)
         }.withName("Move Elevator")
+
+    fun withinTolerance(): Boolean = Math.abs(elevatorPos - elevatorTargetPosition) < 0.05
 }

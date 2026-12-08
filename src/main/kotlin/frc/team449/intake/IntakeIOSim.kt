@@ -20,7 +20,7 @@ class IntakeIOSim : IntakeIOHardware() {
             IntakeConstants.PIVOT_MIN_RADS,
             IntakeConstants.PIVOT_MAX_RADS,
             true,
-            IntakeConstants.PIVOT_MIN_RADS,
+            IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS,
         )
 
     var topRollerFlywheelSim =

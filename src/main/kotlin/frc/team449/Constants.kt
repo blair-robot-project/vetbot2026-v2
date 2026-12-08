@@ -147,6 +147,11 @@ object Constants {
         const val MIN_ELEVATOR_HEIGHT: Double = 0.0
         const val MAX_ELEVATOR_HEIGHT: Double = 0.982
         const val TOTAL_MAX_ELEVATOR_HEIGHT: Double = 2.0574
+
+        // --- SCORING CONSTANTS ---
+        const val LEVEL_ONE_POS_METERS: Double = 0.100 // Double Check all Scoring Constants
+        const val LEVEL_TWO_POS_METERS: Double = 0.4118
+        const val LEVEL_THREE_POS_METERS: Double = 0.758
     }
 
     object ManipConstants {
@@ -162,8 +167,8 @@ object Constants {
         // --- CURRENT LIMITS (amps) ---
         const val ROLL_SUPPLY_LIMIT = 30.0
         const val ROLL_STATOR_LIMIT = 60.0
-        const val WRIST_SUPPLY_LIMIT = 30.0
-        const val WRIST_STATOR_LIMIT = 60.0
+        const val WRIST_SUPPLY_LIMIT = 60.0
+        const val WRIST_STATOR_LIMIT = 80.0
 
         // --- VELOCITY GAINS (Slot0) ---
         const val WRIST_KP = 20.0
@@ -185,5 +190,11 @@ object Constants {
         const val WRIST_GEARING = 32.0 / 12.0
 
         const val ROLL_VOLTAGE = 6.0 // random
+
+        // --- SCORING ---
+        const val LEVEL_ONE_POS_RADS: Double = Math.PI / 3
+        const val LEVEL_TWO_POS_RADS: Double = Math.PI / 3
+        const val LEVEL_THREE_POS_RADS: Double = Math.PI / 3
+        const val PASSING_POS_RADS: Double = 0.0
     }
 }

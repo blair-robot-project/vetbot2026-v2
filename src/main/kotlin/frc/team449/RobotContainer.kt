@@ -2,6 +2,10 @@ package frc.team449
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
 import frc.team449.generated.TunerConstants
+import frc.team449.intake.IntakeIO
+import frc.team449.intake.IntakeIOHardware
+import frc.team449.intake.IntakeIOSim
+import frc.team449.intake.IntakeSubsystem
 import frc.team449.manip.ManipIO
 import frc.team449.manip.ManipIOHardware
 import frc.team449.manip.ManipIOSim
@@ -14,9 +18,6 @@ import frc.team449.subsystems.elevator.ElevatorIO
 import frc.team449.subsystems.elevator.ElevatorIOHardware
 import frc.team449.subsystems.elevator.ElevatorIOSim
 import frc.team449.subsystems.elevator.ElevatorSubsystem
-import frc.team449.intake.IntakeIOSim
-import frc.team449.intake.IntakeSubsystem
-
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
@@ -54,8 +55,22 @@ object RobotContainer {
             },
         )
 
-    val intake: IntakeSubsystem = IntakeSubsystem(IntakeIOSim())
+    val intake: IntakeSubsystem =
+        IntakeSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> {
+                    IntakeIOHardware()
+                }
 
+                Mode.SIM -> {
+                    IntakeIOSim()
+                }
+
+                Mode.REPLAY -> {
+                    object : IntakeIO {}
+                }
+            },
+        )
 
     val manipulator: ManipIOSubsystem =
         ManipIOSubsystem(
@@ -68,4 +83,28 @@ object RobotContainer {
                     ManipIOSim()
                 }
 
-object RobotContainer
+                Mode.REPLAY -> {
+                    object : ManipIO {}
+                }
+            },
+        )
+
+    val elevator: ElevatorSubsystem =
+        ElevatorSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> {
+                    ElevatorIOHardware()
+                }
+
+                Mode.SIM -> {
+                    ElevatorIOSim()
+                }
+
+                Mode.REPLAY -> {
+                    object : ElevatorIO {}
+                }
+            },
+        )
+
+    val bindings: Bindings = Bindings(this)
+}

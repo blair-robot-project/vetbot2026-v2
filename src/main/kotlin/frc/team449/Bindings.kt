@@ -1,5 +1,9 @@
 package frc.team449
+import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.button.Trigger
+import frc.team449.Constants.ElevatorConstants
+import frc.team449.Constants.ManipConstants
 import frc.team449.commands.SwerveRequestCommand
 import kotlin.math.abs
 
@@ -15,6 +19,34 @@ class Bindings(
                 abs(driver.rightX) > Constants.DriveConstants.INTERRUPT_DEADBAND
         }
             .debounce(0.1)
+
+    fun scoreAtWristAndElevatorPos(
+        elevatorPos: Double,
+        manipPos: Double
+    ): Command =
+        Commands.sequence(
+            robotContainer.elevator.moveElevator(0.0),
+            robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
+            Commands.waitUntil {
+                robotContainer.manipulator.wristPositionWithinTolerance() &&
+                    robotContainer.elevator.withinTolerance()
+            },
+            Commands.waitSeconds(0.1),
+            robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
+            Commands.waitSeconds(0.1),
+            Commands
+                .parallel(
+                    robotContainer.elevator.moveElevator(
+                        elevatorPos,
+                    ),
+                    robotContainer.manipulator.setWristPosition(
+                        manipPos,
+                    ),
+                ).until { robotContainer.manipulator.wristPositionWithinTolerance() && robotContainer.elevator.withinTolerance() },
+            robotContainer.manipulator.setRollerVoltage(-ManipConstants.ROLL_VOLTAGE),
+            Commands.waitSeconds(0.1),
+            robotContainer.manipulator.setRollerVoltage(0.0),
+        )
 
     fun setDefaultCommands() {
         robotContainer.drive.defaultCommand =
@@ -34,19 +66,52 @@ class Bindings(
                     .xLock()
                     .until(joysticksMovedPastDeadband),
             )
-        driver
-            .b()
-            .onTrue(
-                robotContainer.elevator.moveElevator(0.982)
-            ).onFalse(
-                robotContainer.elevator.moveElevator(0.0)
-            )
+
+        // idk how to resetOdometry
+//        driver
+//            .povUp()
+//            .onTrue(
+//                Commands.runOnce(
+//                    robotContainer.drive.resetOdometry(
+//                        robotContainer.drive.pose
+//                    )
+//                )
+//            )
+
+        // L1
         driver
             .a()
             .onTrue(
-                robotContainer.manipulator.setWristPosition(Math.PI / 2)
+                scoreAtWristAndElevatorPos(
+                    ElevatorConstants.LEVEL_ONE_POS_METERS,
+                    ManipConstants.LEVEL_ONE_POS_RADS,
+                ),
+            )
+        // L2
+        driver
+            .b()
+            .onTrue(
+                scoreAtWristAndElevatorPos(
+                    ElevatorConstants.LEVEL_TWO_POS_METERS,
+                    ManipConstants.LEVEL_TWO_POS_RADS,
+                ),
+            )
+        // L3
+        driver
+            .y()
+            .onTrue(
+                scoreAtWristAndElevatorPos(
+                    ElevatorConstants.LEVEL_THREE_POS_METERS,
+                    ManipConstants.LEVEL_THREE_POS_RADS,
+                ),
+            )
+        // Intake deploy and retract
+        driver
+            .leftTrigger()
+            .onTrue(
+                robotContainer.intake.deployAndRun(),
             ).onFalse(
-                robotContainer.manipulator.setWristPosition(0.0)
+                robotContainer.intake.setToDefault(),
             )
     }
 }

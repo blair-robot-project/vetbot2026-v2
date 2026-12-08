@@ -32,6 +32,8 @@ class ManipIOSubsystem(
             io.setWristAngle(wristTargetRads)
         }
 
+    fun wristPositionWithinTolerance(): Boolean = Math.abs(wristTargetRads - wristTargetRads) < 0.10
+
     // does NOT freeze the wrist
     fun stopRoller(): Command =
         runOnce {
