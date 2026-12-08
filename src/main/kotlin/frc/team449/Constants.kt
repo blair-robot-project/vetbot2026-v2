@@ -3,6 +3,7 @@ package frc.team449
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
 import com.revrobotics.spark.SparkLowLevel.MotorType
+import edu.wpi.first.wpilibj.RobotBase
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -15,6 +16,14 @@ import com.revrobotics.spark.SparkLowLevel.MotorType
  */
 object Constants {
     const val LOOP_TIME = 0.02
+
+    enum class Mode {
+        REAL,
+        SIM,
+        REPLAY
+    }
+
+    val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
     object IntakeConstants {
         // IDS (they need to be checked)
