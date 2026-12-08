@@ -14,6 +14,9 @@ import frc.team449.subsystems.elevator.ElevatorIO
 import frc.team449.subsystems.elevator.ElevatorIOHardware
 import frc.team449.subsystems.elevator.ElevatorIOSim
 import frc.team449.subsystems.elevator.ElevatorSubsystem
+import frc.team449.intake.IntakeIOSim
+import frc.team449.intake.IntakeSubsystem
+
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
@@ -51,6 +54,9 @@ object RobotContainer {
             },
         )
 
+    val intake: IntakeSubsystem = IntakeSubsystem(IntakeIOSim())
+
+
     val manipulator: ManipIOSubsystem =
         ManipIOSubsystem(
             when (Constants.CURRENT_MODE) {
@@ -62,28 +68,4 @@ object RobotContainer {
                     ManipIOSim()
                 }
 
-                Mode.REPLAY -> {
-                    object : ManipIO {}
-                }
-            }
-        )
-
-    val elevator: ElevatorSubsystem =
-        ElevatorSubsystem(
-            when (Constants.CURRENT_MODE) {
-                Mode.REAL -> {
-                    ElevatorIOHardware()
-                }
-
-                Mode.SIM -> {
-                    ElevatorIOSim()
-                }
-
-                Mode.REPLAY -> {
-                    object : ElevatorIO {}
-                }
-            },
-        )
-
-    val bindings = Bindings(this)
-}
+object RobotContainer
