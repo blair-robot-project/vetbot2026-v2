@@ -74,6 +74,7 @@ class Robot : LoggedRobot() {
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
+        logComponents()
         logBattery()
     }
 
@@ -91,5 +92,64 @@ class Robot : LoggedRobot() {
     fun logBattery() {
         Logger.recordOutput("Battery/Battery Voltage", RobotController.getBatteryVoltage())
         Logger.recordOutput("Battery/Name", batteryInfo.get())
+    }
+
+    fun logComponents() {
+        val intakePivotAngle = 0.0
+        val elevatorPos = robotContainer.elevator.elevatorPos
+        val manipPivotAngle = robotContainer.manipulator.wristPivotAngle
+        Logger.recordOutput(
+            "FinalComponentsPoses",
+            // Manip to Elevator Piece
+            Pose3d(
+                -0.125 - 0.015,
+                0.0,
+                0.735 + 0.235 + elevatorPos,
+                Rotation3d.kZero
+            ),
+            // Manip Pivot Point
+            Pose3d(
+                0.140 - 0.010,
+                0.0,
+                0.800 + 0.275 + elevatorPos,
+                Rotation3d(
+                    0.0,
+                    Math.PI / 4 - robotContainer.manipulator.wristPivotAngle,
+                    0.0
+                )
+            ),
+            // Stage 2 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                -0.140 + 0.235 + elevatorPos,
+                Rotation3d.kZero
+            ),
+            // Stage 1 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                0.065,
+                Rotation3d.kZero
+            ),
+            // Drivetrain to Intake
+            Pose3d(
+                0.054,
+                0.0,
+                0.044,
+                Rotation3d.kZero
+            ),
+            // Intake Pivot
+            Pose3d(
+                0.287808,
+                0.0,
+                0.291,
+                Rotation3d(
+                    0.0,
+                    Math.PI / 4 + intakePivotAngle - Constants.IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS,
+                    0.0
+                )
+            )
+        )
     }
 }
