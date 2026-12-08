@@ -18,10 +18,10 @@ object Constants {
 
     object IntakeConstants {
         // IDS (they need to be checked)
-        const val RIGHT_PIVOT_ID = 1
-        const val LEFT_PIVOT_ID = 2
-        const val TOP_ROLLER_ID = 3
-        const val BOTTOM_ROLLER_ID = 4
+        const val LEFT_PIVOT_ID = 9
+        const val RIGHT_PIVOT_ID = 10
+        const val TOP_ROLLER_ID = 11
+        const val BOTTOM_ROLLER_ID = 12
 
         // rev weirdo
         val BOTTOM_ROLLER_TYPE = MotorType.kBrushless

@@ -144,6 +144,7 @@ open class IntakeIOHardware : IntakeIO {
         inputs.bottomRollerSupplyCurrentAmps = bottomRoller.outputCurrent
         inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
         inputs.bottomRollerConnected = bottomRollerIsConnected
+        inputs.bottomRollerAppliedVolts = bottomRollerVoltage
     }
 
     override fun setPivotAngle(angle: Double) {
@@ -152,9 +153,9 @@ open class IntakeIOHardware : IntakeIO {
         leftPivot.setControl(request)
     }
 
-    override fun setRollerVoltage(volts: Double) {
-        topRoller.setControl(rollerVoltageRequest.withOutput(volts))
-        bottomRoller.setVoltage(volts)
+    override fun setRollerVoltage(topVolts: Double, bottomVolts: Double) {
+        topRoller.setControl(rollerVoltageRequest.withOutput(topVolts))
+        bottomRoller.setVoltage(bottomVolts)
     }
 
     companion object {

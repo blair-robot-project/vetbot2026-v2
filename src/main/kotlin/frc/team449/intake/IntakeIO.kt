@@ -62,5 +62,5 @@ interface IntakeIO {
 
     fun setPivotAngle(angle: Double) {}
 
-    fun setRollerVoltage(volts: Double) {}
+    fun setRollerVoltage(topVolts: Double, bottomVolts: Double) {}
 }

@@ -19,9 +19,9 @@ class Bindings(
         )
 
         driver.y().onTrue(
-            robotContainer.intake.runRollers(12.0)
+            robotContainer.intake.runRollers(12.0, 12.0)
         ).onFalse(
-            robotContainer.intake.runRollers(0.0)
+            robotContainer.intake.runRollers(0.0, 0.0)
         )
     }
 }
