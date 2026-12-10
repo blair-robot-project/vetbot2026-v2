@@ -1,9 +1,11 @@
 package frc.team449
+import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.button.Trigger
 import frc.team449.Constants.ElevatorConstants
 import frc.team449.Constants.ManipConstants
+import frc.team449.commands.AutoAlignCommand
 import frc.team449.commands.SwerveRequestCommand
 import kotlin.math.abs
 
@@ -25,27 +27,27 @@ class Bindings(
         manipPos: Double
     ): Command =
         Commands.sequence(
-            robotContainer.elevator.moveElevator(0.0),
-            robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
-            Commands.waitUntil {
-                robotContainer.manipulator.wristPositionWithinTolerance() &&
-                    robotContainer.elevator.withinTolerance()
-            },
-            Commands.waitSeconds(0.1),
-            robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
-            Commands.waitSeconds(0.1),
-            Commands
-                .parallel(
-                    robotContainer.elevator.moveElevator(
-                        elevatorPos,
+            robotContainer.drive.xLock().alongWith(
+                robotContainer.elevator.moveElevator(0.0),
+                robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
+                Commands.waitUntil {
+                    robotContainer.manipulator.wristPositionWithinTolerance() &&
+                        robotContainer.elevator.withinTolerance()
+                },
+                Commands.waitSeconds(0.1),
+                robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
+                Commands.waitSeconds(0.1),
+                robotContainer.manipulator.setRollerVoltage(0.0),
+                Commands
+                    .parallel(
+                        robotContainer.elevator.moveElevator(
+                            elevatorPos,
+                        ),
+                        robotContainer.manipulator.setWristPosition(
+                            manipPos,
+                        ),
                     ),
-                    robotContainer.manipulator.setWristPosition(
-                        manipPos,
-                    ),
-                ).until { robotContainer.manipulator.wristPositionWithinTolerance() && robotContainer.elevator.withinTolerance() },
-            robotContainer.manipulator.setRollerVoltage(-ManipConstants.ROLL_VOLTAGE),
-            Commands.waitSeconds(0.1),
-            robotContainer.manipulator.setRollerVoltage(0.0),
+            ),
         )
 
     fun setDefaultCommands() {
@@ -67,16 +69,14 @@ class Bindings(
                     .until(joysticksMovedPastDeadband),
             )
 
-        // idk how to resetOdometry
-//        driver
-//            .povUp()
-//            .onTrue(
-//                Commands.runOnce(
-//                    robotContainer.drive.resetOdometry(
-//                        robotContainer.drive.pose
-//                    )
-//                )
-//            )
+        // Reset Gyro
+        driver
+            .povUp()
+            .onTrue(
+                robotContainer.drive.resetOdometry(
+                    robotContainer.drive.pose,
+                ),
+            )
 
         // L1
         driver
@@ -112,6 +112,31 @@ class Bindings(
                 robotContainer.intake.deployAndRun(),
             ).onFalse(
                 robotContainer.intake.setToDefault(),
+            )
+
+        // Shoot
+        driver
+            .rightBumper()
+            .onTrue(
+                robotContainer.manipulator.setRollerVoltage(-ManipConstants.ROLL_VOLTAGE),
+            ).onFalse(
+                robotContainer.manipulator.setRollerVoltage(0.0),
+            )
+        // Auto Align
+        driver
+            .rightTrigger()
+            .onTrue(
+                AutoAlignCommand(
+                    robotContainer.drive,
+                    Pose2d.kZero, // Figure some shi out
+                ),
+            )
+
+        // Elevator Down
+        driver
+            .leftBumper()
+            .onTrue(
+                robotContainer.elevator.moveElevator(0.0),
             )
     }
 }

@@ -63,9 +63,10 @@ class DriveSubsystem(
         io.setControl(request)
     }
 
-    fun resetOdometry(pose: Pose2d) {
-        io.resetOdometry(pose)
-    }
+    fun resetOdometry(pose: Pose2d): Command =
+        runOnce {
+            io.resetOdometry(pose)
+        }
 
     fun seedFieldCentric(): Command = runOnce {
         io.seedFieldCentric()
