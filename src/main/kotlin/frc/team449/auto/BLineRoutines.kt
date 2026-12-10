@@ -68,11 +68,23 @@ class BLineRoutines(
         val resetBuilder = baseBuilder.withPoseReset(drive::resetOdometry).withShouldMirror { mirror }
 
         return Commands.sequence(
-            resetBuilder.build(Path("startToIntakeCarrot.json")),
-            standardBuilder.build(Path("carrotToOven.json")),
-            // outtake in oven w/ wait command of about 2 seconds
-            standardBuilder.build(Path("ovenToRamp.json")),
-            standardBuilder.build(Path("rampToTable.json"))
+            resetBuilder.build(Path("startToIntakeCarrot.json")), //deploy intake and begin rollers
+            standardBuilder.build(Path("carrotToOven.json")), //stop rollers and go into oven pos
+            // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            standardBuilder.build(Path("ovenToRamp.json")), //stop outtaking, go into ramp position, begin intaking
+            standardBuilder.build(Path("rampToTable.json")) //stop intaking, return to default pos
+        )
+    }
+
+    private fun carrotCake3OutOf4(mirror: Boolean): Command {
+        val standardBuilder = baseBuilder.withShouldMirror { mirror }
+        val resetBuilder = baseBuilder.withPoseReset(drive::resetOdometry).withShouldMirror { mirror }
+
+        return Commands.sequence(
+            resetBuilder.build(Path("startToIntakeCarrot.json")), //deploy intake and begin rollers
+            standardBuilder.build(Path("carrotToOven.json")), //stop rollers and go into oven pos
+            // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            standardBuilder.build(Path("ovenToRamp.json")),  //
         )
     }
 
