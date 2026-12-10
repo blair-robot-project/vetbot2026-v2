@@ -69,6 +69,6 @@ object Constants {
         const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305
         const val PIVOT_DOWN_RADS: Double = 0.0
         const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
-        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.0
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
     }
 }
