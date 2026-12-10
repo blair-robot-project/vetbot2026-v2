@@ -1,4 +1,4 @@
-package frc.team449.intake
+package frc.team449.subsystems.intake
 
 import org.littletonrobotics.junction.AutoLog
 

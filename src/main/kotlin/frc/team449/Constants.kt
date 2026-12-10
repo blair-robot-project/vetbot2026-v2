@@ -3,9 +3,6 @@ package frc.team449
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
 import com.revrobotics.spark.SparkLowLevel.MotorType
-import edu.wpi.first.wpilibj.RobotBase
-
-
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
@@ -66,6 +63,8 @@ object Constants {
         const val PIVOT_DOWN_RADS: Double = 0.0
         const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
         const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
+    }
+
     const val TUNING_MODE: Boolean = false
 
     // --- SYSTEM TIMING ---

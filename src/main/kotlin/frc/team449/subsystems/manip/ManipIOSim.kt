@@ -1,4 +1,4 @@
-package frc.team449.manip
+package frc.team449.subsystems.manip
 
 import com.ctre.phoenix6.sim.TalonFXSimState
 import edu.wpi.first.math.system.plant.DCMotor
