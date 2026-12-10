@@ -44,6 +44,17 @@ object Constants {
         const val ANGULAR_DEADBAND = 0.1
         const val INTERRUPT_DEADBAND = 0.25
         const val MODULE_ALIGN_TOLERANCE_DEG = 5.0
+
+        // --- PID CONSTANTS ---
+        const val DRIVE_KP = 1.0
+        const val DRIVE_KI = 0.0
+        const val DRIVE_KD = 0.1
+        const val DRIVE_TOL = 0.5
+
+        const val TURN_KP = 1.0
+        const val TURN_KI = 0.0
+        const val TURN_KD = 0.1
+        const val TURN_TOL = 0.2
     }
 
     object FieldConstants {
