@@ -14,6 +14,11 @@
       }
     },
     {
+      "type": "event_trigger",
+      "t_ratio": 0.54445,
+      "lib_key": "deploy and start intake"
+    },
+    {
       "type": "waypoint",
       "translation_target": {
         "x_meters": 5.27,

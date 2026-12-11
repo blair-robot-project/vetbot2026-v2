@@ -3,6 +3,24 @@
     {
       "type": "waypoint",
       "translation_target": {
+        "x_meters": 1.10528,
+        "y_meters": 4.6315,
+        "intermediate_handoff_radius_meters": 0.45,
+        "handoff_radius_source": "auto"
+      },
+      "rotation_target": {
+        "rotation_radians": 0.0,
+        "profiled_rotation": true
+      }
+    },
+    {
+      "type": "event_trigger",
+      "t_ratio": 0.7,
+      "lib_key": "deploy and start intake"
+    },
+    {
+      "type": "waypoint",
+      "translation_target": {
         "x_meters": 5.1223,
         "y_meters": 4.6315,
         "intermediate_handoff_radius_meters": 0.45,
@@ -18,9 +36,15 @@
   "constraints": {
     "max_velocity_meters_per_sec": [
       {
-        "value": 4.7,
+        "value": 2.35,
         "start_ordinal": 0,
         "end_ordinal": 0,
+        "source": "auto_velocity"
+      },
+      {
+        "value": 4.7,
+        "start_ordinal": 1,
+        "end_ordinal": 1,
         "source": "auto_velocity"
       }
     ]

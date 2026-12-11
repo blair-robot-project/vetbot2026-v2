@@ -14,17 +14,40 @@
       }
     },
     {
+      "type": "event_trigger",
+      "t_ratio": 0.33,
+      "lib_key": "stop intake rollers"
+    },
+    {
       "type": "rotation",
       "rotation_radians": -1.57664,
       "t_ratio": 0.5,
       "profiled_rotation": true
     },
     {
+      "type": "event_trigger",
+      "t_ratio": 0.6,
+      "lib_key": "oven pos"
+    },
+    {
+      "type": "waypoint",
+      "translation_target": {
+        "x_meters": 0.52606,
+        "y_meters": 3.33513,
+        "intermediate_handoff_radius_meters": 1.409,
+        "handoff_radius_source": "auto"
+      },
+      "rotation_target": {
+        "rotation_radians": -1.5708,
+        "profiled_rotation": true
+      }
+    },
+    {
       "type": "waypoint",
       "translation_target": {
         "x_meters": 0.32,
         "y_meters": 2.69,
-        "intermediate_handoff_radius_meters": 0.703,
+        "intermediate_handoff_radius_meters": 1.985,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
@@ -43,9 +66,15 @@
         "source": "auto_velocity"
       },
       {
-        "value": 4.7,
+        "value": 4.66,
         "start_ordinal": 1,
         "end_ordinal": 1,
+        "source": "auto_velocity"
+      },
+      {
+        "value": 2.33,
+        "start_ordinal": 2,
+        "end_ordinal": 2,
         "source": "auto_velocity"
       }
     ]
