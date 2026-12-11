@@ -3,6 +3,7 @@ package frc.team449
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
 import com.revrobotics.spark.SparkLowLevel
+import com.revrobotics.spark.SparkLowLevel.MotorType
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
@@ -17,15 +18,6 @@ object Constants {
     }
 
     val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
-    const val TUNING_MODE: Boolean = false
-
-    // --- SYSTEM TIMING ---
-    const val LOOP_TIME = 0.02
-
-    // --- PHYSICAL SPECS ---
-    const val ROBOT_MASS_KG = 59.8
-    const val ROBOT_WIDTH_INCHES = 37.4 // including bumpers (front to rear)
-    const val ROBOT_LENGTH_INCHES = 37.4 // including bumpers (left to right)
 
     object IntakeConstants {
         // IDS (they need to be checked)
@@ -35,7 +27,7 @@ object Constants {
         const val BOTTOM_ROLLER_ID = 12
 
         // rev weirdo
-        val BOTTOM_ROLLER_TYPE = SparkLowLevel.MotorType.kBrushless
+        val BOTTOM_ROLLER_TYPE = MotorType.kBrushless
         const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
 
         // hardware config info
@@ -72,8 +64,17 @@ object Constants {
         const val PIVOT_DOWN_RADS: Double = 0.0
         const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
         const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
-        const val PIVOT_RAMP_ANGLE_RADS: Double = 1.288546
     }
+
+    const val TUNING_MODE: Boolean = false
+
+    // --- SYSTEM TIMING ---
+    const val LOOP_TIME = 0.02
+
+    // --- PHYSICAL SPECS ---
+    const val ROBOT_MASS_KG = 59.8
+    const val ROBOT_WIDTH_INCHES = 37.4 // including bumpers (front to rear)
+    const val ROBOT_LENGTH_INCHES = 37.4 // including bumpers (left to right)
 
     object DriveConstants {
         // --- LOOP TIMING ---
