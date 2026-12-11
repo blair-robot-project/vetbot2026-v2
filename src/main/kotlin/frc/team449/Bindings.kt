@@ -28,8 +28,8 @@ class Bindings(
     ): Command =
         Commands.sequence(
             robotContainer.drive.xLock().alongWith(
-                robotContainer.elevator.moveElevator(0.0),
                 robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
+                robotContainer.elevator.moveElevator(0.0),
                 Commands.waitUntil {
                     robotContainer.manipulator.wristPositionWithinTolerance() &&
                         robotContainer.elevator.withinTolerance()
@@ -62,7 +62,7 @@ class Bindings(
 
     fun bindControls() {
         driver
-            .a()
+            .povRight()
             .onTrue(
                 robotContainer.drive
                     .xLock()
@@ -76,6 +76,15 @@ class Bindings(
                 robotContainer.drive.resetOdometry(
                     robotContainer.drive.pose,
                 ),
+            )
+
+        // Oven
+        driver
+            .x()
+            .toggleOnTrue(
+                robotContainer.intake.outtakeInOven(),
+            ).toggleOnFalse(
+                robotContainer.intake.setToDefault(),
             )
 
         // L1
@@ -136,7 +145,7 @@ class Bindings(
         driver
             .leftBumper()
             .onTrue(
-                robotContainer.elevator.moveElevator(0.0),
+                robotContainer.elevator.moveElevator(0.1),
             )
     }
 }
