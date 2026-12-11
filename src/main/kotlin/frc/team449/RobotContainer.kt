@@ -22,33 +22,9 @@ import frc.team449.subsystems.manip.ManipIOHardware
 import frc.team449.subsystems.manip.ManipIOSim
 import frc.team449.subsystems.manip.ManipIOSubsystem
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
-import frc.team449.subsystems.intake.IntakeIO
-import frc.team449.subsystems.intake.IntakeIOHardware
-import frc.team449.subsystems.intake.IntakeIOSim
-import frc.team449.subsystems.intake.IntakeSubsystem
-import frc.team449.subsystems.manip.ManipIO
-import frc.team449.subsystems.manip.ManipIOHardware
-import frc.team449.subsystems.manip.ManipIOSim
-import frc.team449.subsystems.manip.ManipIOSubsystem
 
 object RobotContainer {
     val driveController: CommandXboxController = CommandXboxController(0)
-
-    val intake: IntakeSubsystem = IntakeSubsystem(
-        when (Constants.CURRENT_MODE) {
-            Constants.Mode.REAL -> {
-                IntakeIOHardware()
-            }
-
-            Constants.Mode.SIM -> {
-                IntakeIOSim()
-            }
-
-            Constants.Mode.REPLAY -> {
-                object : IntakeIO {}
-            }
-        }
-    )
 
     val drive: DriveSubsystem =
         DriveSubsystem(

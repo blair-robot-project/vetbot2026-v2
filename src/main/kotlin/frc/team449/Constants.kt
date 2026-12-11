@@ -2,7 +2,6 @@ package frc.team449
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
-import com.revrobotics.spark.SparkLowLevel
 import com.revrobotics.spark.SparkLowLevel.MotorType
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
