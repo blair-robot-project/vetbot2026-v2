@@ -5,6 +5,10 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
 import frc.team449.auto.BLineRoutines
 import frc.team449.generated.TunerConstants
+import frc.team449.manip.ManipIO
+import frc.team449.manip.ManipIOHardware
+import frc.team449.manip.ManipIOSim
+import frc.team449.manip.ManipIOSubsystem
 import frc.team449.subsystems.drive.DriveIO
 import frc.team449.subsystems.drive.DriveIOHardware
 import frc.team449.subsystems.drive.DriveIOSim
@@ -50,6 +54,24 @@ object RobotContainer {
                 }
             },
         )
+
+    val manipulator: ManipIOSubsystem =
+        ManipIOSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> {
+                    ManipIOHardware()
+                }
+
+                Mode.SIM -> {
+                    ManipIOSim()
+                }
+
+                Mode.REPLAY -> {
+                    object : ManipIO {}
+                }
+            }
+        )
+
     val elevator: ElevatorSubsystem =
         ElevatorSubsystem(
             when (Constants.CURRENT_MODE) {

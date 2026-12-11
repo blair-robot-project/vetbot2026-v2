@@ -7,6 +7,7 @@ import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
 object Constants {
+
     // --- OPERATIONAL MODES ---
     enum class Mode {
         REAL,
@@ -97,5 +98,43 @@ object Constants {
         const val GEAR_RATIO: Double = 50.0 / 12.0
         const val MIN_ELEVATOR_HEIGHT: Double = 0.0
         const val MAX_ELEVATOR_HEIGHT: Double = 2.0574
+    }
+
+    object ManipConstants {
+        const val ROLL_ID = 16
+        const val WRIST_ID = 15
+
+        // --- HARDWARE CONFIGURATION ---
+        val ROLL_INVERSION = InvertedValue.CounterClockwise_Positive
+        val WRIST_INVERSION = InvertedValue.CounterClockwise_Positive
+        val WRIST_NEUTRAL_MODE = NeutralModeValue.Brake
+        val ROLL_NEUTRAL_MODE = NeutralModeValue.Coast
+
+        // --- CURRENT LIMITS (amps) ---
+        const val ROLL_SUPPLY_LIMIT = 30.0
+        const val ROLL_STATOR_LIMIT = 60.0
+        const val WRIST_SUPPLY_LIMIT = 30.0
+        const val WRIST_STATOR_LIMIT = 60.0
+
+        // --- VELOCITY GAINS (Slot0) ---
+        const val WRIST_KP = 20.0
+        const val WRIST_KI = 0.0
+        const val WRIST_KD = 0.0
+        const val WRIST_KS = 0.0
+        const val WRIST_KV = 0.12
+        const val WRIST_KG = 0.5
+
+        // --- PHYSICAL SPECS & GEARING (motor:mechanism, >1 is a reduction) ---
+        const val ROLL_GEARING = 56.0 / 16.0
+        const val ROLL_MOI_KG_MM = 0.0082
+
+        // --- WRIST PIVOT (sim) ---
+        const val WRIST_MOI_KG_MM = 0.034
+        const val ARM_LENGTH_METERS = 0.314
+        const val MIN_ANGLE_RADS = 0.0
+        const val MAX_ANGLE_RADS = Math.PI
+        const val WRIST_GEARING = 32.0 / 12.0
+
+        const val ROLL_VOLTAGE = 6.0 // random
     }
 }
