@@ -1,4 +1,4 @@
-package frc.team449.manip
+package frc.team449.subsystems.manip
 
 import com.ctre.phoenix6.BaseStatusSignal
 import com.ctre.phoenix6.CANBus

@@ -1,4 +1,4 @@
-package frc.team449.manip
+package frc.team449.subsystems.manip
 
 import edu.wpi.first.math.geometry.Rotation2d
 import org.littletonrobotics.junction.AutoLog
