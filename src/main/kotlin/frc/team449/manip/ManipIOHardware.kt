@@ -29,8 +29,7 @@ open class ManipIOHardware : ManipIO {
     private val wristPosition = wristMotor.position
     private val wristVelocity = wristMotor.velocity
     private val wristSupply = wristMotor.supplyCurrent
-    private val wristStator = rollerMotor.statorCurrent
-
+    private val wristStator = wristMotor.statorCurrent
 
     private val manipSignals =
         arrayOf(
@@ -63,6 +62,7 @@ open class ManipIOHardware : ManipIO {
                 wristSupply,
                 wristStator,
             )
+
     init {
         rollerMotor.configurator.apply(rollMotorConfig)
         wristMotor.configurator.apply(wristMotorConfig)
@@ -81,7 +81,6 @@ open class ManipIOHardware : ManipIO {
         inputs.wristMotorVoltage = wristVoltage.value.`in`(Units.Volts)
         inputs.wristStatorCurrentAmps = wristStator.value.`in`(Units.Amps)
         inputs.wristSupplyCurrentAmps = wristSupply.value.`in`(Units.Amps)
-
     }
 
     override fun setRollerVoltage(voltage: Double) {
@@ -115,6 +114,7 @@ open class ManipIOHardware : ManipIO {
                     NeutralMode = ManipConstants.ROLL_NEUTRAL_MODE
                 }
             }
+
         val wristMotorConfig =
             TalonFXConfiguration().apply {
                 CurrentLimits.apply {
