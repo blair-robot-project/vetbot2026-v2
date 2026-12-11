@@ -3,12 +3,12 @@ package frc.team449
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
-import frc.team449.auto.BLineRoutines
+import frc.team449.subsystems.auto.BLineRoutines
 import frc.team449.generated.TunerConstants
-import frc.team449.manip.ManipIO
-import frc.team449.manip.ManipIOHardware
-import frc.team449.manip.ManipIOSim
-import frc.team449.manip.ManipIOSubsystem
+import frc.team449.subsystems.manip.ManipIO
+import frc.team449.subsystems.manip.ManipIOHardware
+import frc.team449.subsystems.manip.ManipIOSim
+import frc.team449.subsystems.manip.ManipIOSubsystem
 import frc.team449.subsystems.drive.DriveIO
 import frc.team449.subsystems.drive.DriveIOHardware
 import frc.team449.subsystems.drive.DriveIOSim
@@ -17,7 +17,11 @@ import frc.team449.subsystems.elevator.ElevatorIO
 import frc.team449.subsystems.elevator.ElevatorIOHardware
 import frc.team449.subsystems.elevator.ElevatorIOSim
 import frc.team449.subsystems.elevator.ElevatorSubsystem
+import frc.team449.subsystems.intake.IntakeSubsystem
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
+import frc.team449.subsystems.intake.IntakeIO
+import frc.team449.subsystems.intake.IntakeIOHardware
+import frc.team449.subsystems.intake.IntakeIOSim
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
@@ -89,7 +93,26 @@ object RobotContainer {
             },
         )
 
+    val intake: IntakeSubsystem =
+        IntakeSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> {
+                    IntakeIOHardware()
+                }
+
+                Mode.SIM -> {
+                    IntakeIOSim()
+                }
+
+                Mode.REPLAY -> {
+                    object : IntakeIO {}
+                }
+            },
+        )
+
+
+
     val bindings = Bindings(this)
-    val autoRoutines = BLineRoutines(drive, elevator) // or a list of all the other subsystems?
+    val autoRoutines = BLineRoutines(drive, intake) // or a list of all the other subsystems?
     val autoChooser = LoggedDashboardChooser<Command>("Auto Routines")
 }

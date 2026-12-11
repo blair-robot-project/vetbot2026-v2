@@ -1,4 +1,4 @@
-package frc.team449.auto
+package frc.team449.subsystems.auto
 import com.ctre.phoenix6.swerve.SwerveRequest
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.kinematics.ChassisSpeeds
@@ -7,14 +7,16 @@ import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.WaitCommand
 import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
+import frc.team449.Constants.IntakeConstants
 import frc.team449.subsystems.drive.DriveSubsystem
 import frc.team449.subsystems.elevator.ElevatorSubsystem
+import frc.team449.subsystems.intake.IntakeSubsystem
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
 class BLineRoutines(
     private val drive: DriveSubsystem,
-    private val elevator: ElevatorSubsystem
+    private val intake: IntakeSubsystem
 ) {
     private val translationController = PIDController(0.0, 0.0, 0.0)
     private val rotationController = PIDController(0.0, 0.0, 0.0)
@@ -36,14 +38,15 @@ class BLineRoutines(
         ).withDefaultShouldFlip()
 
     fun registerEventTriggers() {
-        FollowPath.registerEventTrigger("deploy and start intake", Commands.none()) // deploy and start rollers
-        FollowPath.registerEventTrigger("stop intake rollers", Commands.none()) // stop intake rollers
-        FollowPath.registerEventTrigger("oven pos", Commands.none()) //go into oven pos
-        FollowPath.registerEventTrigger("outtake", Commands.none()) //outtake
-        FollowPath.registerEventTrigger("put up intake", Commands.none()) //set intake to default pos
-        FollowPath.registerEventTrigger("ramp pos", Commands.none()) //go into ramp pos
-        FollowPath.registerEventTrigger("start intake", Commands.none())// run intake rollers
-
+        FollowPath.registerEventTrigger("deploy and start intake", Commands.parallel(
+            intake.setPivot(IntakeConstants.PIVOT_DOWN_RADS),
+            intake.runRollers(5.0, 5.0))) // deploy and start rollers
+        FollowPath.registerEventTrigger("stop intake rollers", intake.runRollers(0.0, 0.0)) // stop intake rollers
+        FollowPath.registerEventTrigger("oven pos", intake.setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS)) //go into oven pos
+        FollowPath.registerEventTrigger("outtake", intake.runRollers(-5.0, -5.0)) //outtake
+        FollowPath.registerEventTrigger("put up intake", intake.setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)) //set intake to default pos
+        FollowPath.registerEventTrigger("ramp pos", intake.setPivot(IntakeConstants.PIVOT_RAMP_ANGLE_RADS)) //go into ramp pos
+        FollowPath.registerEventTrigger("start intake", intake.runRollers(5.0, 5.0))// run intake rollers
     }
 
     fun logFollowPath() {
@@ -77,7 +80,8 @@ class BLineRoutines(
         return Commands.sequence(
             resetBuilder.build(Path("startToIntakeCarrot.json")), //deploy intake and begin rollers
             standardBuilder.build(Path("carrotToOven.json")), //stop rollers and go into oven pos
-            // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            intake.runRollers(-5.0, -5.0),// outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            WaitCommand(2.0),
             standardBuilder.build(Path("ovenToRamp.json")), //stop outtaking, go into ramp position, begin intaking
             standardBuilder.build(Path("rampToTable.json")) //stop intaking, return to default pos
         )
@@ -90,7 +94,7 @@ class BLineRoutines(
         return Commands.sequence(
             resetBuilder.build(Path("startToIntakeCarrot.json")), //deploy intake and begin rollers
             standardBuilder.build(Path("carrotToOven.json")), //stop rollers and go into oven pos
-            // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            intake.runRollers(-5.0, -5.0),// outtake in oven w/ wait command of about 2 seconds           outtake into oven
             WaitCommand(2.0),
             standardBuilder.build(Path("ovenToRamp.json")),  //stop outtaking, go ihto ramp position, begin intaking
         )
@@ -105,7 +109,9 @@ class BLineRoutines(
             standardBuilder.build(Path("4FartherCarrotToWait.json")),
             WaitCommand(4.5),
             standardBuilder.build(Path("4WaitToOven.json")),
-            //outtake command
+            intake.runRollers(-5.0, -5.0),
+            WaitCommand(5.0),
+            intake.runRollers(0.0, 0.0)
         )
     }
 

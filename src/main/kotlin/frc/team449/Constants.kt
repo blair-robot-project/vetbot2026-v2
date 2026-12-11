@@ -2,6 +2,7 @@ package frc.team449
 
 import com.ctre.phoenix6.signals.InvertedValue
 import com.ctre.phoenix6.signals.NeutralModeValue
+import com.revrobotics.spark.SparkLowLevel
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
@@ -25,6 +26,54 @@ object Constants {
     const val ROBOT_MASS_KG = 59.8
     const val ROBOT_WIDTH_INCHES = 37.4 // including bumpers (front to rear)
     const val ROBOT_LENGTH_INCHES = 37.4 // including bumpers (left to right)
+
+    object IntakeConstants {
+        // IDS (they need to be checked)
+        const val LEFT_PIVOT_ID = 9
+        const val RIGHT_PIVOT_ID = 10
+        const val TOP_ROLLER_ID = 11
+        const val BOTTOM_ROLLER_ID = 12
+
+        // rev weirdo
+        val BOTTOM_ROLLER_TYPE = SparkLowLevel.MotorType.kBrushless
+        const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
+
+        // hardware config info
+        const val PIVOT_SUPPLY_LIMIT = 40.0
+        const val PIVOT_STATOR_LIMIT = 80.0
+        const val ROLLER_SUPPLY_LIMIT = 60.0
+        const val ROLLER_STATOR_LIMIT = 90.0
+
+        val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val RIGHT_PIVOT_INVERSION = InvertedValue.CounterClockwise_Positive
+        val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
+        val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
+        val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
+        const val BOTTOM_ROLLER_INVERSION = true
+
+        const val PIVOT_SENSOR_MECH_RATIO = 48.0
+        const val TOP_ROLLER_SENSOR_MECH_RATIO = 3.0
+        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 2.0
+        const val BOTTOM_ROLLER_GEARING = 2.0
+
+        // SIM STUFF
+        const val PIVOT_GEARING = 48.0
+        const val PIVOT_MOI_KG_MM = 0.65112881
+        const val PIVOT_ARM_LENGTH = 0.4
+        const val PIVOT_MIN_RADS = 0.0
+        const val PIVOT_MAX_RADS = 2.305
+
+        const val ROLLER_MOI_KG_MM = 0.047
+        const val TOP_ROLLER_GEARING = 3.0
+
+        // SUBSYSTEM STUFF
+        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305
+        const val PIVOT_DOWN_RADS: Double = 0.0
+        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
+        const val PIVOT_RAMP_ANGLE_RADS: Double = 1.288546
+    }
 
     object DriveConstants {
         // --- LOOP TIMING ---
