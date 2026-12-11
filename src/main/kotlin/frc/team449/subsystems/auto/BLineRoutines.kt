@@ -127,14 +127,14 @@ class BLineRoutines(
     }
 
     fun createAutoChooser(autoChooser: LoggedDashboardChooser<Command>) {
-        autoChooser.addOption("(B) Carrot Cake Optimizer!", carrotCakeOptimizer(true))
-        autoChooser.addOption("(R) Carrot Cake Optimizer!", carrotCakeOptimizer(false))
-        autoChooser.addOption("(B) Carrot Cake Without Table", carrotCake3OutOf4(true))
-        autoChooser.addOption("(R) Carrot Cake Without Table", carrotCake3OutOf4(false))
+      //  autoChooser.addOption("(B) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(true))
+      //  autoChooser.addOption("(R) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(false))
+        autoChooser.addOption("(B) CC Optimizer!", carrotCake3OutOf4(true))
+        autoChooser.addOption("(R) CC Optimizer!", carrotCake3OutOf4(false))
         autoChooser.addOption("(B) Partner Workaround", partnerWorkAround(true))
         autoChooser.addOption("(R) Partner Workaround", partnerWorkAround(false))
-        autoChooser.addOption("(B) Taxi + defense", justTaxiAndPlayD(true))
-        autoChooser.addOption("(R) Taxi + defense", justTaxiAndPlayD(false))
+        autoChooser.addOption("(B) Taxi + intake", justTaxiAndPlayD(true))
+        autoChooser.addOption("(R) Taxi + intake", justTaxiAndPlayD(false))
         autoChooser.addOption("Do nothing", Commands.none())
     }
 }

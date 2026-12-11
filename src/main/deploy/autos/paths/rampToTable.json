@@ -26,8 +26,8 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 6.75377,
-        "y_meters": 3.60139,
+        "x_meters": 6.75,
+        "y_meters": 3.6,
         "intermediate_handoff_radius_meters": 0.2,
         "handoff_radius_source": "auto"
       },
