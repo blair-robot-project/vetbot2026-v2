@@ -3,8 +3,8 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 5.27,
-        "y_meters": 3.58,
+        "x_meters": 5.6,
+        "y_meters": 3.04,
         "intermediate_handoff_radius_meters": 0.45,
         "handoff_radius_source": "auto"
       },
@@ -21,7 +21,7 @@
     {
       "type": "rotation",
       "rotation_radians": -1.57664,
-      "t_ratio": 0.5,
+      "t_ratio": 0.44359,
       "profiled_rotation": true
     },
     {
@@ -32,9 +32,9 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 0.52606,
-        "y_meters": 3.33513,
-        "intermediate_handoff_radius_meters": 1.409,
+        "x_meters": 1.53774,
+        "y_meters": 4.00736,
+        "intermediate_handoff_radius_meters": 1.205,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
@@ -45,8 +45,8 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 0.32,
-        "y_meters": 2.69,
+        "x_meters": 0.73,
+        "y_meters": 3.28,
         "intermediate_handoff_radius_meters": 1.985,
         "handoff_radius_source": "auto"
       },
@@ -66,16 +66,15 @@
         "source": "auto_velocity"
       },
       {
-        "value": 4.66,
+        "value": 4.67,
         "start_ordinal": 1,
         "end_ordinal": 1,
         "source": "auto_velocity"
       },
       {
-        "value": 2.33,
+        "value": 2.05,
         "start_ordinal": 2,
-        "end_ordinal": 2,
-        "source": "auto_velocity"
+        "end_ordinal": 2
       }
     ]
   }

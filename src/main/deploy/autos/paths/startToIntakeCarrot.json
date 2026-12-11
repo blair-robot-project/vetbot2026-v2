@@ -3,8 +3,8 @@
     {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 0.86034,
-        "y_meters": 3.63133,
+        "x_meters": 1.51314,
+        "y_meters": 3.29385,
         "intermediate_handoff_radius_meters": 0.45,
         "handoff_radius_source": "auto"
       },
@@ -19,10 +19,17 @@
       "lib_key": "deploy and start intake"
     },
     {
+      "type": "translation",
+      "x_meters": 4.4164,
+      "y_meters": 3.29385,
+      "intermediate_handoff_radius_meters": 0.773,
+      "handoff_radius_source": "auto"
+    },
+    {
       "type": "waypoint",
       "translation_target": {
-        "x_meters": 5.27,
-        "y_meters": 3.58234,
+        "x_meters": 5.59738,
+        "y_meters": 3.0355,
         "intermediate_handoff_radius_meters": 1.05,
         "handoff_radius_source": "auto"
       },
@@ -42,10 +49,14 @@
         "source": "auto_velocity"
       },
       {
-        "value": 4.7,
+        "value": 4.0,
         "start_ordinal": 1,
-        "end_ordinal": 1,
-        "source": "auto_velocity"
+        "end_ordinal": 1
+      },
+      {
+        "value": 1.69,
+        "start_ordinal": 2,
+        "end_ordinal": 2
       }
     ]
   }
