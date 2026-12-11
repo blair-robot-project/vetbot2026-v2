@@ -18,7 +18,7 @@ class ManipIOSim : ManipIOHardware() {
                 ManipConstants.ROLL_MOI_KG_MM,
                 ManipConstants.ROLL_GEARING,
             ),
-            DCMotor.getKrakenX44(1)
+            DCMotor.getKrakenX44(1),
         )
 
     private val wristSim: SingleJointedArmSim =
@@ -35,25 +35,23 @@ class ManipIOSim : ManipIOHardware() {
 
     private val rollerMotorSim = rollerMotor.simState
     private val wristMotorSim = wristMotor.simState
+
     init {
         rollerMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
         wristMotorSim.setMotorType(TalonFXSimState.MotorType.KrakenX44)
-        wristMotorSim.setRawRotorPosition(Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING)
         wristMotorSim.setRawRotorPosition(
-            Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING
+            Units.radiansToRotations(ManipConstants.MIN_ANGLE_RADS) * ManipConstants.WRIST_GEARING,
         )
     }
 
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
-        // roller
-        rollerMotorSim.setSupplyVoltage(12.0)
+        rollerMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage())
         rollerSim.setInput(rollerMotorSim.motorVoltage)
         rollerSim.update(Constants.LOOP_TIME)
 
         val rollRotorRps = Units.radiansToRotations(rollerSim.angularVelocityRadPerSec) * ManipConstants.ROLL_GEARING
         rollerMotorSim.setRotorVelocity(rollRotorRps)
 
-        // wrist
         wristMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage())
         wristSim.setInput(wristMotorSim.motorVoltage)
         wristSim.update(Constants.LOOP_TIME)
@@ -63,6 +61,7 @@ class ManipIOSim : ManipIOHardware() {
         wristMotorSim.setRotorVelocity(
             Units.radiansToRotations(wristSim.velocityRadPerSec) * ManipConstants.WRIST_GEARING,
         )
+
         super.updateInputs(inputs)
     }
 }
