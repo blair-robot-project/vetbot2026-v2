@@ -3,7 +3,9 @@ package frc.team449
 import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.math.VecBuilder
 import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.math.geometry.Transform3d
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.Filesystem
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
@@ -86,18 +88,41 @@ object Constants {
             )
 
         // --- ROBOT TO QUESTNAV TRANSFORMATION
-        val ROBOT_QUESTNAV = Transform3d.kZero
+        val ROBOT_QUESTNAV = Transform3d(
+            0.006,
+            -0.198,
+            0.486,
+            Rotation3d.kZero
+        )
 
         // --- STD DEVS ---
         const val LINEAR_STD_DEV_BASELINE_METERS = 0.02
 
         // --- CAMERA NAMES ---
-        const val CAMERA_ONE_NAME: String = "arducam-one"
-        const val CAMERA_TWO_NAME: String = "arducam-two"
+        const val CAMERA_ONE_NAME: String = "arducam-right"
+        const val CAMERA_TWO_NAME: String = "arducam-left"
 
         // --- ROBOT TO CAMERA TRANSFORMATION ---
-        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d.kZero
-        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d.kZero
+        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(
+            -0.193,
+            -0.339,
+            0.176,
+            Rotation3d(
+                0.0,
+                0.0,
+                Units.degreesToRadians(25.0)
+            )
+        )
+        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(
+            0.193,
+            -0.339,
+            0.176,
+            Rotation3d(
+                0.0,
+                0.0,
+                Units.degreesToRadians(-25.0)
+            )
+        )
 
         // --- THRESHOLDS ---
         const val MAX_AMBIGUITY = 0.15 // check rly quick
