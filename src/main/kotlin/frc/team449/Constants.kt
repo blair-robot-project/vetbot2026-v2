@@ -64,6 +64,7 @@ object Constants {
         const val PIVOT_DOWN_RADS: Double = 0.0
         const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
         const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
+        const val PIVOT_RAMP_ANGLE_RADS: Double = 1.288546
     }
 
     const val TUNING_MODE: Boolean = false
