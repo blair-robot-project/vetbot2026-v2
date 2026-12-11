@@ -55,19 +55,19 @@ class IntakeIOSim : IntakeIOHardware() {
 
         rightPivotSim.setRotorVelocity(
             Units.radiansToRotations(pivotSim.velocityRadPerSec) *
-                    IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
+                IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         rightPivotSim.setRawRotorPosition(
             Units.radiansToRotations(pivotSim.angleRads) *
-                    IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
+                IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         leftPivotSim.setRotorVelocity(
             Units.radiansToRotations(pivotSim.velocityRadPerSec) *
-                    IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
+                IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         leftPivotSim.setRawRotorPosition(
             Units.radiansToRotations(pivotSim.angleRads) *
-                    IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
+                IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         pivotSim.update(Constants.LOOP_TIME)
 
@@ -75,7 +75,7 @@ class IntakeIOSim : IntakeIOHardware() {
         topRollerFlywheelSim.setInput(topRollerSim.motorVoltage)
         topRollerSim.setRotorVelocity(
             Units.radiansToRotations(topRollerFlywheelSim.angularVelocityRadPerSec) *
-                    IntakeConstants.TOP_ROLLER_SENSOR_MECH_RATIO,
+                IntakeConstants.TOP_ROLLER_SENSOR_MECH_RATIO,
         )
         topRollerFlywheelSim.update(Constants.LOOP_TIME)
 
