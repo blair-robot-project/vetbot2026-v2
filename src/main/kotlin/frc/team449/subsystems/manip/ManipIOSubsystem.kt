@@ -1,4 +1,4 @@
-package frc.team449.manip
+package frc.team449.subsystems.manip
 
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase

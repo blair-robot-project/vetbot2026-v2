@@ -1,4 +1,4 @@
-package frc.team449.intake
+package frc.team449.subsystems.intake
 
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
