@@ -13,6 +13,9 @@ class Bindings(
     val robotContainer: RobotContainer
 ) {
     val driver = robotContainer.driveController
+    val intake = robotContainer.intake
+    val manip =  robotContainer.manipulator
+    val elevator  = robotContainer.elevator
 
     val joysticksMovedPastDeadband: Trigger =
         Trigger {
@@ -22,33 +25,6 @@ class Bindings(
         }
             .debounce(0.1)
 
-    fun scoreAtWristAndElevatorPos(
-        elevatorPos: Double,
-        manipPos: Double
-    ): Command =
-        Commands.sequence(
-            robotContainer.drive.xLock().alongWith(
-                robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
-                robotContainer.elevator.moveElevator(0.0),
-                Commands.waitUntil {
-                    robotContainer.manipulator.wristPositionWithinTolerance() &&
-                        robotContainer.elevator.withinTolerance()
-                },
-                Commands.waitSeconds(0.1),
-                robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
-                Commands.waitSeconds(0.1),
-                robotContainer.manipulator.setRollerVoltage(0.0),
-                Commands
-                    .parallel(
-                        robotContainer.elevator.moveElevator(
-                            elevatorPos,
-                        ),
-                        robotContainer.manipulator.setWristPosition(
-                            manipPos,
-                        ),
-                    ),
-            ),
-        )
 
     fun setDefaultCommands() {
         robotContainer.drive.defaultCommand =
@@ -59,6 +35,27 @@ class Bindings(
                 { -driver.rightX },
             )
     }
+
+
+    fun scoreAtWristAndElevatorPos(
+        elevatorPos: Double,
+        manipPos: Double
+    ): Command =
+            Commands.sequence(
+                robotContainer.elevator.moveElevator(0.0),
+                Commands.waitUntil {
+                        robotContainer.elevator.withinTolerance()
+                },
+                robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
+                Commands.parallel(
+                        robotContainer.elevator.moveElevator(elevatorPos),
+                        robotContainer.manipulator.setWristPosition(manipPos),
+                    ).until {
+                        robotContainer.elevator.withinTolerance() && robotContainer.manipulator.wristPositionWithinTolerance()
+                },
+                )
+
+
 
     fun bindControls() {
         driver
@@ -117,7 +114,7 @@ class Bindings(
         // Intake deploy and retract
         driver
             .leftTrigger()
-            .onTrue(
+            .whileTrue(
                 robotContainer.intake.deployAndRun(),
             ).onFalse(
                 robotContainer.intake.setToDefault(),
@@ -129,8 +126,12 @@ class Bindings(
             .onTrue(
                 robotContainer.manipulator.setRollerVoltage(-ManipConstants.ROLL_VOLTAGE),
             ).onFalse(
-                robotContainer.manipulator.setRollerVoltage(0.0),
+                Commands.sequence(
+                    robotContainer.manipulator.setRollerVoltage(0.0),
+                    robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
+                )
             )
+
         // Auto Align
         driver
             .rightTrigger()

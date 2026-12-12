@@ -45,8 +45,8 @@ class IntakeSubsystem(
 
     fun deployAndRun(): Command =
         Commands.sequence(
-            runRollers(5.0, 5.0),
-            setPivot(IntakeConstants.PIVOT_DOWN_RADS)
+            setPivot(IntakeConstants.PIVOT_DOWN_RADS),
+                    runRollers(5.0, 5.0)
         )
 
     fun setToDefault(): Command =

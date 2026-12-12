@@ -17,6 +17,7 @@ object Constants {
     }
 
     val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
+    val LOOP_TIME = 0.02
 
     // --- PHYSICAL SPECS ---
     const val ROBOT_MASS_KG = 59.8
@@ -123,6 +124,7 @@ object Constants {
         const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
         const val PIVOT_OVEN_ANGLE_RADS: Double = 0.0
     }
+
 
     object ElevatorConstants {
         // --- MOTOR IDS ---

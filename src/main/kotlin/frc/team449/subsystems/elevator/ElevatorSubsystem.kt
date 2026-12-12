@@ -3,6 +3,7 @@ package frc.team449.subsystems.elevator
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import org.littletonrobotics.junction.Logger
+import kotlin.math.abs
 
 class ElevatorSubsystem(
     private val io: ElevatorIO
@@ -19,6 +20,7 @@ class ElevatorSubsystem(
 
         Logger.recordOutput("Elevator/Target Position", elevatorTargetPosition)
         Logger.recordOutput("Elevator/ActiveCommands", currentCommand?.name ?: "None")
+        Logger.recordOutput("Elevator/inTolerance", withinTolerance())
     }
 
     fun moveElevator(m: Double): Command =
@@ -27,5 +29,5 @@ class ElevatorSubsystem(
             io.setPosition(m)
         }.withName("Move Elevator")
 
-    fun withinTolerance(): Boolean = Math.abs(elevatorPos - elevatorTargetPosition) < 0.05
+    fun withinTolerance(): Boolean = abs(elevatorPos - elevatorTargetPosition) < 0.05
 }
