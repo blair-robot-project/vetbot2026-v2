@@ -34,13 +34,18 @@
       "translation_target": {
         "x_meters": 1.53774,
         "y_meters": 4.00736,
-        "intermediate_handoff_radius_meters": 1.205,
+        "intermediate_handoff_radius_meters": 1.124,
         "handoff_radius_source": "auto"
       },
       "rotation_target": {
         "rotation_radians": -1.5708,
         "profiled_rotation": true
       }
+    },
+    {
+      "type": "event_trigger",
+      "t_ratio": 1.0,
+      "lib_key": "outake rollers"
     },
     {
       "type": "waypoint",
@@ -66,7 +71,7 @@
         "source": "auto_velocity"
       },
       {
-        "value": 4.67,
+        "value": 4.65,
         "start_ordinal": 1,
         "end_ordinal": 1,
         "source": "auto_velocity"

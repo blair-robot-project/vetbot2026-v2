@@ -42,14 +42,16 @@ class BLineRoutines(
             Commands.sequence(
                 intake.setPivot(IntakeConstants.PIVOT_DOWN_RADS),
                 intake.runRollers(5.0, 5.0)
-              )
+            )
         ) // deploy and start rollers
+        FollowPath.registerEventTrigger("wait 5 seconds", Commands.waitSeconds(5.0)) // wait 5 seconds
         FollowPath.registerEventTrigger("stop intake rollers", intake.runRollers(0.0, 0.0)) // stop intake rollers
         FollowPath.registerEventTrigger("oven pos", intake.setPivot(IntakeConstants.PIVOT_OVEN_ANGLE_RADS)) // go into oven pos
         FollowPath.registerEventTrigger("outtake", intake.runRollers(-5.0, -5.0)) // outtake
         FollowPath.registerEventTrigger("put up intake", intake.setPivot(IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS)) // set intake to default pos
         FollowPath.registerEventTrigger("ramp pos", intake.setPivot(IntakeConstants.PIVOT_RAMP_ANGLE_RADS)) // go into ramp pos
         FollowPath.registerEventTrigger("start intake", intake.runRollers(5.0, 5.0)) // run intake rollers
+        FollowPath.registerEventTrigger("outake rollers", intake.runRollers(-5.0, -5.0)) // run intake rollers to outake
     }
 
     fun logFollowPath() {
@@ -95,12 +97,23 @@ class BLineRoutines(
         val resetBuilder = baseBuilder.withPoseReset(drive::resetOdometry).withShouldMirror { mirror }
 
         return Commands.sequence(
-            resetBuilder.build(Path("startToIntakeCarrot")), // deploy intake and begin rollers
-            standardBuilder.build(Path("carrotToOven")), // stop rollers and go into oven pos
-            intake.runRollers(-5.0, -5.0), // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+            Commands.print("Start auto"),
+            resetBuilder.build(Path("startToIntakeCarrot")),
+            standardBuilder.build(Path("carrotToOven")),
             WaitCommand(2.0),
-            standardBuilder.build(Path("ovenToRamp")), // stop outtaking, go ihto ramp position, begin intaking
+            standardBuilder.build(Path("ovenToRamp")),
         )
+//        return Commands.sequence(
+//            Commands.print("Start auto"),
+//            resetBuilder.build(Path("taxiToPlayD")), // deploy intake and begin rollers
+//            Commands.print("Finsihed StartToIntakeCarrot"),
+//            standardBuilder.build(Path("carrotToOven")), // stop rollers and go into oven pos
+//            intake.runRollers(-5.0, -5.0), // outtake in oven w/ wait command of about 2 seconds           outtake into oven
+//            Commands.print("Finsihed carrotToOven"),
+////            WaitCommand(2.0),
+//            standardBuilder.build(Path("ovenToRamp")), // stop outtaking, go ihto ramp position, begin intaking
+//            Commands.print("Finsihed ovenToRamp"),
+//            )
     }
 
     private fun partnerWorkAround(mirror: Boolean): Command {
@@ -112,9 +125,7 @@ class BLineRoutines(
             standardBuilder.build(Path("4FartherCarrotToWait")),
             WaitCommand(4.5),
             standardBuilder.build(Path("4WaitToOven")),
-            intake.runRollers(-5.0, -5.0),
-            WaitCommand(5.0),
-            intake.runRollers(0.0, 0.0)
+            standardBuilder.build(Path("AtOvenWaitThenTurnOff"))
         )
     }
 
@@ -127,8 +138,8 @@ class BLineRoutines(
     }
 
     fun createAutoChooser(autoChooser: LoggedDashboardChooser<Command>) {
-      //  autoChooser.addOption("(B) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(true))
-      //  autoChooser.addOption("(R) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(false))
+        //  autoChooser.addOption("(B) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(true))
+        //  autoChooser.addOption("(R) Carrot Cake Optimizer with Table!", carrotCakeOptimizer(false))
         autoChooser.addOption("(B) CC Optimizer!", carrotCake3OutOf4(true))
         autoChooser.addOption("(R) CC Optimizer!", carrotCake3OutOf4(false))
         autoChooser.addOption("(B) Partner Workaround", partnerWorkAround(true))
