@@ -72,6 +72,7 @@ class Robot : LoggedRobot() {
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
+        robotContainer.questNav.questNav.setPose(robotContainer.vision.latestPoseForQuest.transformBy(Constants.VisionConstants.ROBOT_QUESTNAV))
         logBattery()
     }
 
