@@ -1,7 +1,10 @@
 package frc.team449
+import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
 import frc.team449.generated.TunerConstants
+import frc.team449.subsystems.auto.BLineRoutines
 import frc.team449.subsystems.drive.DriveIO
 import frc.team449.subsystems.drive.DriveIOHardware
 import frc.team449.subsystems.drive.DriveIOSim
@@ -18,9 +21,11 @@ import frc.team449.subsystems.manip.ManipIO
 import frc.team449.subsystems.manip.ManipIOHardware
 import frc.team449.subsystems.manip.ManipIOSim
 import frc.team449.subsystems.manip.ManipIOSubsystem
+import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
 object RobotContainer {
     val driveController: CommandXboxController = CommandXboxController(0)
+    var autonomousCommand: Command = PrintCommand("If you see this, you probably didn't run an auto")
 
     val intake: IntakeSubsystem = IntakeSubsystem(
         when (Constants.CURRENT_MODE) {
@@ -106,4 +111,7 @@ object RobotContainer {
         )
 
     val bindings = Bindings(this)
+
+    val autoRoutines = BLineRoutines(drive, intake)
+    val autoChooser = LoggedDashboardChooser<Command>("Auto Routines")
 }

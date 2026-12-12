@@ -23,16 +23,6 @@ class Robot : LoggedRobot() {
     private val batteryInfo = LoggedNetworkString("Battery Name", "ENTER BATTERY NAME")
 
     init {
-        DataLogManager.start()
-
-        DriverStation.startDataLog(DataLogManager.getLog(), true)
-        Logger.addDataReceiver(NT4Publisher())
-
-        Logger.start()
-        robotContainer.bindings.bindControls()
-    }
-
-    init {
         println("Initializing Robot!")
         DataLogManager.start()
 
@@ -68,6 +58,7 @@ class Robot : LoggedRobot() {
     override fun robotInit() {
         robotContainer.bindings.setDefaultCommands()
         robotContainer.bindings.bindControls()
+        robotContainer.autoRoutines.createAutoChooser(robotContainer.autoChooser)
     }
 
     override fun robotPeriodic() {
@@ -76,12 +67,15 @@ class Robot : LoggedRobot() {
     }
 
     override fun autonomousInit() {
+        robotContainer.autonomousCommand = robotContainer.autoChooser.get()
+        CommandScheduler.getInstance().schedule(robotContainer.autonomousCommand)
     }
 
     override fun autonomousPeriodic() {}
 
     override fun teleopInit() {
         robotContainer.drive.setOperatorPerspectiveForward()
+        robotContainer.autonomousCommand.cancel()
     }
 
     override fun teleopPeriodic() {}
