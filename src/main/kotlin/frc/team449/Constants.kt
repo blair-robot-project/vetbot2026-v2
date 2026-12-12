@@ -7,10 +7,15 @@ import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.math.geometry.Transform3d
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.Filesystem
+import com.ctre.phoenix6.signals.InvertedValue
+import com.ctre.phoenix6.signals.NeutralModeValue
+import com.revrobotics.spark.SparkLowLevel.MotorType
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
 object Constants {
+
     // --- OPERATIONAL MODES ---
     enum class Mode {
         REAL,
@@ -19,6 +24,54 @@ object Constants {
     }
 
     val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
+
+    object IntakeConstants {
+        // IDS (they need to be checked)
+        const val LEFT_PIVOT_ID = 9
+        const val RIGHT_PIVOT_ID = 10
+        const val TOP_ROLLER_ID = 11
+        const val BOTTOM_ROLLER_ID = 12
+
+        // rev weirdo
+        val BOTTOM_ROLLER_TYPE = MotorType.kBrushless
+        const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
+
+        // hardware config info
+        const val PIVOT_SUPPLY_LIMIT = 40.0
+        const val PIVOT_STATOR_LIMIT = 80.0
+        const val ROLLER_SUPPLY_LIMIT = 60.0
+        const val ROLLER_STATOR_LIMIT = 90.0
+
+        val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val RIGHT_PIVOT_INVERSION = InvertedValue.CounterClockwise_Positive
+        val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
+        val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
+        val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
+        const val BOTTOM_ROLLER_INVERSION = true
+
+        const val PIVOT_SENSOR_MECH_RATIO = 48.0
+        const val TOP_ROLLER_SENSOR_MECH_RATIO = 3.0
+        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 2.0
+        const val BOTTOM_ROLLER_GEARING = 2.0
+
+        // SIM STUFF
+        const val PIVOT_GEARING = 48.0
+        const val PIVOT_MOI_KG_MM = 0.65112881
+        const val PIVOT_ARM_LENGTH = 0.4
+        const val PIVOT_MIN_RADS = 0.0
+        const val PIVOT_MAX_RADS = 2.305
+
+        const val ROLLER_MOI_KG_MM = 0.047
+        const val TOP_ROLLER_GEARING = 3.0
+
+        // SUBSYSTEM STUFF
+        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305
+        const val PIVOT_DOWN_RADS: Double = 0.0
+        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
+    }
+
     const val TUNING_MODE: Boolean = false
 
     // --- SYSTEM TIMING ---
@@ -134,5 +187,72 @@ object Constants {
                 1.0,
                 1.0,
             )
+    object ElevatorConstants {
+        // --- MOTOR IDS ---
+        const val BOTTOM_ID = 13
+        const val TOP_ID = 14
+
+        // --- PID VALUES ---
+        const val KP: Double = 16.667
+        const val KI: Double = 0.1
+        const val KD: Double = 0.552
+        const val KA: Double = 0.03
+        const val KV: Double = 5.236
+        const val KG: Double = 0.294
+
+        // --- TALON SETTINGS ---
+        const val TALON_STATOR_LIMIT: Double = 60.0
+        const val TALON_SUPPLY_LIMIT: Double = 90.0
+
+        val TALON_NEUTRAL_MODE = NeutralModeValue.Brake
+
+        // --- TALON INVERSION ---
+        val BOTTOM_INVERSION = InvertedValue.CounterClockwise_Positive
+        val TOP_INVERSION = InvertedValue.Clockwise_Positive
+
+        // --- MECHANICAL SPECS ---
+        const val DRUM_RADIUS: Double = 0.028648
+        val CARRIAGE_MASS: Double = Units.lbsToKilograms(4.341 + 9.119)
+        const val GEAR_RATIO: Double = 50.0 / 12.0
+        const val MIN_ELEVATOR_HEIGHT: Double = 0.0
+        const val MAX_ELEVATOR_HEIGHT: Double = 2.0574
+    }
+
+    object ManipConstants {
+        const val ROLL_ID = 16
+        const val WRIST_ID = 15
+
+        // --- HARDWARE CONFIGURATION ---
+        val ROLL_INVERSION = InvertedValue.CounterClockwise_Positive
+        val WRIST_INVERSION = InvertedValue.CounterClockwise_Positive
+        val WRIST_NEUTRAL_MODE = NeutralModeValue.Brake
+        val ROLL_NEUTRAL_MODE = NeutralModeValue.Coast
+
+        // --- CURRENT LIMITS (amps) ---
+        const val ROLL_SUPPLY_LIMIT = 30.0
+        const val ROLL_STATOR_LIMIT = 60.0
+        const val WRIST_SUPPLY_LIMIT = 30.0
+        const val WRIST_STATOR_LIMIT = 60.0
+
+        // --- VELOCITY GAINS (Slot0) ---
+        const val WRIST_KP = 20.0
+        const val WRIST_KI = 0.0
+        const val WRIST_KD = 0.0
+        const val WRIST_KS = 0.0
+        const val WRIST_KV = 0.12
+        const val WRIST_KG = 0.5
+
+        // --- PHYSICAL SPECS & GEARING (motor:mechanism, >1 is a reduction) ---
+        const val ROLL_GEARING = 56.0 / 16.0
+        const val ROLL_MOI_KG_MM = 0.0082
+
+        // --- WRIST PIVOT (sim) ---
+        const val WRIST_MOI_KG_MM = 0.034
+        const val ARM_LENGTH_METERS = 0.314
+        const val MIN_ANGLE_RADS = 0.0
+        const val MAX_ANGLE_RADS = Math.PI
+        const val WRIST_GEARING = 32.0 / 12.0
+
+        const val ROLL_VOLTAGE = 6.0 // random
     }
 }
