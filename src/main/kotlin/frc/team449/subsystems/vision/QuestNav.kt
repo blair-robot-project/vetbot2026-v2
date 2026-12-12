@@ -27,7 +27,7 @@ class QuestNav(
 
     override fun periodic() {
         questNav.commandPeriodic()
-
+        Logger.recordOutput("Vision/QuestNav/Version", questNav.questNavVersion)
         Logger.recordOutput("Vision/QuestNav/LatencyMS", questNav.latency)
         questNav.batteryPercent.ifPresent { b ->
             Logger.recordOutput("Vision/QuestNav/BatteryPercentage", b)
@@ -40,7 +40,6 @@ class QuestNav(
 
         val rejectedRobotPose = mutableSetOf<Pose3d>()
         val acceptedRobotPose = mutableSetOf<Pose3d>()
-
         for (questFrames in questNav.allUnreadPoseFrames) {
             if (questFrames.isTracking) {
                 val questPose: Pose3d = questFrames.questPose3d
