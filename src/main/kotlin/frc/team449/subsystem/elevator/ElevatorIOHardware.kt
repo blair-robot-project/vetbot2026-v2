@@ -1,4 +1,4 @@
-package frc.team449.subsystems.elevator
+package frc.team449.subsystem.elevator
 
 import com.ctre.phoenix6.BaseStatusSignal
 import com.ctre.phoenix6.configs.Slot0Configs

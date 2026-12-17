@@ -1,5 +1,8 @@
 package frc.team449
 
+import com.ctre.phoenix6.signals.InvertedValue
+import com.ctre.phoenix6.signals.NeutralModeValue
+import com.revrobotics.spark.SparkLowLevel.MotorType
 import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.math.VecBuilder
 import edu.wpi.first.math.geometry.Pose3d
@@ -7,10 +10,6 @@ import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.math.geometry.Transform3d
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.Filesystem
-import com.ctre.phoenix6.signals.InvertedValue
-import com.ctre.phoenix6.signals.NeutralModeValue
-import com.revrobotics.spark.SparkLowLevel.MotorType
-import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
@@ -24,58 +23,7 @@ object Constants {
     }
 
     val CURRENT_MODE: Mode = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
-
-    object IntakeConstants {
-        // IDS (they need to be checked)
-        const val LEFT_PIVOT_ID = 9
-        const val RIGHT_PIVOT_ID = 10
-        const val TOP_ROLLER_ID = 11
-        const val BOTTOM_ROLLER_ID = 12
-
-        // rev weirdo
-        val BOTTOM_ROLLER_TYPE = MotorType.kBrushless
-        const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
-
-        // hardware config info
-        const val PIVOT_SUPPLY_LIMIT = 40.0
-        const val PIVOT_STATOR_LIMIT = 80.0
-        const val ROLLER_SUPPLY_LIMIT = 60.0
-        const val ROLLER_STATOR_LIMIT = 90.0
-
-        val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
-        val RIGHT_PIVOT_INVERSION = InvertedValue.CounterClockwise_Positive
-        val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
-        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
-        val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
-        val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
-        const val BOTTOM_ROLLER_INVERSION = true
-
-        const val PIVOT_SENSOR_MECH_RATIO = 48.0
-        const val TOP_ROLLER_SENSOR_MECH_RATIO = 3.0
-        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 2.0
-        const val BOTTOM_ROLLER_GEARING = 2.0
-
-        // SIM STUFF
-        const val PIVOT_GEARING = 48.0
-        const val PIVOT_MOI_KG_MM = 0.65112881
-        const val PIVOT_ARM_LENGTH = 0.4
-        const val PIVOT_MIN_RADS = 0.0
-        const val PIVOT_MAX_RADS = 2.305
-
-        const val ROLLER_MOI_KG_MM = 0.047
-        const val TOP_ROLLER_GEARING = 3.0
-
-        // SUBSYSTEM STUFF
-        const val PIVOT_FEED_MANIP_ANGLE_RADS: Double = 2.305
-        const val PIVOT_DOWN_RADS: Double = 0.0
-        const val PIVOT_DEPOT_ANGLE_RADS: Double = 0.0
-        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.63112701
-    }
-
-    const val TUNING_MODE: Boolean = false
-
-    // --- SYSTEM TIMING ---
-    const val LOOP_TIME = 0.02
+    val LOOP_TIME = 0.02
 
     // --- PHYSICAL SPECS ---
     const val ROBOT_MASS_KG = 59.8
@@ -104,6 +52,17 @@ object Constants {
         const val ANGULAR_DEADBAND = 0.1
         const val INTERRUPT_DEADBAND = 0.25
         const val MODULE_ALIGN_TOLERANCE_DEG = 5.0
+
+        // --- PID CONSTANTS ---
+        const val DRIVE_KP = 1.0
+        const val DRIVE_KI = 0.0
+        const val DRIVE_KD = 0.1
+        const val DRIVE_TOL = 0.5
+
+        const val TURN_KP = 1.0
+        const val TURN_KI = 0.0
+        const val TURN_KD = 0.1
+        const val TURN_TOL = 0.2
     }
 
     object FieldConstants {
@@ -125,68 +84,59 @@ object Constants {
         const val DEPOT_WALL_DIST_HORIZ_METERS = 142.611 * 0.0254
     }
 
-    object VisionConstants {
-        // --- APRIL TAG FIELD ---
-        val BUNNYBOTS_FIELD_LAYOUT: AprilTagFieldLayout =
-            AprilTagFieldLayout(
-                Filesystem.getDeployDirectory().absolutePath + "/Bunnybots_2026.json",
-            )
+    object IntakeConstants {
+        // IDS (they need to be checked)
+        const val LEFT_PIVOT_ID = 9
+        const val RIGHT_PIVOT_ID = 10
 
-        // --- QUESTNAV STDDEV ---
-        val QUESTNAV_STD_DEV =
-            VecBuilder.fill(
-                0.02,
-                0.02,
-                0.0872665,
-            )
+        const val TOP_ROLLER_ID = 11
+        const val BOTTOM_ROLLER_ID = 12
 
-        // --- ROBOT TO QUESTNAV TRANSFORMATION
-        val ROBOT_QUESTNAV = Transform3d(
-            -0.2361,
-            0.006,
-            0.378,
-            Rotation3d.kZero
-        )
+        // rev weirdo
+        val BOTTOM_ROLLER_TYPE = MotorType.kBrushless
+        const val BOTTOM_ROLLER_SUPPLY_LIMIT = 60
 
-        // --- STD DEVS ---
-        const val LINEAR_STD_DEV_BASELINE_METERS = 0.02
+        // hardware config info
+        const val PIVOT_SUPPLY_LIMIT = 40.0
+        const val PIVOT_STATOR_LIMIT = 80.0
+        const val ROLLER_SUPPLY_LIMIT = 60.0
+        const val ROLLER_STATOR_LIMIT = 90.0
 
-        // --- CAMERA NAMES ---
-        const val CAMERA_ONE_NAME: String = "arducam-right"
-        const val CAMERA_TWO_NAME: String = "arducam-left"
+        val RIGHT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val RIGHT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
+        val LEFT_PIVOT_NEUTRAL_MODE = NeutralModeValue.Brake
+        val LEFT_PIVOT_INVERSION = InvertedValue.Clockwise_Positive
+        val TOP_ROLLER_NEUTRAL_MODE = NeutralModeValue.Brake
+        val TOP_ROLLER_INVERSION = InvertedValue.CounterClockwise_Positive
+        const val BOTTOM_ROLLER_INVERSION = true
 
-        // --- ROBOT TO CAMERA TRANSFORMATION ---
-        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(
-            -0.193,
-            -0.339,
-            0.176,
-            Rotation3d(
-                0.0,
-                0.0,
-                Units.degreesToRadians(25.0)
-            )
-        )
-        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(
-            0.193,
-            -0.339,
-            0.176,
-            Rotation3d(
-                0.0,
-                0.0,
-                Units.degreesToRadians(-25.0)
-            )
-        )
+        const val PIVOT_SENSOR_MECH_RATIO = 48.0
+        const val TOP_ROLLER_SENSOR_MECH_RATIO = 3.0
+        const val BOTTOM_ROLLER_SENSOR_MECH_RATIO = 2.0
+        const val BOTTOM_ROLLER_GEARING = 2.0
 
-        // --- THRESHOLDS ---
-        const val MAX_AMBIGUITY = 0.15 // check rly quick
-        const val MAX_Z_ERROR_METERS = 0.5 // check
-        const val ANGULAR_STD_DEV_BASELINE_RADIANS = 0.06
+        // SIM STUFF
+        const val PIVOT_GEARING = 48.0
+        const val PIVOT_MOI_KG_MM = 0.65112881
+        const val PIVOT_ARM_LENGTH = 0.4
+        const val PIVOT_MIN_RADS = 0.0
+        const val PIVOT_MAX_RADS = 2.305
 
-        val CAMERA_STD_DEV_FACTORS: DoubleArray =
-            doubleArrayOf(
-                1.0,
-                1.0,
-            )
+        const val ROLLER_MOI_KG_MM = 0.047
+        const val TOP_ROLLER_GEARING = 3.0
+
+        // SUBSYSTEM STUFF
+        const val PIVOT_DOWN_RADS: Double = 0.0
+        const val PIVOT_FEED_MANIP_RADS: Double = 2.24
+
+        const val PIVOT_OVEN_ANGLE_RADS: Double = -0.6
+
+        const val INTAKE_TOP_IN = 4.0
+        const val INTAKE_SIDE_IN = 4.0
+        const val INTAKE_TOP_OUT = -4.0
+        const val INTAKE_SIDE_OUT = -4.0
+    }
+
     object ElevatorConstants {
         // --- MOTOR IDS ---
         const val BOTTOM_ID = 13
@@ -215,7 +165,14 @@ object Constants {
         val CARRIAGE_MASS: Double = Units.lbsToKilograms(4.341 + 9.119)
         const val GEAR_RATIO: Double = 50.0 / 12.0
         const val MIN_ELEVATOR_HEIGHT: Double = 0.0
-        const val MAX_ELEVATOR_HEIGHT: Double = 2.0574
+        const val MAX_ELEVATOR_HEIGHT: Double = 0.982
+        const val TOTAL_MAX_ELEVATOR_HEIGHT: Double = 2.0574
+
+        // --- SCORING CONSTANTS ---
+        const val LEVEL_ONE_POS_METERS: Double = 0.200 // Double Check all Scoring Constants
+        const val LEVEL_TWO_POS_METERS: Double = 0.4118
+        const val LEVEL_THREE_POS_METERS: Double = 0.758
+        const val STOW_ELEVATOR: Double = 0.0
     }
 
     object ManipConstants {
@@ -224,23 +181,23 @@ object Constants {
 
         // --- HARDWARE CONFIGURATION ---
         val ROLL_INVERSION = InvertedValue.CounterClockwise_Positive
-        val WRIST_INVERSION = InvertedValue.CounterClockwise_Positive
+        val WRIST_INVERSION = InvertedValue.Clockwise_Positive
         val WRIST_NEUTRAL_MODE = NeutralModeValue.Brake
         val ROLL_NEUTRAL_MODE = NeutralModeValue.Coast
 
         // --- CURRENT LIMITS (amps) ---
         const val ROLL_SUPPLY_LIMIT = 30.0
         const val ROLL_STATOR_LIMIT = 60.0
-        const val WRIST_SUPPLY_LIMIT = 30.0
-        const val WRIST_STATOR_LIMIT = 60.0
+        const val WRIST_SUPPLY_LIMIT = 60.0
+        const val WRIST_STATOR_LIMIT = 80.0
 
         // --- VELOCITY GAINS (Slot0) ---
-        const val WRIST_KP = 20.0
+        const val WRIST_KP = 2.50
         const val WRIST_KI = 0.0
         const val WRIST_KD = 0.0
-        const val WRIST_KS = 0.0
-        const val WRIST_KV = 0.12
-        const val WRIST_KG = 0.5
+        const val WRIST_KS = 0.00
+        const val WRIST_KV = 0.0
+        const val WRIST_KG = 0.0
 
         // --- PHYSICAL SPECS & GEARING (motor:mechanism, >1 is a reduction) ---
         const val ROLL_GEARING = 56.0 / 16.0
@@ -253,6 +210,90 @@ object Constants {
         const val MAX_ANGLE_RADS = Math.PI
         const val WRIST_GEARING = 32.0 / 12.0
 
-        const val ROLL_VOLTAGE = 6.0 // random
+        const val MANIP_OUTTAKE_VOLTAGE = -7.0
+        const val MANIP_INTAKE_VOLTAGE = 6.0
+
+        // --- SCORING ---
+        const val LEVEL_ONE_POS_RADS: Double = 11.7
+        const val LEVEL_TWO_POS_RADS: Double = 11.7
+        const val LEVEL_THREE_POS_RADS: Double = 11.7
+        const val STOW_MANIP: Double = 3.30
+    }
+
+    enum class PantryLevel(
+        val elevatorPos: Double,
+        val manipPos: Double
+    ) {
+        L1(ElevatorConstants.LEVEL_ONE_POS_METERS, ManipConstants.LEVEL_ONE_POS_RADS),
+        L2(ElevatorConstants.LEVEL_TWO_POS_METERS, ManipConstants.LEVEL_TWO_POS_RADS),
+        L3(ElevatorConstants.LEVEL_THREE_POS_METERS, ManipConstants.LEVEL_THREE_POS_RADS)
+    }
+
+    object VisionConstants {
+        // --- APRIL TAG FIELD ---
+        val BUNNYBOTS_FIELD_LAYOUT: AprilTagFieldLayout =
+            AprilTagFieldLayout(
+                Filesystem.getDeployDirectory().absolutePath + "/Bunnybots_2026.json",
+            )
+
+        // --- QUESTNAV STDDEV ---
+        val QUESTNAV_STD_DEV =
+            VecBuilder.fill(
+                0.02,
+                0.02,
+                0.0872665,
+            )
+
+        // --- ROBOT TO QUESTNAV TRANSFORMATION
+        val ROBOT_QUESTNAV = Transform3d(
+            -0.2361,
+            0.006,
+            0.378,
+            Rotation3d(
+                0.0,
+                0.0,
+                180.0
+            ),
+        )
+
+        // --- STD DEVS ---
+        const val LINEAR_STD_DEV_BASELINE_METERS = 0.02
+
+        // --- CAMERA NAMES ---
+        const val CAMERA_ONE_NAME: String = "arducam-right"
+        const val CAMERA_TWO_NAME: String = "arducam-left"
+
+        // --- ROBOT TO CAMERA TRANSFORMATION ---
+        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(
+            -0.200,
+            -0.174,
+            0.162,
+            Rotation3d(
+                0.0,
+                0.0,
+                Units.degreesToRadians(0.0)
+            )
+        )
+        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(
+            -0.200,
+            -0.174,
+            0.162,
+            Rotation3d(
+                0.0,
+                0.0,
+                Units.degreesToRadians(0.0)
+            )
+        )
+
+        // --- THRESHOLDS ---
+        const val MAX_AMBIGUITY = 0.15 // check rly quick
+        const val MAX_Z_ERROR_METERS = 0.5 // check
+        const val ANGULAR_STD_DEV_BASELINE_RADIANS = 0.06
+
+        val CAMERA_STD_DEV_FACTORS: DoubleArray =
+            doubleArrayOf(
+                1.0,
+                1.0,
+            )
     }
 }

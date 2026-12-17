@@ -1,4 +1,4 @@
-package frc.team449.subsystems.intake
+package frc.team449.subsystem.intake
 
 import org.littletonrobotics.junction.AutoLog
 
@@ -45,22 +45,22 @@ interface IntakeIO {
 
         @JvmField var topRollerTempCelsius: Double = 0.0
 
-        @JvmField var bottomRollerConnected: Boolean = false
+        @JvmField var sideRollerConnected: Boolean = false
 
-        @JvmField var bottomRollerAppliedVolts: Double = 0.0
+        @JvmField var sideRollerAppliedVolts: Double = 0.0
 
-        @JvmField var bottomRollerVelocityRadsPerSec: Double = 0.0
+        @JvmField var sideRollerVelocityRadsPerSec: Double = 0.0
 
-        @JvmField var bottomRollerSupplyCurrentAmps: Double = 0.0
+        @JvmField var sideRollerSupplyCurrentAmps: Double = 0.0
 
-        @JvmField var bottomRollerStatorCurrentAmps: Double = 0.0
+        @JvmField var sideRollerStatorCurrentAmps: Double = 0.0
 
-        @JvmField var bottomRollerTempCelsius: Double = 0.0
+        @JvmField var sideRollerTempCelsius: Double = 0.0
     }
 
     fun updateInputs(inputs: IntakeInputs) {}
 
     fun setPivotAngle(angle: Double) {}
 
-    fun setRollerVoltage(topVolts: Double, bottomVolts: Double) {}
+    fun setRollerVoltage(topVolts: Double, sideVolts: Double) {}
 }
