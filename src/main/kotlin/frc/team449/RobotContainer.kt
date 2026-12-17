@@ -1,30 +1,35 @@
 package frc.team449
+import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.Constants.Mode
 import frc.team449.Constants.VisionConstants
 import frc.team449.generated.TunerConstants
-import frc.team449.subsystems.drive.DriveIO
-import frc.team449.subsystems.drive.DriveIOHardware
-import frc.team449.subsystems.drive.DriveIOSim
-import frc.team449.subsystems.drive.DriveSubsystem
-import frc.team449.subsystems.vision.QuestNav
-import frc.team449.subsystems.vision.VisionIOPhotonSim
-import frc.team449.subsystems.vision.VisionSubsystem
-import frc.team449.subsystems.elevator.ElevatorIO
-import frc.team449.subsystems.elevator.ElevatorIOHardware
-import frc.team449.subsystems.elevator.ElevatorIOSim
-import frc.team449.subsystems.elevator.ElevatorSubsystem
-import frc.team449.subsystems.intake.IntakeSubsystem
-import frc.team449.subsystems.intake.IntakeIO
-import frc.team449.subsystems.intake.IntakeIOHardware
-import frc.team449.subsystems.intake.IntakeIOSim
-import frc.team449.subsystems.manip.ManipIOSubsystem
-import frc.team449.subsystems.manip.ManipIOSim
-import frc.team449.subsystems.manip.ManipIO
-import frc.team449.subsystems.manip.ManipIOHardware
+import frc.team449.subsystem.RobotActions
+import frc.team449.subsystem.drive.DriveIO
+import frc.team449.subsystem.drive.DriveIOHardware
+import frc.team449.subsystem.drive.DriveIOSim
+import frc.team449.subsystem.drive.DriveSubsystem
+import frc.team449.subsystem.elevator.ElevatorSubsystem
+import frc.team449.subsystem.elevator.ElevatorIO
+import frc.team449.subsystem.elevator.ElevatorIOSim
+import frc.team449.subsystem.elevator.ElevatorIOHardware
+import frc.team449.subsystem.intake.IntakeIO
+import frc.team449.subsystem.intake.IntakeIOHardware
+import frc.team449.subsystem.intake.IntakeIOSim
+import frc.team449.subsystem.intake.IntakeSubsystem
+import frc.team449.subsystem.manip.ManipSubsystem
+import frc.team449.subsystem.manip.ManipIO
+import frc.team449.subsystem.manip.ManipIOSim
+import frc.team449.subsystem.manip.ManipIOHardware
+import frc.team449.subsystem.vision.QuestNav
+import frc.team449.subsystem.vision.VisionIOPhoton
+import frc.team449.subsystem.vision.VisionSubsystem
 
 object RobotContainer {
     val driveController = CommandXboxController(0)
+    var autonomousCommand: Command = PrintCommand("If you see this, you probably didn't run an auto.")
 
     val drive: DriveSubsystem =
         DriveSubsystem(
@@ -64,20 +69,21 @@ object RobotContainer {
             drive::addVisionMeasurement,
             VisionConstants.ROBOT_QUESTNAV,
         )
+
     val vision: VisionSubsystem =
         VisionSubsystem(
             drive::addVisionMeasurement,
             { questNav.isTracking },
-            VisionIOPhotonSim(
+            VisionIOPhoton(
                 VisionConstants.CAMERA_ONE_NAME,
-                VisionConstants.ROBOT_TO_CAMERA_ONE,
-                { drive.pose },
+                VisionConstants.ROBOT_TO_CAMERA_ONE.minus(Pose3d.kZero),
             ),
-            VisionIOPhotonSim(
+            VisionIOPhoton(
                 VisionConstants.CAMERA_TWO_NAME,
-                VisionConstants.ROBOT_TO_CAMERA_TWO,
-                { drive.pose },
-            ),
+                VisionConstants.ROBOT_TO_CAMERA_TWO.minus(Pose3d.kZero),
+            )
+        )
+
     val intake: IntakeSubsystem =
         IntakeSubsystem(
             when (Constants.CURRENT_MODE) {
@@ -95,8 +101,8 @@ object RobotContainer {
             },
         )
 
-    val manipulator: ManipIOSubsystem =
-        ManipIOSubsystem(
+    val manipulator: ManipSubsystem =
+        ManipSubsystem(
             when (Constants.CURRENT_MODE) {
                 Mode.REAL -> {
                     ManipIOHardware()
@@ -130,4 +136,7 @@ object RobotContainer {
         )
 
     val bindings: Bindings = Bindings(this)
+    val actions = RobotActions(this)
+//    val autoChooser = LoggedDashboardChooser<Command>("Auto Routines")
+//    val autoRoutines = BLineRoutines(drive, intake)
 }

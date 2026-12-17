@@ -1,30 +1,22 @@
 package frc.team449
-import edu.wpi.first.math.geometry.Pose2d
-import edu.wpi.first.wpilibj2.command.Command
-import edu.wpi.first.wpilibj2.command.Commands
+import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.wpilibj2.command.button.Trigger
-import frc.team449.Constants.ElevatorConstants
-import frc.team449.Constants.ManipConstants
-import frc.team449.commands.AutoAlignCommand
+import frc.team449.Constants.PantryLevel
+import frc.team449.RobotContainer.actions
 import frc.team449.commands.SwerveRequestCommand
 import kotlin.math.abs
 
 class Bindings(
-    val robotContainer: RobotContainer
+    val robotContainer: RobotContainer,
 ) {
     val driver = robotContainer.driveController
-    val intake = robotContainer.intake
-    val manip =  robotContainer.manipulator
-    val elevator  = robotContainer.elevator
 
     val joysticksMovedPastDeadband: Trigger =
         Trigger {
             abs(driver.leftY) > Constants.DriveConstants.INTERRUPT_DEADBAND ||
                 abs(driver.leftX) > Constants.DriveConstants.INTERRUPT_DEADBAND ||
                 abs(driver.rightX) > Constants.DriveConstants.INTERRUPT_DEADBAND
-        }
-            .debounce(0.1)
-
+        }.debounce(0.1)
 
     fun setDefaultCommands() {
         robotContainer.drive.defaultCommand =
@@ -35,27 +27,6 @@ class Bindings(
                 { -driver.rightX },
             )
     }
-
-
-    fun scoreAtWristAndElevatorPos(
-        elevatorPos: Double,
-        manipPos: Double
-    ): Command =
-            Commands.sequence(
-                robotContainer.elevator.moveElevator(0.0),
-                Commands.waitUntil {
-                        robotContainer.elevator.withinTolerance()
-                },
-                robotContainer.manipulator.setRollerVoltage(ManipConstants.ROLL_VOLTAGE),
-                Commands.parallel(
-                        robotContainer.elevator.moveElevator(elevatorPos),
-                        robotContainer.manipulator.setWristPosition(manipPos),
-                    ).until {
-                        robotContainer.elevator.withinTolerance() && robotContainer.manipulator.wristPositionWithinTolerance()
-                },
-                )
-
-
 
     fun bindControls() {
         driver
@@ -70,83 +41,66 @@ class Bindings(
         driver
             .povUp()
             .onTrue(
-                robotContainer.drive.resetOdometry(
-                    robotContainer.drive.pose,
-                ),
+                robotContainer.drive.seedFieldCentric(Rotation2d.kZero),
             )
 
-        // Oven
-        driver
-            .x()
-            .toggleOnTrue(
-                robotContainer.intake.outtakeInOven(),
-            ).toggleOnFalse(
-                robotContainer.intake.setToDefault(),
-            )
-
-        // L1
-        driver
-            .a()
-            .onTrue(
-                scoreAtWristAndElevatorPos(
-                    ElevatorConstants.LEVEL_ONE_POS_METERS,
-                    ManipConstants.LEVEL_ONE_POS_RADS,
-                ),
-            )
-        // L2
-        driver
-            .b()
-            .onTrue(
-                scoreAtWristAndElevatorPos(
-                    ElevatorConstants.LEVEL_TWO_POS_METERS,
-                    ManipConstants.LEVEL_TWO_POS_RADS,
-                ),
-            )
-        // L3
-        driver
-            .y()
-            .onTrue(
-                scoreAtWristAndElevatorPos(
-                    ElevatorConstants.LEVEL_THREE_POS_METERS,
-                    ManipConstants.LEVEL_THREE_POS_RADS,
-                ),
-            )
-        // Intake deploy and retract
         driver
             .leftTrigger()
-            .whileTrue(
-                robotContainer.intake.deployAndRun(),
-            ).onFalse(
-                robotContainer.intake.setToDefault(),
-            )
+            .whileTrue(actions.deployAndIntake())
+            .onFalse(actions.retractIntake())
 
-        // Shoot
-        driver
-            .rightBumper()
-            .onTrue(
-                robotContainer.manipulator.setRollerVoltage(-ManipConstants.ROLL_VOLTAGE),
-            ).onFalse(
-                Commands.sequence(
-                    robotContainer.manipulator.setRollerVoltage(0.0),
-                    robotContainer.manipulator.setWristPosition(ManipConstants.PASSING_POS_RADS),
-                )
-            )
+//        driver
+//            .leftBumper()
+//            .onTrue(actions.stow())
 
-        // Auto Align
         driver
             .rightTrigger()
-            .onTrue(
-                AutoAlignCommand(
-                    robotContainer.drive,
-                    Pose2d.kZero, // Figure some shi out
-                ),
-            )
+            .onTrue(actions.outtakeCarrot())
 
-        // Elevator Down
+        driver.povDown().onTrue(
+            actions.safeManip()
+        )
+
         driver
-            .leftBumper()
-            .onTrue(
-                robotContainer.elevator.moveElevator(0.1),
-            )
+            .a()
+            .onTrue(actions.pantryPos(PantryLevel.L1))
+
+//        driver
+//            .b()
+//            .onTrue(actions.pantryPos(PantryLevel.L2))
+//
+//        driver
+//            .y()
+//            .onTrue(actions.pantryPos(PantryLevel.L3))
+
+        driver.x().onTrue(actions.ovenPos())
+
+//        // L1
+//        driver.a().onTrue(
+//            Commands.sequence(
+//                robotContainer.intake.pivotUpFull(),
+//                robotContainer.manipulator.setWristPosition(0.0).withTimeout(0.5),
+//                Commands.parallel(manip.setRollerVoltage(7.0),
+//                    PrintCommand("TRANSITIONING CARROT"),
+//                    intake.outtake()).withTimeout(1.0),
+//                manip.stopRoller(),
+//                intake.stopRollers(),
+//                manip.setWristPosition(PI/6/2)
+//            ))
+//
+//        driver.b().onTrue(
+//            Commands.sequence(
+//                robotContainer.intake.pivotUpFull(),
+//                robotContainer.manipulator.setWristPosition(0.0).withTimeout(0.5),
+//                Commands.parallel(manip.setRollerVoltage(7.0),
+//                    PrintCommand("TRANSITIONING CARROT"),
+//                intake.outtake()).withTimeout(1.0),
+//                manip.stopRoller(),
+//                intake.stopRollers(),
+//                manip.setWristPosition(PI/4 + PI/5)
+//            )
+//        )
+//
+//
     }
 }

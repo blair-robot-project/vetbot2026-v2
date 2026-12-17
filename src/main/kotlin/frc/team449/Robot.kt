@@ -42,7 +42,7 @@ class Robot : LoggedRobot() {
 
         when (Constants.CURRENT_MODE) {
             Constants.Mode.REAL -> {
-                Logger.addDataReceiver(WPILOGWriter())
+                Logger.addDataReceiver(WPILOGWriter("/home/lvuser/logs/bb"))
                 Logger.addDataReceiver(NT4Publisher())
             }
 
@@ -67,12 +67,15 @@ class Robot : LoggedRobot() {
 
     override fun robotInit() {
         robotContainer.bindings.setDefaultCommands()
-        robotContainer.bindings.bindControls()
     }
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
-        robotContainer.questNav.questNav.setPose(robotContainer.vision.latestPoseForQuest.transformBy(Constants.VisionConstants.ROBOT_QUESTNAV))
+//        robotContainer.questNav.questNav.setPose(
+//            robotContainer.vision.latestPoseForQuest.transformBy(
+//                Constants.VisionConstants.ROBOT_QUESTNAV
+//            )
+//        )
         logBattery()
     }
 
@@ -82,7 +85,8 @@ class Robot : LoggedRobot() {
     override fun autonomousPeriodic() {}
 
     override fun teleopInit() {
-        robotContainer.drive.setOperatorPerspectiveForward()
+        robotContainer.actions.safeManip()
+//        robotContainer.drive.setOperatorPerspectiveForward()
     }
 
     override fun teleopPeriodic() {}

@@ -1,4 +1,4 @@
-package frc.team449.subsystems.elevator
+package frc.team449.subsystem.elevator
 
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
@@ -23,11 +23,11 @@ class ElevatorSubsystem(
         Logger.recordOutput("Elevator/inTolerance", withinTolerance())
     }
 
-    fun moveElevator(m: Double): Command =
+    fun setElevatorPos(m: Double): Command =
         runOnce {
             elevatorTargetPosition = m
             io.setPosition(m)
         }.withName("Move Elevator")
 
-    fun withinTolerance(): Boolean = abs(elevatorPos - elevatorTargetPosition) < 0.05
+    fun withinTolerance(): Boolean = abs(elevatorPos - elevatorTargetPosition) < 0.1
 }

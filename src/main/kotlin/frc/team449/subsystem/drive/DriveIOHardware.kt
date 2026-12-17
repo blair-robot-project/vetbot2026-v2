@@ -1,4 +1,4 @@
-package frc.team449.subsystems.drive
+package frc.team449.subsystem.drive
 
 import com.ctre.phoenix6.BaseStatusSignal
 import com.ctre.phoenix6.StatusSignal
@@ -26,7 +26,7 @@ import java.util.function.Consumer
 
 open class DriveIOHardware(
     driveConstants: SwerveDrivetrainConstants,
-    moduleConstants: Array<SwerveModuleConstants<TalonFXConfiguration, TalonFXSConfiguration, CANcoderConfiguration>>
+    moduleConstants: Array<SwerveModuleConstants<TalonFXConfiguration, TalonFXSConfiguration, CANcoderConfiguration>>,
 ) : SwerveDrivetrain<TalonFX, TalonFXS, CANcoder>(
     ::TalonFX,
     ::TalonFXS,
@@ -65,8 +65,7 @@ open class DriveIOHardware(
             frontRightSignals,
             backLeftSignals,
             backRightSignals,
-        )
-            .flatten()
+        ).flatten()
             .toTypedArray()
 
     init {
@@ -95,38 +94,47 @@ open class DriveIOHardware(
         inputs.pitchVelocityDegreesPerSecond = angularPitchVelocity.value.`in`(Units.DegreesPerSecond)
         inputs.yawVelocityDegreesPerSecond = angularYawVelocity.value.`in`(Units.DegreesPerSecond)
 
-        inputs.frontLeftData = ModuleData(
-            frontLeftSignals[0].valueAsDouble,
-            frontLeftSignals[1].valueAsDouble,
-            frontLeftSignals[2].valueAsDouble,
-            frontLeftSignals[3].valueAsDouble,
-            frontLeftSignals[4].valueAsDouble,
-            frontLeftSignals[5].valueAsDouble,
-        )
-        inputs.frontRightData = ModuleData(
-            frontRightSignals[0].valueAsDouble,
-            frontRightSignals[1].valueAsDouble,
-            frontRightSignals[2].valueAsDouble,
-            frontRightSignals[3].valueAsDouble,
-            frontRightSignals[4].valueAsDouble,
-            frontRightSignals[5].valueAsDouble,
-        )
-        inputs.backLeftData = ModuleData(
-            backLeftSignals[0].valueAsDouble,
-            backLeftSignals[1].valueAsDouble,
-            backLeftSignals[2].valueAsDouble,
-            backLeftSignals[3].valueAsDouble,
-            backLeftSignals[4].valueAsDouble,
-            backLeftSignals[5].valueAsDouble,
-        )
-        inputs.backRightData = ModuleData(
-            backRightSignals[0].valueAsDouble,
-            backRightSignals[1].valueAsDouble,
-            backRightSignals[2].valueAsDouble,
-            backRightSignals[3].valueAsDouble,
-            backRightSignals[4].valueAsDouble,
-            backRightSignals[5].valueAsDouble,
-        )
+        inputs.frontLeftData =
+            ModuleData(
+                frontLeftSignals[0].valueAsDouble,
+                frontLeftSignals[1].valueAsDouble,
+                frontLeftSignals[2].valueAsDouble,
+                frontLeftSignals[3].valueAsDouble,
+                frontLeftSignals[4].valueAsDouble,
+                frontLeftSignals[5].valueAsDouble,
+            )
+        inputs.frontRightData =
+            ModuleData(
+                frontRightSignals[0].valueAsDouble,
+                frontRightSignals[1].valueAsDouble,
+                frontRightSignals[2].valueAsDouble,
+                frontRightSignals[3].valueAsDouble,
+                frontRightSignals[4].valueAsDouble,
+                frontRightSignals[5].valueAsDouble,
+            )
+        inputs.backLeftData =
+            ModuleData(
+                backLeftSignals[0].valueAsDouble,
+                backLeftSignals[1].valueAsDouble,
+                backLeftSignals[2].valueAsDouble,
+                backLeftSignals[3].valueAsDouble,
+                backLeftSignals[4].valueAsDouble,
+                backLeftSignals[5].valueAsDouble,
+            )
+        inputs.backRightData =
+            ModuleData(
+                backRightSignals[0].valueAsDouble,
+                backRightSignals[1].valueAsDouble,
+                backRightSignals[2].valueAsDouble,
+                backRightSignals[3].valueAsDouble,
+                backRightSignals[4].valueAsDouble,
+                backRightSignals[5].valueAsDouble,
+                )
+
+        inputs.brEnocderConnected = modules[3].encoder.isConnected
+        inputs.blEnocderConnected = modules[2].encoder.isConnected
+        inputs.brOffset = modules[3].encoder.position.valueAsDouble
+        inputs.blOffset = modules[2].encoder.position.valueAsDouble
     }
 
     override fun setControl(request: SwerveRequest) {
@@ -148,7 +156,7 @@ open class DriveIOHardware(
     override fun addVisionMeasurement(
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>
+        visionMeasurementStdDevs: Matrix<N3, N1>,
     ) {
         super<SwerveDrivetrain>.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs)
     }
@@ -160,7 +168,7 @@ open class DriveIOHardware(
     override fun logModules(driveState: SwerveDriveState) {
         if (driveState.ModuleStates == null) return
 
-        // add specific logging here
+
     }
 
     private fun getModuleSignals(moduleIndex: Int): Array<BaseStatusSignal> =

@@ -1,4 +1,4 @@
-package frc.team449.subsystems.vision
+package frc.team449.subsystem.vision
 
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.VecBuilder
@@ -12,10 +12,8 @@ import frc.team449.Constants
 import frc.team449.Constants.VisionConstants
 import org.littletonrobotics.junction.Logger
 import java.util.function.Supplier
-import kotlin.collections.get
 import kotlin.math.abs
 import kotlin.math.pow
-import kotlin.text.compareTo
 
 class VisionSubsystem(
     private val consumeVisionMeasurement: (

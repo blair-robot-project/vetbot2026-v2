@@ -1,4 +1,4 @@
-package frc.team449.subsystems.drive
+package frc.team449.subsystem.drive
 
 import com.ctre.phoenix6.swerve.SwerveRequest
 import edu.wpi.first.math.Matrix
@@ -24,12 +24,13 @@ import kotlin.jvm.optionals.getOrElse
 import kotlin.math.abs
 
 class DriveSubsystem(
-    private val io: DriveIO
+    private val io: DriveIO,
 ) : SubsystemBase() {
     private val inputs: DriveIOInputsAutoLogged = DriveIOInputsAutoLogged()
-    private val field: Field2d = Field2d().apply {
-        SmartDashboard.putData("Field", this)
-    }
+    private val field: Field2d =
+        Field2d().apply {
+            SmartDashboard.putData("Field", this)
+        }
 
     val pose: Pose2d
         get() = inputs.Pose
@@ -38,10 +39,11 @@ class DriveSubsystem(
         get() = inputs.Speeds
 
     val fieldRelativeSpeeds: ChassisSpeeds
-        get() = ChassisSpeeds.fromRobotRelativeSpeeds(
-            inputs.Speeds,
-            inputs.Pose.rotation,
-        )
+        get() =
+            ChassisSpeeds.fromRobotRelativeSpeeds(
+                inputs.Speeds,
+                inputs.Pose.rotation,
+            )
 
     val modulePositions: Array<SwerveModulePosition>
         get() = inputs.ModulePositions
@@ -57,6 +59,7 @@ class DriveSubsystem(
 
         Logger.processInputs("Drive", inputs)
         Logger.recordOutput("Drive/ActiveCommand", currentCommand?.name ?: "None")
+
     }
 
     fun setControl(request: SwerveRequest) {
@@ -68,26 +71,30 @@ class DriveSubsystem(
             io.resetOdometry(pose)
         }
 
-    fun seedFieldCentric(): Command = runOnce {
-        io.seedFieldCentric()
-    }
+    fun seedFieldCentric(pos: Rotation2d): Command =
+        runOnce {
+            io.setOperatorPerspectiveForward(pos)
+        }
 
-    fun setOperatorPerspectiveForward() {
+    fun setOperatorPerspectiveForward(): Command {
         val forward: Rotation2d =
-            if (DriverStation.getAlliance().getOrElse { DriverStation.Alliance.Blue } == DriverStation.Alliance.Red) {
+            if (DriverStation.getAlliance().getOrElse {
+                    DriverStation.Alliance.Blue
+                } == DriverStation.Alliance.Red
+            ) {
                 Rotation2d.k180deg
             } else {
                 Rotation2d.kZero
             }
-
-        io.setOperatorPerspectiveForward(forward)
+        return runOnce {
+            io.setOperatorPerspectiveForward(forward)
+        }
     }
 
     fun xLock(): Command =
         run {
             io.setControl(brakeRequest)
-        }
-            .withName("X-LOCK")
+        }.withName("X-LOCK")
 
     fun alignModules(direction: Rotation2d): Command =
         run {
@@ -99,14 +106,13 @@ class DriveSubsystem(
 
                 abs(target.minus(state).degrees) <= DriveConstants.MODULE_ALIGN_TOLERANCE_DEG
             }
-        }
-            .withName("ALIGN")
+        }.withName("ALIGN")
             .withTimeout(0.1)
 
     fun addVisionMeasurement(
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>
+        visionMeasurementStdDevs: Matrix<N3, N1>,
     ) {
         io.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs)
     }

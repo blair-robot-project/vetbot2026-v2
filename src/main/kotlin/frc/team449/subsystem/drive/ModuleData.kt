@@ -1,4 +1,4 @@
-package frc.team449.subsystems.drive
+package frc.team449.subsystem.drive
 
 import edu.wpi.first.util.struct.Struct
 import edu.wpi.first.util.struct.StructSerializable
@@ -21,7 +21,9 @@ data class ModuleData(
 
             override fun getSize() = 48
 
-            override fun getSchema() = "double driveAppliedVolts;double driveSupplyCurrentAmps;double driveStatorCurrentAmps;double steerAppliedVolts;double steerSupplyCurrentAmps;double steerStatorCurrentAmps"
+            override fun getSchema() = "double driveAppliedVolts;double driveSupplyCurrentAmps;" +
+                    "double driveStatorCurrentAmps;double steerAppliedVolts;double steerSupplyCurrentAmps;" +
+                    "double steerStatorCurrentAmps"
 
             override fun pack(buffer: ByteBuffer, value: ModuleData) {
                 buffer.putDouble(value.driveAppliedVolts)

@@ -1,4 +1,4 @@
-package frc.team449.subsystems.vision
+package frc.team449.subsystem.vision
 
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
