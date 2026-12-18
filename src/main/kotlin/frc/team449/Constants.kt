@@ -127,15 +127,15 @@ object Constants {
 
         // SUBSYSTEM STUFF
         const val PIVOT_DOWN_RADS: Double = 0.0
-        const val PIVOT_FEED_MANIP_RADS: Double = 2.24
+        const val PIVOT_FEED_MANIP_RADS: Double = -2.24
 
-        const val PIVOT_OVEN_ANGLE_RADS: Double = -0.6
+        const val PIVOT_OVEN_ANGLE_RADS: Double = -1.6
 
 
-        const val INTAKE_TOP_IN = 4.0
-        const val INTAKE_SIDE_IN = 4.0
-        const val INTAKE_TOP_OUT = -4.0
-        const val INTAKE_SIDE_OUT = -4.0
+        const val INTAKE_TOP_IN = 6.0
+        const val INTAKE_SIDE_IN = 6.0
+        const val INTAKE_TOP_OUT = -8.0
+        const val INTAKE_SIDE_OUT = -8.0
     }
 
     object ElevatorConstants {
@@ -170,9 +170,9 @@ object Constants {
         const val TOTAL_MAX_ELEVATOR_HEIGHT: Double = 2.0574
 
         // --- SCORING CONSTANTS ---
-        const val LEVEL_ONE_POS_METERS: Double = 0.200 // Double Check all Scoring Constants
-        const val LEVEL_TWO_POS_METERS: Double = 0.4118
-        const val LEVEL_THREE_POS_METERS: Double = 0.758
+        const val LEVEL_ONE_POS_METERS: Double = 0.0
+        const val LEVEL_TWO_POS_METERS: Double = 0.4
+        const val LEVEL_THREE_POS_METERS: Double = 0.75
         const val STOW_ELEVATOR: Double = 0.0
 
     }
@@ -212,13 +212,13 @@ object Constants {
         const val MAX_ANGLE_RADS = Math.PI
         const val WRIST_GEARING = 32.0 / 12.0
 
-        const val MANIP_OUTTAKE_VOLTAGE = -7.0
-        const val MANIP_INTAKE_VOLTAGE = 6.0
+        const val MANIP_OUTTAKE_VOLTAGE = -6.0
+        const val MANIP_INTAKE_VOLTAGE = 8.0
 
         // --- SCORING ---
-        const val LEVEL_ONE_POS_RADS: Double = 11.7
-        const val LEVEL_TWO_POS_RADS: Double =11.7
-        const val LEVEL_THREE_POS_RADS: Double = 11.7
+        const val LEVEL_ONE_POS_RADS: Double = 7.8
+        const val LEVEL_TWO_POS_RADS: Double = 6.5
+        const val LEVEL_THREE_POS_RADS: Double = 7.7
         const val STOW_MANIP: Double = 3.30
 
     }

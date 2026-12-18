@@ -4,7 +4,7 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.ConditionalCommand
 import edu.wpi.first.wpilibj2.command.WaitCommand
-import frc.team449.Constants.ElevatorConstants
+import frc.team449.Constants
 import frc.team449.Constants.PantryLevel
 import frc.team449.Constants.IntakeConstants
 import frc.team449.Constants.ManipConstants
@@ -50,13 +50,13 @@ class RobotActions(
             intake.scoringInOven(),
         ).withName("outtakeCarrot")
 
-    fun pantryPos(pos: PantryLevel): Command =
+    fun toPantry(pos: PantryLevel): Command =
         Commands.sequence(
             intake.setPivot(IntakeConstants.PIVOT_FEED_MANIP_RADS),
             manip.setWristPosition(ManipConstants.STOW_MANIP),
             manip.setManipRoller(ManipConstants.MANIP_INTAKE_VOLTAGE),
             intake.setIntakeRollers(IntakeConstants.INTAKE_TOP_OUT, IntakeConstants.INTAKE_SIDE_OUT),
-            WaitCommand(2.0),
+            WaitCommand(1.5),
             Commands.parallel(
                 intake.setIntakeRollers(0.0,0.0),
                 manip.setWristPosition(pos.manipPos).andThen(
@@ -72,12 +72,12 @@ class RobotActions(
         )
 
 
-//    fun stow(): Command =
-//        Commands.sequence(
-//            manip.setWristPosition(ManipConstants.STOW_MANIP),
-//            manip.setManipRoller(0.0),
-//           // elevator.setElevatorPos(ElevatorConstants.STOW_ELEVATOR),
-//            intake.setIntakeRollers(0.0,0.0)
-//        ).withName("stow")
+    fun stow(): Command =
+        Commands.sequence(
+            manip.setWristPosition(ManipConstants.STOW_MANIP),
+            manip.setManipRoller(0.0),
+            elevator.setElevatorPos(Constants.ElevatorConstants.STOW_ELEVATOR),
+            intake.setIntakeRollers(0.0,0.0)
+        ).withName("stow")
 
 }
