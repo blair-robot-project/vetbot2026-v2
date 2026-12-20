@@ -13,7 +13,7 @@ import frc.team449.subsystem.intake.IntakeSubsystem
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
-class BLineRoutines(
+class BlineRoutines(
     private val drive: DriveSubsystem,
     private val intake: IntakeSubsystem
 ) {

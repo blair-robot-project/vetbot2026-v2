@@ -1,6 +1,7 @@
 package frc.team449
 
 import com.ctre.phoenix6.SignalLogger
+import com.pathplanner.lib.commands.PathfindingCommand
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
 import edu.wpi.first.wpilibj.DataLogManager
@@ -16,6 +17,7 @@ import org.littletonrobotics.junction.networktables.LoggedNetworkString
 import org.littletonrobotics.junction.networktables.NT4Publisher
 import org.littletonrobotics.junction.wpilog.WPILOGReader
 import org.littletonrobotics.junction.wpilog.WPILOGWriter
+import org.photonvision.PhotonCamera
 
 class Robot : LoggedRobot() {
     private val robotContainer = RobotContainer
@@ -38,6 +40,7 @@ class Robot : LoggedRobot() {
 
         HAL.report(FRCNetComm.tResourceType.kResourceType_Language, FRCNetComm.tInstances.kLanguage_Kotlin)
         DriverStation.silenceJoystickConnectionWarning(true)
+        PhotonCamera.setVersionCheckEnabled(false)
         DriverStation.startDataLog(DataLogManager.getLog(), true)
 
         when (Constants.CURRENT_MODE) {
@@ -67,6 +70,7 @@ class Robot : LoggedRobot() {
 
     override fun robotInit() {
         robotContainer.bindings.setDefaultCommands()
+        CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand())
     }
 
     override fun robotPeriodic() {

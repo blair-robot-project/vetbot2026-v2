@@ -4,17 +4,16 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import edu.wpi.first.wpilibj2.command.ConditionalCommand
 import edu.wpi.first.wpilibj2.command.WaitCommand
-import frc.team449.Constants.ElevatorConstants
-import frc.team449.Constants.PantryLevel
 import frc.team449.Constants.IntakeConstants
 import frc.team449.Constants.ManipConstants
+import frc.team449.Constants.PantryLevel
 import frc.team449.RobotContainer
 import frc.team449.subsystem.elevator.ElevatorSubsystem
 import frc.team449.subsystem.intake.IntakeSubsystem
 import frc.team449.subsystem.manip.ManipSubsystem
 
 class RobotActions(
-    robotContainer: RobotContainer,
+    robotContainer: RobotContainer
 ) {
     val intake: IntakeSubsystem = robotContainer.intake
     val manip: ManipSubsystem = robotContainer.manipulator
@@ -32,7 +31,7 @@ class RobotActions(
     fun retractIntake(): Command =
         Commands.sequence(
             intake.setPivot(IntakeConstants.PIVOT_FEED_MANIP_RADS),
-            intake.setIntakeRollers(0.0,0.0)
+            intake.setIntakeRollers(0.0, 0.0)
         ).withName("retractIntake")
 
     fun ovenPos(): Command =
@@ -58,19 +57,20 @@ class RobotActions(
             intake.setIntakeRollers(IntakeConstants.INTAKE_TOP_OUT, IntakeConstants.INTAKE_SIDE_OUT),
             WaitCommand(2.0),
             Commands.parallel(
-                intake.setIntakeRollers(0.0,0.0),
+                intake.setIntakeRollers(0.0, 0.0),
                 manip.setWristPosition(pos.manipPos).andThen(
                     WaitCommand(1.0).andThen(
-                    manip.setManipRoller(0.0))
+                        manip.setManipRoller(0.0)
+                    )
                 ),
-                elevator.setElevatorPos(pos.elevatorPos))
+                elevator.setElevatorPos(pos.elevatorPos)
+            )
         ).withName("pantryPos")
 
     fun safeManip(): Command =
         Commands.sequence(
             manip.setWristPosition(11.0)
         )
-
 
 //    fun stow(): Command =
 //        Commands.sequence(
@@ -79,5 +79,4 @@ class RobotActions(
 //           // elevator.setElevatorPos(ElevatorConstants.STOW_ELEVATOR),
 //            intake.setIntakeRollers(0.0,0.0)
 //        ).withName("stow")
-
 }

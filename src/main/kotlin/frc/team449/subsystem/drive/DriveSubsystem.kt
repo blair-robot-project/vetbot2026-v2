@@ -24,7 +24,7 @@ import kotlin.jvm.optionals.getOrElse
 import kotlin.math.abs
 
 class DriveSubsystem(
-    private val io: DriveIO,
+    private val io: DriveIO
 ) : SubsystemBase() {
     private val inputs: DriveIOInputsAutoLogged = DriveIOInputsAutoLogged()
     private val field: Field2d =
@@ -59,7 +59,6 @@ class DriveSubsystem(
 
         Logger.processInputs("Drive", inputs)
         Logger.recordOutput("Drive/ActiveCommand", currentCommand?.name ?: "None")
-
     }
 
     fun setControl(request: SwerveRequest) {
@@ -79,8 +78,8 @@ class DriveSubsystem(
     fun setOperatorPerspectiveForward(): Command {
         val forward: Rotation2d =
             if (DriverStation.getAlliance().getOrElse {
-                    DriverStation.Alliance.Blue
-                } == DriverStation.Alliance.Red
+                DriverStation.Alliance.Blue
+            } == DriverStation.Alliance.Red
             ) {
                 Rotation2d.k180deg
             } else {
@@ -112,7 +111,7 @@ class DriveSubsystem(
     fun addVisionMeasurement(
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>,
+        visionMeasurementStdDevs: Matrix<N3, N1>
     ) {
         io.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs)
     }

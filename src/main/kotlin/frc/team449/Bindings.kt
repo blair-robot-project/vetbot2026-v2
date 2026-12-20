@@ -1,13 +1,18 @@
 package frc.team449
+import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.wpilibj2.command.Commands
+import edu.wpi.first.wpilibj2.command.PrintCommand
+import edu.wpi.first.wpilibj2.command.Subsystem
 import edu.wpi.first.wpilibj2.command.button.Trigger
 import frc.team449.Constants.PantryLevel
 import frc.team449.RobotContainer.actions
+import frc.team449.commands.Autoscore
 import frc.team449.commands.SwerveRequestCommand
 import kotlin.math.abs
 
 class Bindings(
-    val robotContainer: RobotContainer,
+    val robotContainer: RobotContainer
 ) {
     val driver = robotContainer.driveController
 
@@ -72,6 +77,21 @@ class Bindings(
 //        driver
 //            .y()
 //            .onTrue(actions.pantryPos(PantryLevel.L3))
+
+//        driver.b().onTrue(Autoscore(
+//            robotContainer,
+//            Pose2d(5.0, 6.45, Rotation2d(-1.5))
+//        ))
+
+        //driver.b().onTrue(Autoscore(robotContainer, Constants.FieldConstants.RED_DEPOT_WALL))
+
+
+
+        driver.b().onTrue((
+                Commands.defer(
+                    { Autoscore(robotContainer, robotContainer.autoauto.getNext()) },
+                    mutableSetOf<Subsystem>(robotContainer.drive)
+                )).repeatedly())
 
         driver.x().onTrue(actions.ovenPos())
 

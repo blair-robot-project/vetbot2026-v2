@@ -234,6 +234,4 @@ object TunerConstants {
             kBackRightSteerMotorInverted,
             kBackRightEncoderInverted,
         )
-
-
 }

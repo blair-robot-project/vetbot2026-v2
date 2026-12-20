@@ -89,8 +89,12 @@ open class ManipIOHardware : ManipIO {
     }
 
     override fun setWristAngle(angleRads: Double) {
-        wristMotor.setControl(wristPositionRequest.withPosition(edu.wpi.first.math.util.Units
-                .radiansToRotations(angleRads)))
+        wristMotor.setControl(
+            wristPositionRequest.withPosition(
+                edu.wpi.first.math.util.Units
+                    .radiansToRotations(angleRads)
+            )
+        )
     }
 
     companion object {

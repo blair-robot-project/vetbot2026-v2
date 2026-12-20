@@ -5,7 +5,9 @@ import com.ctre.phoenix6.signals.NeutralModeValue
 import com.revrobotics.spark.SparkLowLevel.MotorType
 import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.math.VecBuilder
+import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.math.geometry.Transform3d
 import edu.wpi.first.math.util.Units
@@ -66,6 +68,19 @@ object Constants {
     }
 
     object FieldConstants {
+
+        val RED_DEPOT_SIDE = Pose2d(3.935, 7.757, Rotation2d(Math.PI/2))
+        val RED_DEPOT_WALL = Pose2d(0.473, 7.243, Rotation2d(Math.PI))
+        val RED_RAMP = Pose2d(13.735, 5.911, Rotation2d(0.0))
+        val RED_PANTRY = Pose2d(14.991, 0.473, Rotation2d(-Math.PI/2))
+        val RED_OVEN = Pose2d(15.989, 5.158, Rotation2d(Math.PI/2))
+
+        val BLUE_DEPOT_SIDE = Pose2d(12.523, 7.755, Rotation2d(0.0))
+        val BLUE_DEPOT_WALL = Pose2d(15.998, 7.237, Rotation2d(-Math.PI/2))
+        val BLUE_RAMP = Pose2d(2.636, 5.862, Rotation2d(Math.PI/2))
+        val BLUE_PANTRY = Pose2d(1.5, 0.477, Rotation2d(-Math.PI/2))
+        val BLUE_OVEN = Pose2d(0.472, 5.121, Rotation2d(Math.PI/2))
+
         // --- FIELD DIMENSIONS ---
         const val FIELD_LENGTH_METERS = 648 * 0.0254
         const val FIELD_WIDTH_METERS = 324 * 0.0254

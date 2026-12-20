@@ -46,6 +46,6 @@ class IntakeSubsystem(
     }
 
     fun scoringInOven() = BooleanSupplier {
-            abs(pivotAngleRads - Constants.IntakeConstants.PIVOT_OVEN_ANGLE_RADS) < 0.3
-        }
+        abs(pivotAngleRads - Constants.IntakeConstants.PIVOT_OVEN_ANGLE_RADS) < 0.3
+    }
 }

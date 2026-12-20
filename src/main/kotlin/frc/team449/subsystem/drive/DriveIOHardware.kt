@@ -26,7 +26,7 @@ import java.util.function.Consumer
 
 open class DriveIOHardware(
     driveConstants: SwerveDrivetrainConstants,
-    moduleConstants: Array<SwerveModuleConstants<TalonFXConfiguration, TalonFXSConfiguration, CANcoderConfiguration>>,
+    moduleConstants: Array<SwerveModuleConstants<TalonFXConfiguration, TalonFXSConfiguration, CANcoderConfiguration>>
 ) : SwerveDrivetrain<TalonFX, TalonFXS, CANcoder>(
     ::TalonFX,
     ::TalonFXS,
@@ -129,7 +129,7 @@ open class DriveIOHardware(
                 backRightSignals[3].valueAsDouble,
                 backRightSignals[4].valueAsDouble,
                 backRightSignals[5].valueAsDouble,
-                )
+            )
 
         inputs.brEnocderConnected = modules[3].encoder.isConnected
         inputs.blEnocderConnected = modules[2].encoder.isConnected
@@ -156,7 +156,7 @@ open class DriveIOHardware(
     override fun addVisionMeasurement(
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>,
+        visionMeasurementStdDevs: Matrix<N3, N1>
     ) {
         super<SwerveDrivetrain>.addVisionMeasurement(visionRobotPoseMeters, timestampSeconds, visionMeasurementStdDevs)
     }
@@ -167,8 +167,6 @@ open class DriveIOHardware(
 
     override fun logModules(driveState: SwerveDriveState) {
         if (driveState.ModuleStates == null) return
-
-
     }
 
     private fun getModuleSignals(moduleIndex: Int): Array<BaseStatusSignal> =

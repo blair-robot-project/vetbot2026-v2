@@ -37,67 +37,67 @@ object Arena2026HarvestHavoc : SimulatedArena(HarvestHavocFieldObstaclesMap) {
             super.addBorderLine(Translation2d(FIELD_WIDTH, FIELD_HEIGHT), Translation2d(0.0, FIELD_HEIGHT))
             super.addBorderLine(Translation2d(0.0, 0.0), Translation2d(FIELD_WIDTH, 0.0))
 
-            // Add the table
-            super.addRectangularObstacle(
-                TABLE_LENGTH,
-                TABLE_LENGTH,
-                Pose2d(FIELD_WIDTH / 2, FIELD_HEIGHT / 2, Rotation2d.fromDegrees(45.0))
-            )
-
-            // Add the ramps
-            super.addRectangularObstacle(
-                RAMP_WIDTH,
-                RAMP_HEIGHT,
-                Pose2d(RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
-            )
-
-            super.addRectangularObstacle(
-                RAMP_WIDTH,
-                RAMP_HEIGHT,
-                Pose2d(FIELD_WIDTH - RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
-            )
-
-            // Add the pantries
-            super.addRectangularObstacle(
-                PANTRY_WIDTH,
-                PANTRY_HEIGHT,
-                Pose2d(PANTRY_WIDTH / 2 + PANTRY_DIST, FIELD_HEIGHT - PANTRY_HEIGHT / 2, Rotation2d.kZero),
-            )
-
-            super.addRectangularObstacle(
-                PANTRY_WIDTH,
-                PANTRY_HEIGHT,
-                Pose2d(
-                    FIELD_WIDTH - PANTRY_WIDTH / 2 - PANTRY_DIST,
-                    FIELD_HEIGHT - PANTRY_HEIGHT / 2,
-                    Rotation2d.kZero
-                ),
-            )
-
-            // Add the depots
-            super.addRectangularObstacle(
-                DEPOT_HEIGHT,
-                DEPOT_WIDTH,
-                Pose2d(DEPOT_HEIGHT / 2 + DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
-            )
-
-            super.addRectangularObstacle(
-                DEPOT_HEIGHT,
-                DEPOT_WIDTH,
-                Pose2d(FIELD_WIDTH - DEPOT_HEIGHT / 2 - DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
-            )
-
-            super.addRectangularObstacle(
-                DEPOT_WIDTH,
-                DEPOT_HEIGHT,
-                Pose2d(DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
-            )
-
-            super.addRectangularObstacle(
-                DEPOT_WIDTH,
-                DEPOT_HEIGHT,
-                Pose2d(FIELD_WIDTH - DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
-            )
+//            // Add the table
+//            super.addRectangularObstacle(
+//                TABLE_LENGTH,
+//                TABLE_LENGTH,
+//                Pose2d(FIELD_WIDTH / 2, FIELD_HEIGHT / 2, Rotation2d.fromDegrees(45.0))
+//            )
+//
+//            // Add the ramps
+//            super.addRectangularObstacle(
+//                RAMP_WIDTH,
+//                RAMP_HEIGHT,
+//                Pose2d(RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
+//            )
+//
+//            super.addRectangularObstacle(
+//                RAMP_WIDTH,
+//                RAMP_HEIGHT,
+//                Pose2d(FIELD_WIDTH - RAMP_WIDTH / 2, RAMP_HEIGHT / 2 + RAMP_DIST, Rotation2d.kZero),
+//            )
+//
+//            // Add the pantries
+//            super.addRectangularObstacle(
+//                PANTRY_WIDTH,
+//                PANTRY_HEIGHT,
+//                Pose2d(PANTRY_WIDTH / 2 + PANTRY_DIST, FIELD_HEIGHT - PANTRY_HEIGHT / 2, Rotation2d.kZero),
+//            )
+//
+//            super.addRectangularObstacle(
+//                PANTRY_WIDTH,
+//                PANTRY_HEIGHT,
+//                Pose2d(
+//                    FIELD_WIDTH - PANTRY_WIDTH / 2 - PANTRY_DIST,
+//                    FIELD_HEIGHT - PANTRY_HEIGHT / 2,
+//                    Rotation2d.kZero
+//                ),
+//            )
+//
+//            // Add the depots
+//            super.addRectangularObstacle(
+//                DEPOT_HEIGHT,
+//                DEPOT_WIDTH,
+//                Pose2d(DEPOT_HEIGHT / 2 + DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
+//            )
+//
+//            super.addRectangularObstacle(
+//                DEPOT_HEIGHT,
+//                DEPOT_WIDTH,
+//                Pose2d(FIELD_WIDTH - DEPOT_HEIGHT / 2 - DEPOT_HORIZ_DIST, DEPOT_WIDTH / 2, Rotation2d.kZero),
+//            )
+//
+//            super.addRectangularObstacle(
+//                DEPOT_WIDTH,
+//                DEPOT_HEIGHT,
+//                Pose2d(DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
+//            )
+//
+//            super.addRectangularObstacle(
+//                DEPOT_WIDTH,
+//                DEPOT_HEIGHT,
+//                Pose2d(FIELD_WIDTH - DEPOT_WIDTH / 2, DEPOT_HEIGHT / 2 + DEPOT_VERT_DIST, Rotation2d.kZero),
+//            )
         }
     }
 
