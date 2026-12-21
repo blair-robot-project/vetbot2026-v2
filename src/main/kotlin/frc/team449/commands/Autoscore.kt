@@ -23,6 +23,8 @@ import frc.team449.subsystem.drive.DriveSubsystem
 import org.littletonrobotics.junction.Logger
 import kotlin.collections.mutableListOf
 import kotlin.math.abs
+import kotlin.math.pow
+import kotlin.math.sign
 
 class Autoscore(
     val robotContainer: RobotContainer,
@@ -61,6 +63,8 @@ class Autoscore(
         yPIDController.setpoint = setpoint.y
         omegaPIDController.setpoint = setpoint.rotation.radians
         omegaPIDController.enableContinuousInput(-Math.PI, Math.PI)
+
+        println("starting autoscore, current pose: ${robotContainer.drive.pose}, target: ${setpoint}")
 
         timer.restart()
     }
@@ -159,6 +163,10 @@ class Autoscore(
                 //&& abs(robotContainer.drive.pose.rotation.radians - setpoint.rotation.radians) < 0.05
     }
 
+    override fun end(interrupted: Boolean) {
+        println("autoscore command finished!!")
+    }
+
     fun combineSpeeds() {
         val controllerX = robotContainer.driveController.leftX
         val controllerY = robotContainer.driveController.leftY
@@ -173,6 +181,6 @@ class Autoscore(
 
         desiredX += robotSpeeds.vxMetersPerSecond * 3 // this technically goes above the max speed; jst for demo purposes?
         desiredY += robotSpeeds.vyMetersPerSecond * 3
-        desiredOmega += robotSpeeds.omegaRadiansPerSecond * 2
+        desiredOmega += robotSpeeds.omegaRadiansPerSecond.pow(2)*sign(robotSpeeds.omegaRadiansPerSecond) * 2
     }
 }
