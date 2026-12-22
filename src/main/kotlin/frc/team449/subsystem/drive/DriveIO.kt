@@ -1,4 +1,4 @@
-package frc.team449.subsystems.drive
+package frc.team449.subsystem.drive
 
 import com.ctre.phoenix6.swerve.SwerveDrivetrain.SwerveDriveState
 import com.ctre.phoenix6.swerve.SwerveRequest
@@ -32,6 +32,14 @@ interface DriveIO {
 
         @JvmField var backRightData: ModuleData = ModuleData()
 
+
+        @JvmField var brEnocderConnected : Boolean = false
+        @JvmField var blEnocderConnected : Boolean = false
+        @JvmField var brOffset : Double = 0.0
+        @JvmField var blOffset : Double = 0.0
+
+
+
         fun fromSwerveDriveState(stateIn: SwerveDriveState) {
             this.Pose = stateIn.Pose
             this.SuccessfulDaqs = stateIn.SuccessfulDaqs
@@ -59,8 +67,11 @@ interface DriveIO {
     fun addVisionMeasurement(
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>
+        visionMeasurementStdDevs: Matrix<N3, N1>,
     ) {}
 
     fun setStateStdDevs(visionMeasurementStdDevs: Matrix<N3, N1>) {}
+
+
+
 }

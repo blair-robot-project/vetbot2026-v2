@@ -1,4 +1,4 @@
-package frc.team449.subsystems.drive
+package frc.team449.subsystem.drive
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration
 import com.ctre.phoenix6.configs.TalonFXConfiguration
@@ -108,6 +108,10 @@ class DriveIOSim(
                     realModule.steerMotor.simState.setRawRotorPosition(encPos)
                     realModule.steerMotor.simState.setRotorVelocity(encVel)
                     realModule.steerMotor.simState.setSupplyVoltage(SimulatedBattery.getBatteryVoltage())
+
+                    realModule.encoder.simState.setRawPosition(mechPos)
+                    realModule.encoder.simState.setVelocity(mechVel)
+                    realModule.encoder.simState.setSupplyVoltage(SimulatedBattery.getBatteryVoltage())
 
                     realModule.steerMotor.simState.motorVoltageMeasure
                 },

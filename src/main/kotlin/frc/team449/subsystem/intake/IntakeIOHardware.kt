@@ -1,4 +1,4 @@
-package frc.team449.subsystems.intake
+package frc.team449.subsystem.intake
 import com.ctre.phoenix6.BaseStatusSignal
 import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
@@ -140,11 +140,11 @@ open class IntakeIOHardware : IntakeIO {
         inputs.topRollerStatorCurrentAmps = topRollerStator.value.`in`(Units.Amps)
         inputs.topRollerTempCelsius = topRollerTemp.value.`in`(Units.Celsius)
 
-        inputs.bottomRollerVelocityRadsPerSec = bottomRoller.encoder.velocity
-        inputs.bottomRollerSupplyCurrentAmps = bottomRoller.outputCurrent
-        inputs.bottomRollerTempCelsius = bottomRoller.motorTemperature
-        inputs.bottomRollerConnected = bottomRollerIsConnected
-        inputs.bottomRollerAppliedVolts = bottomRollerVoltage
+        inputs.sideRollerVelocityRadsPerSec = bottomRoller.encoder.velocity
+        inputs.sideRollerSupplyCurrentAmps = bottomRoller.outputCurrent
+        inputs.sideRollerTempCelsius = bottomRoller.motorTemperature
+        inputs.sideRollerConnected = bottomRollerIsConnected
+        inputs.sideRollerAppliedVolts = bottomRollerVoltage
     }
 
     override fun setPivotAngle(angle: Double) {
@@ -153,9 +153,9 @@ open class IntakeIOHardware : IntakeIO {
         leftPivot.setControl(request)
     }
 
-    override fun setRollerVoltage(topVolts: Double, bottomVolts: Double) {
+    override fun setRollerVoltage(topVolts: Double, sideVolts: Double) {
         topRoller.setControl(rollerVoltageRequest.withOutput(topVolts))
-        bottomRoller.setVoltage(bottomVolts)
+        bottomRoller.setVoltage(sideVolts)
     }
 
     companion object {
@@ -175,10 +175,10 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                        kV = 0.7
-                        kA = 0.014
-                        kP = 94.802
-                        kD = 3.616
+                        kV = 0.37
+                        kA = 0.0
+                        kP = 10.0
+                        kD = 1.616
                     }
             }
 
@@ -198,10 +198,10 @@ open class IntakeIOHardware : IntakeIO {
 
                 Slot0 =
                     Slot0Configs().apply {
-                        kV = 0.7
-                        kA = 0.014
-                        kP = 94.802
-                        kD = 3.616
+                        kV = 0.37
+                        kA = 0.0
+                        kP = 10.0
+                        kD = 1.616
                     }
             }
 

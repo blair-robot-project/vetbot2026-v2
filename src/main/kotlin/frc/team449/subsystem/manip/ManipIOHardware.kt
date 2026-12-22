@@ -1,4 +1,4 @@
-package frc.team449.subsystems.manip
+package frc.team449.subsystem.manip
 
 import com.ctre.phoenix6.BaseStatusSignal
 import com.ctre.phoenix6.CANBus
@@ -10,6 +10,7 @@ import com.ctre.phoenix6.hardware.TalonFX
 import com.ctre.phoenix6.signals.GravityTypeValue
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.units.Units
+import edu.wpi.first.units.Units.Radians
 import frc.team449.Constants.ManipConstants
 
 open class ManipIOHardware : ManipIO {
@@ -88,7 +89,8 @@ open class ManipIOHardware : ManipIO {
     }
 
     override fun setWristAngle(angleRads: Double) {
-        wristMotor.setControl(wristPositionRequest.withPosition(angleRads / (2 * Math.PI)))
+        wristMotor.setControl(wristPositionRequest.withPosition(edu.wpi.first.math.util.Units
+                .radiansToRotations(angleRads)))
     }
 
     companion object {

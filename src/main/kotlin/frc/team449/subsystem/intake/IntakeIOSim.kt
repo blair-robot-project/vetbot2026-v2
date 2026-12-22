@@ -1,4 +1,4 @@
-package frc.team449.subsystems.intake
+package frc.team449.subsystem.intake
 
 import com.revrobotics.sim.SparkMaxSim
 import edu.wpi.first.math.system.plant.DCMotor
@@ -20,7 +20,7 @@ class IntakeIOSim : IntakeIOHardware() {
             IntakeConstants.PIVOT_MIN_RADS,
             IntakeConstants.PIVOT_MAX_RADS,
             true,
-            IntakeConstants.PIVOT_MIN_RADS,
+            IntakeConstants.PIVOT_FEED_MANIP_RADS,
         )
 
     var topRollerFlywheelSim =
