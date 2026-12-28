@@ -7,7 +7,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 
 class ManipSubsystem(
-    private val io: ManipIO,
+    private val io: ManipIO
 ) : SubsystemBase() {
     private val inputs: ManipIOInputsAutoLogged = ManipIOInputsAutoLogged()
     val wristPivotAngle: Double

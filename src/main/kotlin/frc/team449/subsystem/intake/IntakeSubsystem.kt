@@ -39,13 +39,18 @@ class IntakeSubsystem(
             io.setPivotAngle(pivotTargetRads)
         }
 
-    fun setIntakeRollers(topVolts: Double, bottomVolts: Double): Command = runOnce {
-        topRollerTargetVolts = topVolts
-        bottomRollerTargetVolts = bottomVolts
-        io.setRollerVoltage(topRollerTargetVolts, bottomRollerTargetVolts)
-    }
+    fun setIntakeRollers(
+        topVolts: Double,
+        bottomVolts: Double
+    ): Command =
+        runOnce {
+            topRollerTargetVolts = topVolts
+            bottomRollerTargetVolts = bottomVolts
+            io.setRollerVoltage(topRollerTargetVolts, bottomRollerTargetVolts)
+        }
 
-    fun scoringInOven() = BooleanSupplier {
+    fun scoringInOven() =
+        BooleanSupplier {
             abs(pivotAngleRads - Constants.IntakeConstants.PIVOT_OVEN_ANGLE_RADS) < 0.3
         }
 }

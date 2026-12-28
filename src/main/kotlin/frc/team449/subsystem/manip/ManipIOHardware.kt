@@ -9,12 +9,11 @@ import com.ctre.phoenix6.controls.VoltageOut
 import com.ctre.phoenix6.hardware.TalonFX
 import com.ctre.phoenix6.signals.GravityTypeValue
 import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.util.Units.radiansToRotations
 import edu.wpi.first.units.Units
-import edu.wpi.first.units.Units.Radians
 import frc.team449.Constants.ManipConstants
 
 open class ManipIOHardware : ManipIO {
-
     val rollerMotor = TalonFX(ManipConstants.ROLL_ID, CANBus())
     val wristMotor = TalonFX(ManipConstants.WRIST_ID, CANBus())
 
@@ -89,8 +88,9 @@ open class ManipIOHardware : ManipIO {
     }
 
     override fun setWristAngle(angleRads: Double) {
-        wristMotor.setControl(wristPositionRequest.withPosition(edu.wpi.first.math.util.Units
-                .radiansToRotations(angleRads)))
+        wristMotor.setControl(
+            wristPositionRequest.withPosition(radiansToRotations(angleRads)),
+        )
     }
 
     companion object {

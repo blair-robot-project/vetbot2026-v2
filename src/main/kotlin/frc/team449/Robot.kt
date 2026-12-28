@@ -3,6 +3,8 @@ package frc.team449
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
+import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
@@ -71,11 +73,11 @@ class Robot : LoggedRobot() {
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
-//        robotContainer.questNav.questNav.setPose(
-//            robotContainer.vision.latestPoseForQuest.transformBy(
-//                Constants.VisionConstants.ROBOT_QUESTNAV
-//            )
-//        )
+        robotContainer.questNav.questNav.setPose(
+            robotContainer.vision.latestPoseForQuest.transformBy(
+                Constants.VisionConstants.ROBOT_QUESTNAV,
+            ),
+        )
         logComponents()
         logBattery()
     }
@@ -87,7 +89,6 @@ class Robot : LoggedRobot() {
 
     override fun teleopInit() {
         robotContainer.actions.safeManip()
-//        robotContainer.drive.setOperatorPerspectiveForward()
     }
 
     override fun teleopPeriodic() {}
@@ -98,9 +99,9 @@ class Robot : LoggedRobot() {
     }
 
     fun logComponents() {
-        val intakePivotAngle = 0.0
+        val intakePivotAngle = robotContainer.intake.pivotAngleRads
         val elevatorPos = robotContainer.elevator.elevatorPos
-        val manipPivotAngle = robotContainer.manipulator.wristPivotAngle
+        val manipPivotAngle = -(robotContainer.manipulator.wristPivotAngle / (Math.PI * 2))
         Logger.recordOutput(
             "FinalComponentsPoses",
             // Manip to Elevator Piece
@@ -108,7 +109,7 @@ class Robot : LoggedRobot() {
                 -0.125 - 0.015,
                 0.0,
                 0.735 + 0.235 + elevatorPos,
-                Rotation3d.kZero
+                Rotation3d.kZero,
             ),
             // Manip Pivot Point
             Pose3d(
@@ -117,30 +118,30 @@ class Robot : LoggedRobot() {
                 0.800 + 0.275 + elevatorPos,
                 Rotation3d(
                     0.0,
-                    Math.PI / 4 - robotContainer.manipulator.wristPivotAngle,
-                    0.0
-                )
+                    manipPivotAngle + 1.194,
+                    0.0,
+                ),
             ),
             // Stage 2 of Elevator
             Pose3d(
                 -0.123,
                 0.0,
                 -0.140 + 0.235 + elevatorPos,
-                Rotation3d.kZero
+                Rotation3d.kZero,
             ),
             // Stage 1 of Elevator
             Pose3d(
                 -0.123,
                 0.0,
                 0.065,
-                Rotation3d.kZero
+                Rotation3d.kZero,
             ),
             // Drivetrain to Intake
             Pose3d(
                 0.054,
                 0.0,
                 0.044,
-                Rotation3d.kZero
+                Rotation3d.kZero,
             ),
             // Intake Pivot
             Pose3d(
@@ -149,10 +150,10 @@ class Robot : LoggedRobot() {
                 0.291,
                 Rotation3d(
                     0.0,
-                    Math.PI / 4 + intakePivotAngle - Constants.IntakeConstants.PIVOT_FEED_MANIP_ANGLE_RADS,
-                    0.0
-                )
-            )
+                    -intakePivotAngle + 0.652,
+                    0.0,
+                ),
+            ),
         )
     }
 }

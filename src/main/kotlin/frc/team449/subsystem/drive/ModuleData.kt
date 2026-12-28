@@ -22,8 +22,8 @@ data class ModuleData(
             override fun getSize() = 48
 
             override fun getSchema() = "double driveAppliedVolts;double driveSupplyCurrentAmps;" +
-                    "double driveStatorCurrentAmps;double steerAppliedVolts;double steerSupplyCurrentAmps;" +
-                    "double steerStatorCurrentAmps"
+                "double driveStatorCurrentAmps;double steerAppliedVolts;double steerSupplyCurrentAmps;" +
+                "double steerStatorCurrentAmps"
 
             override fun pack(buffer: ByteBuffer, value: ModuleData) {
                 buffer.putDouble(value.driveAppliedVolts)

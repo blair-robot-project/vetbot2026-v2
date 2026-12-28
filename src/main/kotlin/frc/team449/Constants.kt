@@ -14,7 +14,6 @@ import edu.wpi.first.wpilibj.RobotBase
 import kotlin.math.PI
 
 object Constants {
-
     // --- OPERATIONAL MODES ---
     enum class Mode {
         REAL,
@@ -129,7 +128,7 @@ object Constants {
         const val PIVOT_DOWN_RADS: Double = 0.0
         const val PIVOT_FEED_MANIP_RADS: Double = 2.24
 
-        const val PIVOT_OVEN_ANGLE_RADS: Double = -0.6
+        const val PIVOT_OVEN_ANGLE_RADS: Double = 0.6
 
         const val INTAKE_TOP_IN = 4.0
         const val INTAKE_SIDE_IN = 4.0
@@ -188,11 +187,11 @@ object Constants {
         // --- CURRENT LIMITS (amps) ---
         const val ROLL_SUPPLY_LIMIT = 30.0
         const val ROLL_STATOR_LIMIT = 60.0
-        const val WRIST_SUPPLY_LIMIT = 60.0
+        const val WRIST_SUPPLY_LIMIT = 40.0
         const val WRIST_STATOR_LIMIT = 80.0
 
         // --- VELOCITY GAINS (Slot0) ---
-        const val WRIST_KP = 2.50
+        const val WRIST_KP = 1.50
         const val WRIST_KI = 0.0
         const val WRIST_KD = 0.0
         const val WRIST_KS = 0.00
@@ -207,16 +206,14 @@ object Constants {
         const val WRIST_MOI_KG_MM = 0.034
         const val ARM_LENGTH_METERS = 0.314
         const val MIN_ANGLE_RADS = 0.0
-        const val MAX_ANGLE_RADS = Math.PI
+        const val MAX_ANGLE_RADS = 12.0
         const val WRIST_GEARING = 32.0 / 12.0
 
         const val MANIP_OUTTAKE_VOLTAGE = -7.0
         const val MANIP_INTAKE_VOLTAGE = 6.0
 
         // --- SCORING ---
-        const val LEVEL_ONE_POS_RADS: Double = 11.7
-        const val LEVEL_TWO_POS_RADS: Double = 11.7
-        const val LEVEL_THREE_POS_RADS: Double = 11.7
+        const val SCORING_POS_RADS: Double = 11.7
         const val STOW_MANIP: Double = 3.30
     }
 
@@ -224,9 +221,9 @@ object Constants {
         val elevatorPos: Double,
         val manipPos: Double
     ) {
-        L1(ElevatorConstants.LEVEL_ONE_POS_METERS, ManipConstants.LEVEL_ONE_POS_RADS),
-        L2(ElevatorConstants.LEVEL_TWO_POS_METERS, ManipConstants.LEVEL_TWO_POS_RADS),
-        L3(ElevatorConstants.LEVEL_THREE_POS_METERS, ManipConstants.LEVEL_THREE_POS_RADS)
+        L1(ElevatorConstants.LEVEL_ONE_POS_METERS, ManipConstants.SCORING_POS_RADS),
+        L2(ElevatorConstants.LEVEL_TWO_POS_METERS, ManipConstants.SCORING_POS_RADS),
+        L3(ElevatorConstants.LEVEL_THREE_POS_METERS, ManipConstants.SCORING_POS_RADS)
     }
 
     object VisionConstants {
@@ -245,16 +242,17 @@ object Constants {
             )
 
         // --- ROBOT TO QUESTNAV TRANSFORMATION
-        val ROBOT_QUESTNAV = Transform3d(
-            0.2361,
-            0.0,
-            0.378,
-            Rotation3d(
+        val ROBOT_QUESTNAV =
+            Transform3d(
+                0.2361,
                 0.0,
-                0.0,
-                Math.PI
+                0.378,
+                Rotation3d(
+                    0.0,
+                    0.0,
+                    Math.PI,
+                ),
             )
-        )
 
         // --- STD DEVS ---
         const val LINEAR_STD_DEV_BASELINE_METERS = 0.02
@@ -264,26 +262,28 @@ object Constants {
         const val CAMERA_TWO_NAME: String = "arducam-left"
 
         // --- ROBOT TO CAMERA TRANSFORMATION ---
-        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(
-            0.620,
-            -0.174,
-            0.240,
-            Rotation3d(
-                0.0,
-                0.0,
-                Units.degreesToRadians(180.0)
+        val ROBOT_TO_CAMERA_ONE: Pose3d =
+            Pose3d(
+                0.620,
+                -0.174,
+                0.240,
+                Rotation3d(
+                    0.0,
+                    0.0,
+                    Units.degreesToRadians(180.0),
+                ),
             )
-        )
-        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(
-            0.620,
-            0.174,
-            0.240,
-            Rotation3d(
-                0.0,
-                0.0,
-                Units.degreesToRadians(180.0)
+        val ROBOT_TO_CAMERA_TWO: Pose3d =
+            Pose3d(
+                0.620,
+                0.174,
+                0.240,
+                Rotation3d(
+                    0.0,
+                    0.0,
+                    Units.degreesToRadians(180.0),
+                ),
             )
-        )
 
         // --- THRESHOLDS ---
         const val MAX_AMBIGUITY = 0.15 // check rly quick

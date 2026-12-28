@@ -108,7 +108,7 @@ open class IntakeIOHardware : IntakeIO {
         bottomRoller.configure(
             bottomRollerConfig,
             ResetMode.kResetSafeParameters,
-            PersistMode.kPersistParameters
+            PersistMode.kPersistParameters,
         )
         BaseStatusSignal.setUpdateFrequencyForAll(50.0, *intakeSignals)
         ParentDevice.optimizeBusUtilizationForAll(rightPivot, leftPivot, topRoller)
@@ -153,7 +153,10 @@ open class IntakeIOHardware : IntakeIO {
         leftPivot.setControl(request)
     }
 
-    override fun setRollerVoltage(topVolts: Double, sideVolts: Double) {
+    override fun setRollerVoltage(
+        topVolts: Double,
+        sideVolts: Double
+    ) {
         topRoller.setControl(rollerVoltageRequest.withOutput(topVolts))
         bottomRoller.setVoltage(sideVolts)
     }

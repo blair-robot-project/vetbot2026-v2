@@ -18,23 +18,26 @@ class AutoAlignCommand(
         addRequirements(drive)
     }
 
-    private val xPID: PIDController = PIDController(
-        Constants.DriveConstants.DRIVE_KP,
-        Constants.DriveConstants.DRIVE_KI,
-        Constants.DriveConstants.DRIVE_KD,
-    )
+    private val xPID: PIDController =
+        PIDController(
+            Constants.DriveConstants.DRIVE_KP,
+            Constants.DriveConstants.DRIVE_KI,
+            Constants.DriveConstants.DRIVE_KD,
+        )
 
-    private val yPID: PIDController = PIDController(
-        Constants.DriveConstants.DRIVE_KP,
-        Constants.DriveConstants.DRIVE_KI,
-        Constants.DriveConstants.DRIVE_KD,
-    )
+    private val yPID: PIDController =
+        PIDController(
+            Constants.DriveConstants.DRIVE_KP,
+            Constants.DriveConstants.DRIVE_KI,
+            Constants.DriveConstants.DRIVE_KD,
+        )
 
-    private val turnPID: PIDController = PIDController(
-        Constants.DriveConstants.TURN_KP,
-        Constants.DriveConstants.TURN_KI,
-        Constants.DriveConstants.TURN_KD,
-    )
+    private val turnPID: PIDController =
+        PIDController(
+            Constants.DriveConstants.TURN_KP,
+            Constants.DriveConstants.TURN_KI,
+            Constants.DriveConstants.TURN_KD,
+        )
 
     private val velocityRequest = SwerveRequest.ApplyFieldSpeeds()
 
@@ -63,9 +66,8 @@ class AutoAlignCommand(
         )
     }
 
-    override fun isFinished(): Boolean {
-        return abs(drive.pose.x - targetPose.x) < Constants.DriveConstants.DRIVE_TOL &&
+    override fun isFinished(): Boolean =
+        abs(drive.pose.x - targetPose.x) < Constants.DriveConstants.DRIVE_TOL &&
             abs(drive.pose.y - targetPose.y) < Constants.DriveConstants.DRIVE_TOL &&
             abs(drive.pose.rotation.radians - targetPose.rotation.radians) < Constants.DriveConstants.TURN_TOL
-    }
 }

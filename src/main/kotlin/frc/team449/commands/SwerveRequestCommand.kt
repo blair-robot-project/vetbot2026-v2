@@ -51,7 +51,7 @@ class SwerveRequestCommand(
             driveNoHeading
                 .withVelocityX(throttle)
                 .withVelocityY(strafe)
-                .withRotationalRate(turn)
+                .withRotationalRate(turn),
         )
     }
 

@@ -7,7 +7,7 @@ import frc.team449.commands.SwerveRequestCommand
 import kotlin.math.abs
 
 class Bindings(
-    val robotContainer: RobotContainer,
+    val robotContainer: RobotContainer
 ) {
     val driver = robotContainer.driveController
 
@@ -49,58 +49,30 @@ class Bindings(
             .whileTrue(actions.deployAndIntake())
             .onFalse(actions.retractIntake())
 
-//        driver
-//            .leftBumper()
-//            .onTrue(actions.stow())
+        driver
+            .leftBumper()
+            .onTrue(actions.stow())
 
         driver
             .rightTrigger()
             .onTrue(actions.outtakeCarrot())
 
         driver.povDown().onTrue(
-            actions.safeManip()
+            actions.safeManip(),
         )
 
         driver
             .a()
             .onTrue(actions.pantryPos(PantryLevel.L1))
 
-//        driver
-//            .b()
-//            .onTrue(actions.pantryPos(PantryLevel.L2))
-//
-//        driver
-//            .y()
-//            .onTrue(actions.pantryPos(PantryLevel.L3))
+        driver
+            .b()
+            .onTrue(actions.pantryPos(PantryLevel.L2))
+
+        driver
+            .y()
+            .onTrue(actions.pantryPos(PantryLevel.L3))
 
         driver.x().onTrue(actions.ovenPos())
-
-//        // L1
-//        driver.a().onTrue(
-//            Commands.sequence(
-//                robotContainer.intake.pivotUpFull(),
-//                robotContainer.manipulator.setWristPosition(0.0).withTimeout(0.5),
-//                Commands.parallel(manip.setRollerVoltage(7.0),
-//                    PrintCommand("TRANSITIONING CARROT"),
-//                    intake.outtake()).withTimeout(1.0),
-//                manip.stopRoller(),
-//                intake.stopRollers(),
-//                manip.setWristPosition(PI/6/2)
-//            ))
-//
-//        driver.b().onTrue(
-//            Commands.sequence(
-//                robotContainer.intake.pivotUpFull(),
-//                robotContainer.manipulator.setWristPosition(0.0).withTimeout(0.5),
-//                Commands.parallel(manip.setRollerVoltage(7.0),
-//                    PrintCommand("TRANSITIONING CARROT"),
-//                intake.outtake()).withTimeout(1.0),
-//                manip.stopRoller(),
-//                intake.stopRollers(),
-//                manip.setWristPosition(PI/4 + PI/5)
-//            )
-//        )
-//
-//
     }
 }

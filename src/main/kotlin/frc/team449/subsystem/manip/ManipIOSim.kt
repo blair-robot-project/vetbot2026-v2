@@ -53,10 +53,10 @@ class ManipIOSim : ManipIOHardware() {
         rollerMotorSim.setRotorVelocity(rollRotorRps)
 
         wristMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage())
-        wristSim.setInput(wristMotorSim.motorVoltage)
+        wristSim.setInput(-wristMotorSim.motorVoltage)
         wristSim.update(Constants.LOOP_TIME)
         wristMotorSim.setRawRotorPosition(
-            Units.radiansToRotations(wristSim.angleRads) * ManipConstants.WRIST_GEARING,
+            -Units.radiansToRotations(wristSim.angleRads) * ManipConstants.WRIST_GEARING,
         )
         wristMotorSim.setRotorVelocity(
             Units.radiansToRotations(wristSim.velocityRadPerSec) * ManipConstants.WRIST_GEARING,
