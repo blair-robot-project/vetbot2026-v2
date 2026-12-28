@@ -1,4 +1,4 @@
-package frc.team449.subsystems.intake
+package frc.team449.subsystem.intake
 
 import com.revrobotics.sim.SparkMaxSim
 import edu.wpi.first.math.system.plant.DCMotor
@@ -20,7 +20,7 @@ class IntakeIOSim : IntakeIOHardware() {
             IntakeConstants.PIVOT_MIN_RADS,
             IntakeConstants.PIVOT_MAX_RADS,
             true,
-            IntakeConstants.PIVOT_MIN_RADS,
+            IntakeConstants.PIVOT_FEED_MANIP_RADS,
         )
 
     var topRollerFlywheelSim =
@@ -38,9 +38,9 @@ class IntakeIOSim : IntakeIOHardware() {
             LinearSystemId.createFlywheelSystem(
                 DCMotor.getNEO(1),
                 IntakeConstants.ROLLER_MOI_KG_MM,
-                IntakeConstants.BOTTOM_ROLLER_GEARING
+                IntakeConstants.BOTTOM_ROLLER_GEARING,
             ),
-            DCMotor.getNEO(1)
+            DCMotor.getNEO(1),
         )
 
     private val rightPivotSim = rightPivot.simState
@@ -51,14 +51,14 @@ class IntakeIOSim : IntakeIOHardware() {
     override fun updateInputs(inputs: IntakeIO.IntakeInputs) {
         rightPivotSim.setSupplyVoltage(12.0)
         leftPivotSim.setSupplyVoltage(12.0)
-        pivotSim.setInput(rightPivotSim.motorVoltage)
+        pivotSim.setInput(-rightPivotSim.motorVoltage)
 
         rightPivotSim.setRotorVelocity(
             Units.radiansToRotations(pivotSim.velocityRadPerSec) *
                 IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         rightPivotSim.setRawRotorPosition(
-            Units.radiansToRotations(pivotSim.angleRads) *
+            -Units.radiansToRotations(pivotSim.angleRads) *
                 IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         leftPivotSim.setRotorVelocity(
@@ -66,7 +66,7 @@ class IntakeIOSim : IntakeIOHardware() {
                 IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         leftPivotSim.setRawRotorPosition(
-            Units.radiansToRotations(pivotSim.angleRads) *
+            -Units.radiansToRotations(pivotSim.angleRads) *
                 IntakeConstants.PIVOT_SENSOR_MECH_RATIO,
         )
         pivotSim.update(Constants.LOOP_TIME)
@@ -83,10 +83,10 @@ class IntakeIOSim : IntakeIOHardware() {
         bottomRollerFlywheelSim.setInput(bottomRollerSim.appliedOutput * 12.0)
         bottomRollerSim.iterate(
             Units.radiansPerSecondToRotationsPerMinute(
-                bottomRollerFlywheelSim.angularVelocityRadPerSec * IntakeConstants.BOTTOM_ROLLER_SENSOR_MECH_RATIO
+                bottomRollerFlywheelSim.angularVelocityRadPerSec * IntakeConstants.BOTTOM_ROLLER_SENSOR_MECH_RATIO,
             ),
             RoboRioSim.getVInVoltage(),
-            Constants.LOOP_TIME
+            Constants.LOOP_TIME,
         )
         bottomRollerFlywheelSim.update(Constants.LOOP_TIME)
 

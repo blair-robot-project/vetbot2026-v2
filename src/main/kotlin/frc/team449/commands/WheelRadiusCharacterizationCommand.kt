@@ -7,7 +7,7 @@ import edu.wpi.first.wpilibj.Timer
 import edu.wpi.first.wpilibj2.command.Command
 import frc.team449.Constants.DriveConstants
 import frc.team449.generated.TunerConstants
-import frc.team449.subsystems.drive.DriveSubsystem
+import frc.team449.subsystem.drive.DriveSubsystem
 import org.littletonrobotics.junction.Logger
 import kotlin.math.abs
 
@@ -22,10 +22,12 @@ class WheelRadiusCharacterizationCommand(
     private var lastPositions = DoubleArray(4)
     private val timer = Timer()
 
-    private val request = SwerveRequest.RobotCentric()
-        .withVelocityX(0.0)
-        .withVelocityY(0.0)
-        .withRotationalRate(2.0)
+    private val request =
+        SwerveRequest
+            .RobotCentric()
+            .withVelocityX(0.0)
+            .withVelocityY(0.0)
+            .withRotationalRate(2.0)
 
     init {
         addRequirements(drive)
@@ -63,9 +65,7 @@ class WheelRadiusCharacterizationCommand(
         lastAngle = currentAngle
     }
 
-    override fun isFinished(): Boolean {
-        return gyroDelta >= Math.PI * 6
-    }
+    override fun isFinished(): Boolean = gyroDelta >= Math.PI * 6
 
     override fun end(interrupted: Boolean) {
         val averageWheelDistance = accumWheelDistance / 4.0

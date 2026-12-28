@@ -3,6 +3,8 @@ package frc.team449
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
+import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.wpilibj.DataLogManager
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
@@ -42,7 +44,7 @@ class Robot : LoggedRobot() {
 
         when (Constants.CURRENT_MODE) {
             Constants.Mode.REAL -> {
-                Logger.addDataReceiver(WPILOGWriter())
+                Logger.addDataReceiver(WPILOGWriter("/home/lvuser/logs/bb"))
                 Logger.addDataReceiver(NT4Publisher())
             }
 
@@ -67,12 +69,16 @@ class Robot : LoggedRobot() {
 
     override fun robotInit() {
         robotContainer.bindings.setDefaultCommands()
-        robotContainer.bindings.bindControls()
     }
 
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
-        robotContainer.questNav.questNav.setPose(robotContainer.vision.latestPoseForQuest.transformBy(Constants.VisionConstants.ROBOT_QUESTNAV))
+        robotContainer.questNav.questNav.setPose(
+            robotContainer.vision.latestPoseForQuest.transformBy(
+                Constants.VisionConstants.ROBOT_QUESTNAV,
+            ),
+        )
+        logComponents()
         logBattery()
     }
 
@@ -82,7 +88,7 @@ class Robot : LoggedRobot() {
     override fun autonomousPeriodic() {}
 
     override fun teleopInit() {
-        robotContainer.drive.setOperatorPerspectiveForward()
+        robotContainer.actions.safeManip()
     }
 
     override fun teleopPeriodic() {}
@@ -90,5 +96,64 @@ class Robot : LoggedRobot() {
     fun logBattery() {
         Logger.recordOutput("Battery/Battery Voltage", RobotController.getBatteryVoltage())
         Logger.recordOutput("Battery/Name", batteryInfo.get())
+    }
+
+    fun logComponents() {
+        val intakePivotAngle = robotContainer.intake.pivotAngleRads
+        val elevatorPos = robotContainer.elevator.elevatorPos
+        val manipPivotAngle = -(robotContainer.manipulator.wristPivotAngle / (Math.PI * 2))
+        Logger.recordOutput(
+            "FinalComponentsPoses",
+            // Manip to Elevator Piece
+            Pose3d(
+                -0.125 - 0.015,
+                0.0,
+                0.735 + 0.235 + elevatorPos,
+                Rotation3d.kZero,
+            ),
+            // Manip Pivot Point
+            Pose3d(
+                0.140 - 0.010,
+                0.0,
+                0.800 + 0.275 + elevatorPos,
+                Rotation3d(
+                    0.0,
+                    manipPivotAngle + 1.194,
+                    0.0,
+                ),
+            ),
+            // Stage 2 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                -0.140 + 0.235 + elevatorPos,
+                Rotation3d.kZero,
+            ),
+            // Stage 1 of Elevator
+            Pose3d(
+                -0.123,
+                0.0,
+                0.065,
+                Rotation3d.kZero,
+            ),
+            // Drivetrain to Intake
+            Pose3d(
+                0.054,
+                0.0,
+                0.044,
+                Rotation3d.kZero,
+            ),
+            // Intake Pivot
+            Pose3d(
+                0.287808,
+                0.0,
+                0.291,
+                Rotation3d(
+                    0.0,
+                    -intakePivotAngle + 0.652,
+                    0.0,
+                ),
+            ),
+        )
     }
 }
